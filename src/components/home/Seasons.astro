@@ -6,18 +6,19 @@
  * Base layout (mobile, reduced motion, no scroll-driven animations; JS not required):
  *   a native horizontal scroll-snap strip – one season per card, stacked year → shirt(s) → caption.
  *   All cards share the tallest card's height (year top, shirt centred, caption on the bottom edge).
- *   The season chips only appear once home.ts has wired them up (`data-ready`).
+ *   The season chips and prev/next arrows only appear once home.ts has wired them up (`data-ready`).
+ * Navigation: page scroll never moves the strip. Touch swipes it natively (+ arrows/chips); with a
+ *   mouse/trackpad (`hover: hover` + `pointer: fine`) the strip is `overflow-x: hidden`, so only the
+ *   arrows and chips move it (home.ts scrollTo()).
  * ≥ 48rem strip – who gets it: every viewport 48–64rem wide; ≥ 64rem with
  *   `prefers-reduced-motion: reduce`; ≥ 64rem in browsers without scroll-driven animations
- *   (`animation-timeline: view()` + `view-timeline` + `animation-range`), i.e. Safari < 26 and
- *   Firefox < 159 (Chrome/Edge have them since 115; caniuse, 2026):
- *   the same two-column spread as the pinned layout (year + caption left, shirt right), sized to
+ *   (`animation-timeline: scroll()` + `scroll-timeline` + `animation-range`):
+ *   the same two-column spread as the desktop stage (year + caption left, shirt right), sized to
  *   the viewport height, centred snap with the neighbours peeking in.
  * ≥ 64rem + motion + scroll-driven animations (Chrome/Edge 115+, Safari 26+, Firefox 159+):
- *   the section is pinned and vertical scroll drives the strip sideways (pure CSS, a view-timeline
- *   on the section). Each spread fills the viewport: year (+ card for a single shirt) left,
- *   shirt(s) right, overlapping the year column only at its padding edge. Year type
- *   stretches as it passes, shirts slide/scale in with a slight parallax against the year.
+ *   a 100svh stage, one spread per viewport: year (+ card for a single shirt) left, shirt(s) right,
+ *   overlapping the year column only at its padding edge. The passes run on the strip's own
+ *   horizontal scroll timeline: year type stretches, shirts slide/scale in with a slight parallax.
  *
  * The shirt visual carries the shared `view-transition-name`, so clicking morphs
  * into the detail page. The featured cards further down reuse the same names –
@@ -89,7 +90,7 @@ stops.forEach((stop) => stop.shirts.sort((a, b) => (a.data.igPost ?? 0) - (b.dat
  *   < 40rem   stop = min(84vw, 26rem); one shirt = 72% of it, two = half each
  *   40–48rem  stop = min(60vw, 30rem)
  *   ≥ 48rem   strip spread: one = 46svh tall → min(46svh × 5/6 ≈ 38svh, ~46vw), two = min(30svh, ~20vw)
- *   ≥ 64rem   pinned: one = 56svh tall → 56svh × 5/6 ≈ 47svh wide, two = 33svh – height-driven, hence vh
+ *   ≥ 64rem   stage:  one = 56svh tall → 56svh × 5/6 ≈ 47svh wide, two = 33svh – height-driven, hence vh
  *   (.visual is 5:6, so a height h needs a width of h × 5/6.)
  */
 const sizesOne =
@@ -249,10 +250,6 @@ const excerpt = (entry: ShirtEntry): string => {
     </div>
   </div>
 
-  {/* Pinned layout only: one invisible snap anchor per stop („magnet”, see the CSS below). */}
-  <div class="snaps" aria-hidden="true">
-    {stops.map((_, i) => <span style={`--i:${i}`} />)}
-  </div>
 </section>
 
 <style>
@@ -286,8 +283,8 @@ const excerpt = (entry: ShirtEntry): string => {
     color: var(--c-red);
   }
 
-  /* Without JS the chips would be dead anchors (the pinned strip is clipped) – home.ts sets data-ready. */
-  .seasons:not([data-ready]) :is(.index, .steps) {
+  /* Without JS the chips and arrows would be dead (a mouse can't scroll the strip) – home.ts sets data-ready. */
+  .seasons:not([data-ready]) :is(.index, .steps, .progress) {
     display: none;
   }
 
@@ -322,8 +319,7 @@ const excerpt = (entry: ShirtEntry): string => {
     }
   }
 
-  .progress,
-  .snaps {
+  .progress {
     display: none;
   }
 
@@ -697,6 +693,19 @@ const excerpt = (entry: ShirtEntry): string => {
     }
   }
 
+  /* Desktop (mouse / trackpad): the strip moves only via the prev/next arrows and the chips –
+     no wheel, trackpad or shift+wheel scrolling. overflow: hidden is still a scroll container, so
+     home.ts can scrollTo() it (and the scroll timeline keeps running). Touch keeps the native swipe. */
+  @media (hover: hover) and (pointer: fine) {
+    .strip {
+      overflow-x: hidden;
+    }
+
+    .hint {
+      display: none;
+    }
+  }
+
   @media (min-width: 40rem) {
     .seasons {
       --stop-w: min(60vw, 30rem);
@@ -705,7 +714,7 @@ const excerpt = (entry: ShirtEntry): string => {
   }
 
   /* ── ≥ 48rem strip: the two-column spread, one season per ~86% of the strip ──
-     (The pinned layout below overrides every property set here.) */
+     (The desktop stage below overrides every property set here.) */
   @media (min-width: 48rem) {
     .seasons {
       /* cqi resolves where it's used: the track and the stops – both measure the strip. */
@@ -762,7 +771,7 @@ const excerpt = (entry: ShirtEntry): string => {
     }
 
     /* Two shirts: a narrower year column, both shirts with their captions on the right.
-       :where() keeps the specificity of a plain .stop, so the pinned layout still overrides it. */
+       :where() keeps the specificity of a plain .stop, so the desktop stage still overrides it. */
     .stop:where(:not([data-count='1'])) {
       grid-template-columns: minmax(0, 36fr) minmax(0, 64fr);
     }
@@ -810,12 +819,6 @@ const excerpt = (entry: ShirtEntry): string => {
     60% {
       opacity: 1;
       scale: 1;
-    }
-  }
-
-  @keyframes seasons-travel {
-    to {
-      translate: calc((var(--stops) - 1) * var(--stop-w) * -1) 0;
     }
   }
 
@@ -963,12 +966,6 @@ const excerpt = (entry: ShirtEntry): string => {
     }
   }
 
-  @keyframes seasons-grow {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
     /* Strip: each year stretches wide as it crosses the middle of the strip. */
     @supports (animation-timeline: view()) {
@@ -986,26 +983,23 @@ const excerpt = (entry: ShirtEntry): string => {
     }
   }
 
-  /* ── Desktop: pinned, scroll-driven horizontal travel; one spread per viewport ── */
+  /* ── Desktop stage: one spread per viewport; the strip only moves via the arrows / chips ──
+     The section is a normal 100svh block (no pinning – page scroll never moves the strip). The
+     passes (year stretch, shirt parallax, card fade, dim) run on the strip's own horizontal
+     scroll timeline, so a smooth scrollTo() from home.ts animates them. */
   @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (view-timeline: --t block) and (animation-range: contain 0% contain 100%) and (grid-template-rows: subgrid) {
+    @supports (animation-timeline: scroll()) and (scroll-timeline: --t inline) and (animation-range: 0% 100%) and (grid-template-rows: subgrid) {
       .seasons {
-        --pinned: 1;
         --stop-w: 90vw;
         --gap: 0px;
-        block-size: calc(100svh + (var(--stops) - 1) * var(--stop-w));
-        view-timeline: --seasons block;
       }
 
       .pin {
-        position: sticky;
-        inset-block-start: 0;
         block-size: 100svh;
         grid-template-rows: auto minmax(0, 1fr);
         gap: 0;
         /* Clears the floating site header (it comes back on scroll-up). */
         padding-block: var(--hdr-space) 0;
-        overflow: clip;
       }
 
       .bar {
@@ -1019,6 +1013,7 @@ const excerpt = (entry: ShirtEntry): string => {
         padding-inline-end: calc(var(--gutter) + 6.5rem);
       }
 
+      /* Fill = strip scroll progress (home.ts sets --progress on the section). */
       .progress {
         display: block;
         grid-column: 1 / -1;
@@ -1030,16 +1025,15 @@ const excerpt = (entry: ShirtEntry): string => {
           block-size: 100%;
           background: var(--c-red);
           transform-origin: left;
-          animation: seasons-grow linear both;
-          animation-timeline: --seasons;
-          animation-range: contain 0% contain 100%;
+          transform: scaleX(var(--progress, 0));
         }
       }
 
       .strip {
         grid-row: 2;
-        overflow: clip;
-        scroll-snap-type: none;
+        /* Never a vertical scroller: on short viewports the spread is clipped like before. */
+        overflow-y: hidden;
+        scroll-timeline: --seasons inline;
         /* Only a faint fade of the neighbours at the edges – no hard rules, no half years. */
         mask-image: linear-gradient(90deg, transparent, #000 5vw, #000 calc(100% - 5vw), transparent);
       }
@@ -1048,20 +1042,15 @@ const excerpt = (entry: ShirtEntry): string => {
         block-size: 100%;
         padding-block: 0;
         padding-inline: calc((100cqi - var(--stop-w)) / 2);
-        animation: seasons-travel linear both;
-        animation-timeline: --seasons;
-        animation-range: contain 0% contain 100%;
       }
 
       .stop {
-        /* A stop's pass: from the previous stop's centre to the next one's – the same --i / (--stops − 1)
-           as the track's translate, so the stop is centred exactly at 50% of its range. The first/last
-           stops get half passes + half keyframes below (no out-of-range offsets: WebKit clamps them).
-           max(…, 1) guards --stops: 1. */
+        /* A stop's pass: from the previous stop's centre to the next one's. Stop i is centred at
+           scrollLeft = i × --stop-w, i.e. at i / (--stops − 1) of the strip's scroll range, so it sits
+           exactly at 50% of its range. The first/last stops get half passes + half keyframes below
+           (no out-of-range offsets: WebKit clamps them). max(…, 1) guards --stops: 1. */
         --span: max(var(--stops) - 1, 1);
-        --range:
-          contain calc((var(--i) - 1) / var(--span) * 100%)
-          contain calc((var(--i) + 1) / var(--span) * 100%);
+        --range: calc((var(--i) - 1) / var(--span) * 100%) calc((var(--i) + 1) / var(--span) * 100%);
         grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
         grid-template-rows: auto auto;
         /* safe: on short viewports overflow goes to the bottom, never cutting the year's top. */
@@ -1071,9 +1060,6 @@ const excerpt = (entry: ShirtEntry): string => {
         block-size: 100%;
         padding: 1rem 4vw 2rem;
         border-block-start: 0;
-        /* The clipped strip is no scroll container here, so the stops would become (moving) snap
-           areas of the page itself – only the .snaps anchors may snap the root. */
-        scroll-snap-align: none;
         animation: seasons-dim linear both;
         animation-timeline: --seasons;
         animation-range: var(--range);
@@ -1081,7 +1067,7 @@ const excerpt = (entry: ShirtEntry): string => {
 
       /* Edge stops: centred at the very start/end of the timeline, so fully shown there. */
       .stop:first-child {
-        --range: contain 0% contain calc(100% / var(--span));
+        --range: 0% calc(100% / var(--span));
         animation-name: seasons-dim-start;
 
         & .year {
@@ -1098,7 +1084,7 @@ const excerpt = (entry: ShirtEntry): string => {
       }
 
       .stop:last-child {
-        --range: contain calc((var(--span) - 1) / var(--span) * 100%) contain 100%;
+        --range: calc((var(--span) - 1) / var(--span) * 100%) 100%;
         animation-name: seasons-dim-end;
 
         & .year {
@@ -1229,40 +1215,12 @@ const excerpt = (entry: ShirtEntry): string => {
         margin: 0;
         padding-inline-end: var(--gutter);
       }
-
-      /* „Magnet”: zero-height snap anchors at the page-scroll offsets where each stop is centred
-         (section top + i × --stop-w – the same math as show() in home.ts; 1px of scroll = 1px of
-         travel). Outside the sticky stage, so they scroll with the tall section. No [id]: base.css's
-         header scroll-margin must not apply – the anchors align with the viewport top exactly, and the
-         root has no scroll-padding (the stage clears the floating header with its own padding). */
-      .snaps {
-        position: absolute;
-        inset: 0;
-        display: block;
-        pointer-events: none;
-
-        & span {
-          position: absolute;
-          inset-block-start: calc(var(--i) * var(--stop-w));
-          inset-inline: 0;
-          block-size: 0;
-          scroll-snap-align: start;
-          scroll-margin: 0;
-        }
-      }
-
-      /* Proximity (never mandatory) and only while the viewport is within the pinned range – home.ts
-         sets data-snap there, so stopping just above/below the section never pulls back into it. */
-      :global(html:has([data-seasons][data-snap])) {
-        scroll-snap-type: y proximity;
-        scroll-padding-block: 0;
-      }
     }
   }
 
   /* Short landscape screens (e.g. 1280×720, 1024×600): drop the teaser so the spread fits. */
   @media (min-width: 64rem) and (max-height: 46rem) and (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) and (view-timeline: --t block) and (animation-range: contain 0% contain 100%) and (grid-template-rows: subgrid) {
+    @supports (animation-timeline: scroll()) and (scroll-timeline: --t inline) and (animation-range: 0% 100%) and (grid-template-rows: subgrid) {
       .stop .card .story {
         display: none;
       }

@@ -3,7 +3,7 @@
  *  1. `.is-in` flag for the time-based fallbacks (browsers without scroll-driven animations),
  *  2. pausing marquees while off-screen or on user request (WCAG 2.2.2 toggle),
  *  3. scroll-velocity reaction of the marquees,
- *  4. „Sezony”: index chips, scroll spy + keyboard-focus centring (pinned and strip layouts),
+ *  4. „Sezony”: prev/next arrows + index chips, scroll spy, keyboard-focus centring,
  *  5. shared-element morph: only the clicked shirt carries its view-transition-name.
  */
 
@@ -149,9 +149,10 @@ const initMarquees = (): void => {
 };
 
 /**
- * In the pinned layout the strip is moved by a CSS scroll timeline, so the browser can't
- * scroll a stop into view itself: map stop index → page scroll position instead.
- * In the strip layout, scroll the strip only (a plain anchor would also jump the page).
+ * The strip is the only thing that moves: page scroll never drives it. Touch swipes it natively;
+ * with a mouse/trackpad CSS makes it overflow-x: hidden, so the arrows and chips are the way to move
+ * it (scrollTo() still works on a hidden overflow). Chips scroll the strip only – a plain anchor
+ * would also jump the page.
  */
 const initSeasons = (): void => {
   const root = document.querySelector<HTMLElement>('[data-seasons]');
@@ -164,112 +165,21 @@ const initSeasons = (): void => {
   const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
   const behavior = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
 
-  /*
-   * Pinned geometry, cached (the spy runs on every scroll frame and must not read layout).
-   * The track's travel runs over the section's `contain` range: from its top at the viewport
-   * top to its bottom at the viewport bottom. clientHeight = the scrollport the timeline uses
-   * (innerHeight would include a horizontal scrollbar).
-   */
-  interface Geometry {
-    pinned: boolean;
-    top: number;
-    /** Page scroll over the whole pinned range (the timeline's `contain` range). */
-    travel: number;
-    /** Page scroll per stop (≈ one --stop-w, i.e. 1px of scroll ≈ 1px of track travel). */
-    pxPerStop: number;
-  }
-  let geometry: Geometry | null = null;
-  const measure = (): Geometry => {
-    if (!geometry) {
-      const travel = root.offsetHeight - document.documentElement.clientHeight;
-      geometry = {
-        pinned: getComputedStyle(root).getPropertyValue('--pinned').trim() === '1',
-        top: root.getBoundingClientRect().top + window.scrollY,
-        travel,
-        pxPerStop: stops.length > 1 ? travel / (stops.length - 1) : 0,
-      };
-    }
-    return geometry;
-  };
-  const invalidate = (): void => {
-    geometry = null;
-  };
-  const isPinned = (): boolean => measure().pinned;
-
-  /** Page scroll at which stop `index` is centred – also where its CSS snap anchor sits. */
-  const anchorY = (index: number): number => {
-    const { top, pxPerStop } = measure();
-    return top + pxPerStop * index;
-  };
-  /** Index of the stop the page is resting on (within 1.5px of its anchor), else -1. */
-  const restingAt = (y: number): number => {
-    const { top, pxPerStop } = measure();
-    if (!pxPerStop) return -1;
-    const index = Math.round((y - top) / pxPerStop);
-    return index >= 0 && index < stops.length && Math.abs(y - anchorY(index)) < 1.5 ? index : -1;
-  };
-
-  // Settling correction after a smooth jump: the landing spot can be stale (images above
-  // loading after the click) – re-measure and land on the stop's anchor once it stops. It targets
-  // exactly the CSS snap position, so it never fights the snapping (usually it's a no-op).
-  // Set while show()/recentre() scroll the page themselves – the magnet below leaves that scroll alone.
-  let jumping = false;
-  let jumpTarget = 0;
-  let lastScrollAt = 0;
-  let cancelSettle = (): void => {};
-  const recentre = (index: number): void => {
-    if (!stops[index] || !isPinned()) return;
-    invalidate();
-    const target = anchorY(index);
-    if (Math.abs(window.scrollY - target) <= 1) return;
-    // Our own scroll: the magnet must not read it as a user gesture.
-    jumping = true;
-    window.scrollTo({ top: target, behavior: 'instant' });
-  };
-  const settle = (index: number): void => {
-    cancelSettle();
-    let timer = 0;
-    const done = (): void => {
-      cancelSettle();
-      // The CSS timeline applies on the next frame – measure after it.
-      requestAnimationFrame(() => recentre(index));
-    };
-    const fallback = (): void => {
-      // Still moving (a long smooth scroll): wait a bit more instead of cutting it short.
-      if (performance.now() - lastScrollAt < 120) timer = window.setTimeout(fallback, 150);
-      else done();
-    };
-    const abort = (): void => cancelSettle();
-    cancelSettle = (): void => {
-      window.clearTimeout(timer);
-      window.removeEventListener('scrollend', done);
-      ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) => window.removeEventListener(type, abort));
-      cancelSettle = (): void => {};
-    };
-    window.addEventListener('scrollend', done, { once: true });
-    // The user taking over cancels the correction.
-    ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((type) =>
-      window.addEventListener(type, abort, { once: true, passive: true }),
-    );
-    timer = window.setTimeout(fallback, 700);
-  };
-
+  // Stop a smooth jump is heading to (-1 = none): quick repeated arrow clicks add up from it, and the
+  // spy keeps its chip highlighted instead of flickering through the stops passed on the way.
+  let pending = -1;
 
   const show = (index: number, smooth: boolean): void => {
     const stop = stops[index];
     if (!stop) return;
-    invalidate();
-    if (isPinned()) {
-      const target = anchorY(index);
-      if (Math.abs(window.scrollY - target) < 1) return;
-      jumping = true;
-      jumpTarget = index;
-      window.scrollTo({ top: target, behavior: smooth ? behavior() : 'instant' });
-      settle(index);
-      return;
-    }
     // Stops snap to the centre (the strip is their offsetParent, so offsetLeft is in scroll coordinates).
     const left = stop.offsetLeft + stop.offsetWidth / 2 - strip.clientWidth / 2;
+    // An instant move (resize, keyboard focus) supersedes a running jump.
+    pending = smooth ? index : -1;
+    if (Math.abs(strip.scrollLeft - left) < 1) {
+      pending = -1;
+      return;
+    }
     strip.scrollTo({ left, behavior: smooth ? behavior() : 'instant' });
   };
 
@@ -290,13 +200,6 @@ const initSeasons = (): void => {
   };
 
   const currentIndex = (): number => {
-    const { pinned, top, pxPerStop } = measure();
-    // Pinned: the track's translate is linear in page scroll – no layout reads needed.
-    if (pinned) {
-      if (!pxPerStop) return 0;
-      return clamp(Math.round((window.scrollY - top) / pxPerStop), 0, stops.length - 1);
-    }
-    // Strip: measure what is actually centred.
     const centre = strip.getBoundingClientRect().left + strip.clientWidth / 2;
     let best = 0;
     let bestDistance = Infinity;
@@ -311,171 +214,54 @@ const initSeasons = (): void => {
     return best;
   };
 
-  /*
-   * „Magnet” (pinned only). CSS does the snapping: one invisible anchor per stop and
-   * `scroll-snap-type: y proximity` on the root while the section carries data-snap. data-snap is
-   * set only strictly inside the pinned range – resting on the first/last stop or anywhere outside
-   * the section, nothing snaps, so leaving (or stopping just above/below) never pulls back in.
-   */
-  const syncSnap = (): void => {
-    const { pinned, top, travel } = measure();
-    const y = window.scrollY;
-    const inside = pinned && inView && y > top + 1.5 && y < top + travel - 1.5;
-    if (inside !== root.hasAttribute('data-snap')) root.toggleAttribute('data-snap', inside);
-  };
-
-  /*
-   * Proximity alone has two gaps, closed at the end of each scroll gesture inside the range:
-   *  - from a resting stop, a short move (a wheel notch, a small trackpad nudge) is snapped straight
-   *    back – Chrome even refuses to move – so the user would be stuck: continue to the next stop in
-   *    the gesture's direction instead;
-   *  - a gesture ending between stops, beyond the snap distance (≈ 1/3 of the viewport in Chrome),
-   *    would rest half-way: finish it to the neighbouring stop in the gesture's direction.
-   *  Gestures ending outside the pinned range are left alone, so leaving is always free.
-   * Direction = the input's (wheel delta, scroll keys), else the net movement (scrollbar drag).
-   */
-  let gesture = false;
-  // Where the page last came to rest. The gesture starts from there: by the time the first wheel or
-  // scroll event is handled, the page may already have moved.
-  let restY = window.scrollY;
-  let gestureStartY = 0;
-  let gestureFrom = -1;
-  let intent = 0;
-  let gestureTimer = 0;
-  const beginGesture = (): void => {
-    if (gesture) return;
-    gesture = true;
-    gestureStartY = restY;
-    gestureFrom = restingAt(restY);
-    intent = 0;
-  };
-  const endGesture = (idle: boolean): void => {
-    window.clearTimeout(gestureTimer);
-    if (!gesture) {
-      if (idle) restY = window.scrollY;
-      return;
-    }
-    // Input went quiet but the page is still moving (smooth wheel / fling): scrollend follows.
-    if (!idle && performance.now() - lastScrollAt < 150) {
-      gestureTimer = window.setTimeout(() => endGesture(false), 150);
-      return;
-    }
-    gesture = false;
-    restY = window.scrollY;
-    syncSnap();
-    if (jumping) {
-      jumping = false;
-      return;
-    }
-    const { pinned, top, travel, pxPerStop } = measure();
-    const y = window.scrollY;
-    if (!pinned || !pxPerStop || y < top - 1 || y > top + travel + 1) return;
-    // No input and (almost) no net movement – e.g. a layout shift or a resnap: nothing to finish.
-    if (!intent && Math.abs(y - gestureStartY) < 2) return;
-    const dir = intent || Math.sign(y - gestureStartY);
-    const at = restingAt(y);
-    const position = (y - top) / pxPerStop;
-    // Between stops: onward in the gesture's direction – unless it only just crossed a stop without
-    // having rested on it (e.g. entering the section from above): then back to that stop.
-    const slack = gestureFrom >= 0 ? 0 : 0.25;
-    const onward =
-      dir > 0
-        ? position - Math.floor(position) < slack
-          ? Math.floor(position)
-          : Math.ceil(position)
-        : dir < 0
-          ? Math.ceil(position) - position < slack
-            ? Math.ceil(position)
-            : Math.floor(position)
-          : Math.round(position);
-    const target = at >= 0 ? (at === gestureFrom && dir ? at + dir : -1) : onward;
-    if (target >= 0 && target < stops.length && target !== at) show(target, true);
-  };
-  const onIntent = (dir: number): void => {
-    if (!isPinned()) return;
-    jumping = false;
-    beginGesture();
-    if (dir) intent = dir;
-    window.clearTimeout(gestureTimer);
-    gestureTimer = window.setTimeout(() => endGesture(false), 200);
-  };
-  window.addEventListener(
-    'wheel',
-    (event) => {
-      // Ctrl/⌘ + wheel is zoom (incl. the macOS trackpad pinch), not scrolling.
-      if (event.ctrlKey || event.metaKey) return;
-      onIntent(Math.sign(event.deltaY));
-    },
-    { passive: true },
-  );
-  const keyDirs: Record<string, number> = { ArrowDown: 1, PageDown: 1, ' ': 1, ArrowUp: -1, PageUp: -1 };
-  window.addEventListener('keydown', (event) => {
-    const dir = keyDirs[event.key];
-    const target = event.target as HTMLElement;
-    if (!dir || event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
-    // Only page-level scrolling keys: focus on the page itself or inside this section. Elsewhere,
-    // keys may drive other widgets (roving tabindex, summary, links in other strips).
-    const pageLevel = target === document.body || target === document.documentElement || root.contains(target);
-    if (!pageLevel) return;
-    if (target.isContentEditable || target.closest('input, textarea, select, button, [role="slider"]')) return;
-    onIntent(event.key === ' ' && event.shiftKey ? -1 : dir);
-  });
-  window.addEventListener('scrollend', () => endGesture(true));
-
   let spyFrame = 0;
-  let inView = false;
   const spy = (): void => {
     if (spyFrame) return;
-    if (!inView) {
-      root.removeAttribute('data-snap');
-      return;
-    }
     spyFrame = requestAnimationFrame(() => {
       spyFrame = 0;
-      syncSnap();
-      setActive(currentIndex());
+      const range = strip.scrollWidth - strip.clientWidth;
+      // Desktop stage progress bar (CSS reads it; harmless elsewhere).
+      root.style.setProperty('--progress', String(range > 0 ? clamp(strip.scrollLeft / range, 0, 1) : 0));
+      const index = currentIndex();
+      if (pending === index) pending = -1;
+      setActive(pending >= 0 ? pending : index);
     });
   };
 
-  new IntersectionObserver(([entry]) => {
-    inView = entry?.isIntersecting ?? false;
-    spy();
-  }).observe(root);
-  // Anything above the section changing height (late images, fonts) moves its top: re-measure.
-  new ResizeObserver(() => {
-    invalidate();
-    spy();
-  }).observe(document.body);
-  reduceMotion.addEventListener('change', () => {
-    invalidate();
-    spy();
-  });
-  window.addEventListener('scrollend', spy, { passive: true });
-  window.addEventListener(
-    'scroll',
-    () => {
-      lastScrollAt = performance.now();
-      if (isPinned()) beginGesture();
-      spy();
-    },
-    { passive: true },
-  );
   strip.addEventListener('scroll', spy, { passive: true });
-  window.addEventListener(
-    'resize',
+  strip.addEventListener(
+    'scrollend',
     () => {
-      invalidate();
+      pending = -1;
       spy();
     },
     { passive: true },
   );
+  // A swipe takes over from a running jump.
+  strip.addEventListener(
+    'touchstart',
+    () => {
+      pending = -1;
+    },
+    { passive: true },
+  );
+  // A width change alters --stop-w: keep the active stop centred. Height changes (late fonts/images
+  // in the strip layout) are ignored – they'd cut a running smooth jump short.
+  let lastWidth = -1;
+  new ResizeObserver(([entry]) => {
+    const width = entry?.contentRect.width ?? 0;
+    if (width === lastWidth) return;
+    lastWidth = width;
+    if (activeIndex >= 0) show(activeIndex, false);
+    spy();
+  }).observe(strip);
 
   links.forEach((link) => {
     link.addEventListener('click', (event) => {
       event.preventDefault();
       const index = Number(link.dataset.stopLink);
       setActive(index);
-      if (!isPinned()) strip.scrollIntoView({ block: 'nearest', behavior: behavior() });
+      strip.scrollIntoView({ block: 'nearest', behavior: behavior() });
       show(index, true);
     });
   });
@@ -484,7 +270,7 @@ const initSeasons = (): void => {
   steps.forEach((step) => {
     step.addEventListener('click', () => {
       if (step.getAttribute('aria-disabled') === 'true') return;
-      const from = jumping ? jumpTarget : activeIndex < 0 ? currentIndex() : activeIndex;
+      const from = pending >= 0 ? pending : activeIndex < 0 ? currentIndex() : activeIndex;
       const index = clamp(from + Number(step.dataset.step), 0, stops.length - 1);
       setActive(index);
       show(index, true);
@@ -499,21 +285,22 @@ const initSeasons = (): void => {
     if (stop) show(stops.indexOf(stop), false);
   });
 
-  // Back/forward cache restore: the page may come back at another position with stale state.
+  // Back/forward cache restore: stale state.
   window.addEventListener('pageshow', (event) => {
     if (!event.persisted) return;
-    cancelSettle();
-    window.clearTimeout(gestureTimer);
-    gesture = false;
-    jumping = false;
-    intent = 0;
-    restY = window.scrollY;
-    invalidate();
+    pending = -1;
     activeIndex = -1;
-    syncSnap();
     spy();
   });
 
+  // Arriving with a season's #hash: the browser may have scrolled the (hidden-overflow) strip to it
+  // or not – centre it explicitly.
+  const hashed = stops.findIndex((stop) => `#${stop.id}` === location.hash);
+  if (hashed >= 0) {
+    setActive(hashed);
+    show(hashed, false);
+  }
+  spy();
   // The chips are wired up – show them (CSS hides them without JS).
   root.dataset.ready = '';
 };
