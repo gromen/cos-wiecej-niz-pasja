@@ -1,5 +1,34 @@
 [
   {
+    "id": "94-szymkowiak",
+    "igPost": 94,
+    "player": "Mirosław Szymkowiak",
+    "season": "2026/27",
+    "seasonStart": 2026,
+    "competition": "Mecz retro Wisła – Chelsea",
+    "match": {
+      "pl": "Wisła Kraków Retro – Chelsea FC Retro, 24.05.2026",
+      "en": "Wisła Kraków Retro – Chelsea FC Retro, 24 May 2026"
+    },
+    "kind": "special",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "story": {
+      "pl": "Nietypowa koszulka – grana przez Mirka Szymkowiaka w meczu Wisła – Chelsea Retro, który odbył się 24 maja na bocznym boisku Wisły Kraków w rocznicę takiego spotkania z 1936 roku. Właśnie dlatego krojem przypomina strój z tamtych lat. Górą była Retro Biała Gwiazda.",
+      "en": "An unusual shirt – match-worn by Mirek Szymkowiak in the Wisła – Chelsea Retro game, played on 24 May on the Wisła Kraków side pitch to mark the anniversary of the same fixture from 1936. That is why its cut resembles the kit of those years. The Retro White Star came out on top."
+    },
+    "draft": false,
+    "images": {
+      "front": "../assets/shirts/94/front.webp",
+      "back": "../assets/shirts/94/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/94/original-1.jpg",
+      "../assets/shirts/94/original-2.jpg"
+    ]
+  },
+  {
     "id": "93-iliev-77",
     "igPost": 93,
     "player": "Ivica Iliev",
@@ -24,8 +53,8 @@
       "col": 18
     },
     "images": {
-      "front": "../assets/shirts/93/front.png",
-      "back": "../assets/shirts/93/back.png"
+      "front": "../assets/shirts/93/front.webp",
+      "back": "../assets/shirts/93/back.webp"
     },
     "originals": [
       "../assets/shirts/93/original-1.webp",
@@ -57,8 +86,8 @@
       "col": 17
     },
     "images": {
-      "front": "../assets/shirts/92/front.png",
-      "back": "../assets/shirts/92/back.png"
+      "front": "../assets/shirts/92/front.webp",
+      "back": "../assets/shirts/92/back.webp"
     },
     "originals": [
       "../assets/shirts/92/original-1.webp",
@@ -94,8 +123,8 @@
       "col": 16
     },
     "images": {
-      "front": "../assets/shirts/91/front.png",
-      "back": "../assets/shirts/91/back.png"
+      "front": "../assets/shirts/91/front.webp",
+      "back": "../assets/shirts/91/back.webp"
     },
     "originals": [
       "../assets/shirts/91/original-1.webp",
@@ -131,8 +160,8 @@
       "col": 15
     },
     "images": {
-      "front": "../assets/shirts/90/front.png",
-      "back": "../assets/shirts/90/back.png"
+      "front": "../assets/shirts/90/front.webp",
+      "back": "../assets/shirts/90/back.webp"
     },
     "originals": [
       "../assets/shirts/90/original-1.webp",
@@ -163,8 +192,8 @@
       "col": 14
     },
     "images": {
-      "front": "../assets/shirts/89/front.png",
-      "back": "../assets/shirts/89/back.png"
+      "front": "../assets/shirts/89/front.webp",
+      "back": "../assets/shirts/89/back.webp"
     },
     "originals": [
       "../assets/shirts/89/original-1.webp",
@@ -196,8 +225,8 @@
       "col": 13
     },
     "images": {
-      "front": "../assets/shirts/88/front.png",
-      "back": "../assets/shirts/88/back.png"
+      "front": "../assets/shirts/88/front.webp",
+      "back": "../assets/shirts/88/back.webp"
     },
     "originals": [
       "../assets/shirts/88/original-1.webp",
@@ -228,8 +257,8 @@
       "col": 12
     },
     "images": {
-      "front": "../assets/shirts/87/front.png",
-      "back": "../assets/shirts/87/back.png"
+      "front": "../assets/shirts/87/front.webp",
+      "back": "../assets/shirts/87/back.webp"
     },
     "originals": [
       "../assets/shirts/87/original-1.webp",
@@ -237,1109 +266,2627 @@
     ]
   },
   {
-    "id": "maczynski-29-r1k01",
-    "player": "Mączyński",
-    "number": 29,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 1
-    }
-  },
-  {
-    "id": "pawlowski-99-r1k02",
-    "player": "Pawłowski",
-    "number": 99,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 2
-    }
-  },
-  {
-    "id": "peszko-7-r1k03",
-    "player": "Peszko",
-    "number": 7,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 3
-    }
-  },
-  {
-    "id": "wasilewski-27-r1k04",
-    "player": "Wasilewski",
-    "number": 27,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 4
-    }
-  },
-  {
-    "id": "klemenz-5-r1k05",
-    "player": "Klemenz",
-    "number": 5,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 5
-    }
-  },
-  {
-    "id": "basha-10-r1k06",
-    "player": "Basha",
-    "number": 10,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 6
-    }
-  },
-  {
-    "id": "wojtkowski-26-r1k07",
-    "player": "Wojtkowski",
-    "number": 26,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 7
-    }
-  },
-  {
-    "id": "korczyn-51-r1k08",
-    "player": "Korczyn",
-    "number": 51,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 8
-    }
-  },
-  {
-    "id": "jovic-5-r1k09",
-    "player": "Jović",
-    "number": 5,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 9
-    }
-  },
-  {
-    "id": "ze-manuel-70-r1k10",
-    "player": "Zé Manuel",
-    "number": 70,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 10
-    }
-  },
-  {
-    "id": "holownia-14-r1k11",
-    "player": "Hołownia",
+    "id": "86-ondrasek-14",
+    "igPost": 86,
+    "player": "Zdeněk Ondrášek",
     "number": 14,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 11
-    }
-  },
-  {
-    "id": "m-zajac-15-r1k12",
-    "player": "M. Zając",
-    "number": 15,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 12
-    }
-  },
-  {
-    "id": "glowacki-6-r1k13",
-    "player": "Głowacki",
-    "number": 6,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 13
-    }
-  },
-  {
-    "id": "maczynski-29-r1k14",
-    "player": "Mączyński",
-    "number": 29,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 14
-    }
-  },
-  {
-    "id": "czekaj-3-r1k15",
-    "player": "Czekaj",
-    "number": 3,
-    "kind": "unknown",
+    "season": "2017/18",
+    "seasonStart": 2017,
+    "competition": "Lotto Ekstraklasa",
+    "match": {
+      "pl": "Pogoń Szczecin – Wisła Kraków 1:2 (Brlek, Carlitos), 14.07.2017",
+      "en": "Pogoń Szczecin – Wisła Kraków 1:2 (Brlek, Carlitos), 14 Jul 2017"
+    },
+    "kind": "away",
     "color": "white",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka popularnego Zdenka „Kobry” Ondráška, dobrze znanego wszystkim kibicom Białej Gwiazdy. Użyta w meczu z Pogonią Szczecin – Kobra rozegrał pełne 90 minut, a Wisła wygrała 2:1 po bramkach Brleka i Carlitosa.",
+      "en": "Shirt of the popular Zdeněk “Kobra” Ondrášek, well known to every White Star fan. Used in the game against Pogoń Szczecin – Kobra played the full 90 minutes and Wisła won 2:1 with goals from Brlek and Carlitos."
+    },
+    "draft": false,
     "wall": {
-      "row": 1,
-      "col": 15
-    }
+      "row": 5,
+      "col": 11
+    },
+    "images": {
+      "front": "../assets/shirts/86/front.webp",
+      "back": "../assets/shirts/86/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/86/original-1.jpg",
+      "../assets/shirts/86/original-2.jpg"
+    ]
   },
   {
-    "id": "buchalik-22-r1k16",
-    "player": "Buchalik",
-    "number": 22,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
+    "id": "85-swiatko-49",
+    "igPost": 85,
+    "player": "Piotr Świątko",
+    "number": 49,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "match-issued",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka przygotowana do rozgrywek Lotto Ekstraklasy w sezonie 2018/19.",
+      "en": "A shirt prepared for the 2018/19 Lotto Ekstraklasa season."
+    },
+    "draft": false,
     "wall": {
-      "row": 1,
-      "col": 16
-    }
+      "row": 5,
+      "col": 10
+    },
+    "images": {
+      "front": "../assets/shirts/85/front.webp",
+      "back": "../assets/shirts/85/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/85/original-1.jpg",
+      "../assets/shirts/85/original-2.jpg"
+    ]
   },
   {
-    "id": "broda-48-r1k17",
-    "player": "Broda",
-    "number": 48,
-    "kind": "goalkeeper",
-    "color": "green",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 1,
-      "col": 17
-    }
-  },
-  {
-    "id": "cwielong-86-r2k01",
-    "player": "Cwielong",
-    "number": 86,
-    "kind": "unknown",
+    "id": "84-duda-41",
+    "igPost": 84,
+    "player": "Kacper Duda",
+    "number": 41,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna 1 Liga",
+    "kind": "home",
     "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Rzadki model koszulki z „Kuchnią Vikinga” na plecach – zagraliśmy tak tylko dwa spotkania. Koszulka była „użyta” w obu tych meczach przez Kacpra.",
+      "en": "A rare version of the shirt with “Kuchnia Vikinga” on the back – we only played two games like this. Kacper “used” this shirt in both of them."
+    },
+    "draft": false,
     "wall": {
-      "row": 2,
-      "col": 1
-    }
+      "row": 5,
+      "col": 9
+    },
+    "images": {
+      "front": "../assets/shirts/84/front.webp",
+      "back": "../assets/shirts/84/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/84/original-1.jpg",
+      "../assets/shirts/84/original-2.jpg"
+    ]
   },
   {
-    "id": "nieznany-24-r2k02",
-    "player": "Do uzupełnienia",
-    "number": 24,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 2
-    }
-  },
-  {
-    "id": "boguski-9-r2k03",
-    "player": "Boguski",
+    "id": "83-boguski-9",
+    "igPost": 83,
+    "player": "Rafał Boguski",
     "number": 9,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 3
-    }
-  },
-  {
-    "id": "yeboah-40-r2k04",
-    "player": "Yeboah",
-    "number": 40,
-    "kind": "unknown",
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "home",
     "color": "red",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "story": {
+      "pl": "Koszulka „Bogusia”. Rafał to były reprezentant kraju – z orzełkiem na piersi rozegrał 6 meczów i zdobył 3 bramki, w tym jedną z San Marino już w 23. sekundzie, co jest najszybszą bramką dla naszej reprezentacji! Dla Białej Gwiazdy rozegrał 335 meczów, zdobywając 57 bramek.",
+      "en": "“Boguś’s” shirt. Rafał is a former international who won 6 caps and scored 3 goals, including one against San Marino after just 23 seconds – still the fastest goal ever for our national team! He played 335 games for the White Star, scoring 57 goals."
+    },
+    "draft": false,
     "wall": {
-      "row": 2,
-      "col": 4
-    }
-  },
-  {
-    "id": "basha-20-r2k05",
-    "player": "Basha",
-    "number": 20,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 5
-    }
-  },
-  {
-    "id": "zienczuk-17-r2k06",
-    "player": "Zieńczuk",
-    "number": 17,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 6
-    }
-  },
-  {
-    "id": "chuca-18-r2k07",
-    "player": "Chuca",
-    "number": 18,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 7
-    }
-  },
-  {
-    "id": "plewka-80-r2k08",
-    "player": "Plewka",
-    "number": 80,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
+      "row": 5,
       "col": 8
-    }
+    },
+    "images": {
+      "front": "../assets/shirts/83/front.webp",
+      "back": "../assets/shirts/83/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/83/original-1.jpg",
+      "../assets/shirts/83/original-2.jpg"
+    ]
   },
   {
-    "id": "wasilewski-27-r2k09",
-    "player": "Wasilewski",
-    "number": 27,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 9
-    }
-  },
-  {
-    "id": "blaszczykowski-16-r2k10",
-    "player": "Błaszczykowski",
-    "number": 16,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 10
-    }
-  },
-  {
-    "id": "guzmics-26-r2k11",
-    "player": "Guzmics",
-    "number": 26,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 11
-    }
-  },
-  {
-    "id": "burliga-21-r2k12",
-    "player": "Burliga",
-    "number": 21,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 12
-    }
-  },
-  {
-    "id": "cleber-25-r2k13",
-    "player": "Cleber",
-    "number": 25,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 13
-    }
-  },
-  {
-    "id": "zajac-36-r2k14",
-    "player": "Zając",
-    "number": 36,
-    "kind": "goalkeeper",
-    "color": "green",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 14
-    }
-  },
-  {
-    "id": "malecki-19-r2k15",
-    "player": "Małecki",
-    "number": 19,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 15
-    }
-  },
-  {
-    "id": "pawel-brozek-23-r2k16",
-    "player": "Paweł Brożek",
-    "number": 23,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 16
-    }
-  },
-  {
-    "id": "sadlok-4-r2k17",
-    "player": "Sadlok",
-    "number": 4,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 2,
-      "col": 17
-    }
-  },
-  {
-    "id": "ekwueme-26-r3k01",
-    "player": "Ekwueme",
-    "number": 26,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 1
-    }
-  },
-  {
-    "id": "buchalik-22-r3k02",
-    "player": "Buchalik",
-    "number": 22,
-    "kind": "goalkeeper",
-    "color": "green",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 2
-    }
-  },
-  {
-    "id": "mojta-15-r3k03",
-    "player": "Mójta",
-    "number": 15,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 3
-    }
-  },
-  {
-    "id": "gruszkowski-20-r3k04",
-    "player": "Gruszkowski",
-    "number": 20,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 4
-    }
-  },
-  {
-    "id": "manu-28-r3k05",
-    "player": "Manu",
-    "number": 28,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 5
-    }
-  },
-  {
-    "id": "colley-5-r3k06",
-    "player": "Colley",
-    "number": 5,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 6
-    }
-  },
-  {
-    "id": "bieganski-31-r3k07",
-    "player": "Biegański",
-    "number": 31,
-    "kind": "goalkeeper",
-    "color": "green",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 7
-    }
-  },
-  {
-    "id": "jaliens-2-r3k08",
-    "player": "Jaliens",
-    "number": 2,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 8
-    }
-  },
-  {
-    "id": "glowacki-6-r3k09",
-    "player": "Głowacki",
-    "number": 6,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 9
-    }
-  },
-  {
-    "id": "l-fernandez-10-r3k10",
-    "player": "L. Fernández",
-    "number": 10,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 10
-    }
-  },
-  {
-    "id": "sadlok-4-r3k11",
-    "player": "Sadlok",
-    "number": 4,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 11
-    }
-  },
-  {
-    "id": "lamey-31-r3k12",
-    "player": "Lamey",
-    "number": 31,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 12
-    }
-  },
-  {
-    "id": "broda-1-r3k13",
-    "player": "Broda",
+    "id": "82-broda-1",
+    "igPost": 82,
+    "player": "Kamil Broda",
     "number": 1,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "kind": "goalkeeper",
+    "color": "green",
+    "status": "match-issued",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Koszulka bramkarska przygotowana na sezon dla Kamila Brody. Co ciekawe, ten model ma klejoną gwiazdę, a nie naszywaną jak inne w tym sezonie.",
+      "en": "A goalkeeper shirt prepared for Kamil Broda for the season. Interestingly, this model has a heat-applied star rather than a sewn-on one like the others that season."
+    },
+    "draft": false,
+    "wall": {
+      "row": 5,
+      "col": 7
+    },
+    "images": {
+      "front": "../assets/shirts/82/front.webp",
+      "back": "../assets/shirts/82/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/82/original-1.jpg",
+      "../assets/shirts/82/original-2.jpg"
+    ]
+  },
+  {
+    "id": "80-skala-13",
+    "igPost": 80,
+    "player": "Boyko / Skała",
+    "number": 13,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 3 Liga",
     "kind": "unknown",
     "color": "blue",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "PRODiM",
+    "story": {
+      "pl": "Nietypowa pozycja w kolekcji – koszulka rezerw Wisły Kraków. Z tym numerem grało w sezonie 2024/25 dwóch zawodników: Radosław Skała i Danylo Boyko.",
+      "en": "An unusual item in the collection – a Wisła Kraków reserves shirt. Two players wore this number in the 2024/25 season: Radosław Skała and Danylo Boyko."
+    },
+    "draft": false,
     "wall": {
-      "row": 3,
-      "col": 13
-    }
+      "row": 5,
+      "col": 6
+    },
+    "images": {
+      "front": "../assets/shirts/80/front.webp",
+      "back": "../assets/shirts/80/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/80/original-1.jpg",
+      "../assets/shirts/80/original-2.jpg"
+    ]
   },
   {
-    "id": "szywacz-53-r3k14",
-    "player": "Szywacz",
-    "number": 53,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 14
-    }
-  },
-  {
-    "id": "bieganski-31-r3k15",
-    "player": "Biegański",
-    "number": 31,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 15
-    }
-  },
-  {
-    "id": "nieznany-12-r3k16",
-    "player": "Do uzupełnienia",
-    "number": 12,
-    "kind": "unknown",
-    "color": "other",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 16
-    }
-  },
-  {
-    "id": "basha-66-r3k17",
-    "player": "Basha",
-    "number": 66,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 3,
-      "col": 17
-    }
-  },
-  {
-    "id": "pawelek-81-r4k01",
-    "player": "Pawełek",
-    "number": 81,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 1
-    }
-  },
-  {
-    "id": "uryga-6-r4k02",
-    "player": "Uryga",
-    "number": 6,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 2
-    }
-  },
-  {
-    "id": "malecki-19-r4k03",
-    "player": "Małecki",
-    "number": 19,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 3
-    }
-  },
-  {
-    "id": "satrustegui-19-r4k04",
-    "player": "Satrústegui",
-    "number": 19,
-    "kind": "unknown",
+    "id": "79-jovic-5",
+    "igPost": 79,
+    "player": "Boban Jović",
+    "number": 5,
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "away",
     "color": "white",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "story": {
+      "pl": "Pierwsza oficjalna wymiana stała się faktem. Stan kolekcji: 74, a dwie kolejne koszulki już w kolejce.",
+      "en": "My first official swap is done. The collection now stands at 74, with two more shirts already in the queue."
+    },
+    "draft": false,
     "wall": {
-      "row": 4,
-      "col": 4
-    }
-  },
-  {
-    "id": "juszczyk-12-r4k05",
-    "player": "Juszczyk",
-    "number": 12,
-    "kind": "unknown",
-    "color": "other",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
+      "row": 5,
       "col": 5
-    }
+    },
+    "images": {
+      "front": "../assets/shirts/79/front.webp",
+      "back": "../assets/shirts/79/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/79/original-1.jpg",
+      "../assets/shirts/79/original-2.jpg"
+    ]
   },
   {
-    "id": "szota-17-r4k06",
-    "player": "Szota",
-    "number": 17,
-    "kind": "unknown",
+    "id": "78-sukiennicki-19",
+    "igPost": 78,
+    "player": "Olivier Sukiennicki",
+    "number": 19,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Kolejna koszulka domowa z sezonu 2024/25, ale z malutkim szczegółem – nie ma na niej małego prostokąta z napisem „official match kit”. To moja pierwsza wymiana.",
+      "en": "Another 2024/25 home shirt joins the collection, but with one tiny detail – it lacks the small rectangle reading “official match kit”. It is my first swap."
+    },
+    "draft": false,
+    "wall": {
+      "row": 5,
+      "col": 4
+    },
+    "images": {
+      "front": "../assets/shirts/78/front.webp",
+      "back": "../assets/shirts/78/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/78/original-1.jpg",
+      "../assets/shirts/78/original-2.jpg"
+    ]
+  },
+  {
+    "id": "77-zyro-14",
+    "igPost": 77,
+    "player": "Michał Żyro",
+    "number": 14,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna Puchar Polski",
+    "match": {
+      "pl": "Finał: Pogoń Szczecin – Wisła Kraków, 2.05.2024",
+      "en": "Final: Pogoń Szczecin – Wisła Kraków, 2 May 2024"
+    },
+    "kind": "away",
+    "color": "white",
+    "status": "match-issued",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Polowałem, grasowałem i mam – koszulka przygotowana do meczu finałowego na Narodowym!",
+      "en": "I hunted, I prowled and I got it – a shirt prepared for the final at the National Stadium!"
+    },
+    "draft": false,
+    "wall": {
+      "row": 5,
+      "col": 3
+    },
+    "images": {
+      "front": "../assets/shirts/77/front.webp",
+      "back": "../assets/shirts/77/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/77/original-1.jpg",
+      "../assets/shirts/77/original-2.jpg"
+    ]
+  },
+  {
+    "id": "76-sobolewski-7",
+    "igPost": 76,
+    "player": "Radosław Sobolewski",
+    "number": 7,
+    "season": "2006/07",
+    "seasonStart": 2006,
+    "competition": "Orange Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "unconfirmed",
+    "signed": false,
+    "maker": "Umbro",
+    "sponsor": "Tyskie",
+    "story": {
+      "pl": "Człowiek legenda Białej Gwiazdy oraz reprezentant Polski – w krakowskim klubie rozegrał prawie 200 spotkań. Zapamiętany przez trybuny jako niesamowity walczak w środku pola.",
+      "en": "A true White Star legend and Poland international, he played almost 200 games for the Kraków club. The stands remember him as an incredible fighter in midfield."
+    },
+    "draft": false,
+    "wall": {
+      "row": 5,
+      "col": 2
+    },
+    "images": {
+      "front": "../assets/shirts/76/front.webp",
+      "back": "../assets/shirts/76/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/76/original-1.jpg",
+      "../assets/shirts/76/original-2.jpg"
+    ]
+  },
+  {
+    "id": "75-malecki-19",
+    "igPost": 75,
+    "player": "Patryk Małecki",
+    "number": 19,
+    "season": "2010/11",
+    "seasonStart": 2010,
+    "competition": "Ekstraklasa",
+    "kind": "home",
     "color": "red",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Ostatnia koszulka 2024 roku, którą dostałem w prezencie, za co bardzo dziękuję. Celem na ten rok było dobicie do 70 trykotów, udało się dobić do 71. To był na pewno udany rok pod kątem kolekcjonerskim.",
+      "en": "The last shirt of 2024, which I received as a gift – thank you so much. The goal for that year was to reach 70 shirts, and I made it to 71. It was definitely a good year of collecting."
+    },
+    "draft": false,
     "wall": {
-      "row": 4,
-      "col": 6
-    }
+      "row": 5,
+      "col": 1
+    },
+    "images": {
+      "front": "../assets/shirts/75/front.webp",
+      "back": "../assets/shirts/75/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/75/original-1.jpg",
+      "../assets/shirts/75/original-2.jpg"
+    ]
   },
   {
-    "id": "sobczak-23-r4k07",
-    "player": "Sobczak",
-    "number": 23,
-    "kind": "unknown",
+    "id": "74-zwolinski-99",
+    "igPost": 74,
+    "player": "Łukasz Zwoliński",
+    "number": 99,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "match": {
+      "pl": "Polonia Warszawa – Wisła Kraków 3:2, 6.12.2024",
+      "en": "Polonia Warsaw – Wisła Kraków 3:2, 6 Dec 2024"
+    },
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Cel na 2024 rok spełniony – to 70. koszulka w kolekcji. Koszulka pochodzi z meczu przeciwko Polonii Warszawa z 6 grudnia 2024 r. Niestety przegraliśmy 3:2, a Łukasz został zmieniony w 63. minucie. Miałem okazję być wtedy w Warszawie na trybunach.",
+      "en": "The goal for 2024 is complete – this is shirt number 70 in the collection. It comes from the game against Polonia Warsaw on 6 December 2024. Sadly we lost 3:2, and Łukasz was substituted in the 63rd minute. I was in the stands in Warsaw that day."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 17
+    },
+    "images": {
+      "front": "../assets/shirts/74/front.webp",
+      "back": "../assets/shirts/74/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/74/original-1.jpg",
+      "../assets/shirts/74/original-2.jpg"
+    ]
+  },
+  {
+    "id": "73-kiss-13",
+    "igPost": 73,
+    "player": "Tamás Kiss",
+    "number": 13,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Puchar Polski",
+    "match": {
+      "pl": "1/16 finału: Siarka Tarnobrzeg – Wisła Kraków 2:3, 12.10.2024",
+      "en": "Round of 32: Siarka Tarnobrzeg – Wisła Kraków 2:3, 12 Oct 2024"
+    },
+    "kind": "home",
     "color": "red",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu 1/16 Pucharu Polski z Siarką Tarnobrzeg, rozegranego w Tarnobrzegu 12 października 2024 r. Wisła wygrała 3:2, a sam zawodnik pojawił się na murawie w 74. minucie.",
+      "en": "This shirt comes from the Polish Cup round-of-32 tie against Siarka Tarnobrzeg, played in Tarnobrzeg on 12 October 2024. Wisła won 3:2, and the player himself came on in the 74th minute."
+    },
+    "draft": false,
     "wall": {
       "row": 4,
-      "col": 7
-    }
+      "col": 16
+    },
+    "images": {
+      "front": "../assets/shirts/73/front.webp",
+      "back": "../assets/shirts/73/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/73/original-1.jpg",
+      "../assets/shirts/73/original-2.jpg"
+    ]
   },
   {
-    "id": "broda-46-r4k08",
-    "player": "Broda",
-    "number": 46,
-    "kind": "goalkeeper",
-    "color": "green",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 8
-    }
-  },
-  {
-    "id": "starzynski-54-r4k09",
-    "player": "Starzyński",
-    "number": 54,
-    "kind": "unknown",
-    "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 9
-    }
-  },
-  {
-    "id": "rodado-9-r4k10",
-    "player": "Rodado",
-    "number": 9,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 10
-    }
-  },
-  {
-    "id": "cisse-70-r4k11",
-    "player": "Cissé",
-    "number": 70,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 11
-    }
-  },
-  {
-    "id": "mlynski-11-r4k12",
-    "player": "Młyński",
-    "number": 11,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 12
-    }
-  },
-  {
-    "id": "lasicki-26-r4k13",
-    "player": "Łasicki",
-    "number": 26,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 13
-    }
-  },
-  {
-    "id": "letkiewicz-28-r4k14",
-    "player": "Letkiewicz",
-    "number": 28,
-    "kind": "unknown",
-    "color": "other",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 4,
-      "col": 14
-    }
-  },
-  {
-    "id": "fred-10-r4k15",
+    "id": "72-fred-10",
+    "igPost": 72,
     "player": "Fred",
     "number": 10,
-    "kind": "unknown",
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "match": {
+      "pl": "Wisła Kraków – Chrobry Głogów 3:0, 16.11.2024",
+      "en": "Wisła Kraków – Chrobry Głogów 3:0, 16 Nov 2024"
+    },
+    "kind": "third",
     "color": "blue",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu Wisła Kraków – Chrobry Głogów z 16 listopada 2024 r. Biała Gwiazda wygrała 3:0, a „Fred” pojawił się na boisku w 79. minucie, zmieniając Łukasza Zwolińskiego. Był to debiut trzeciego kompletu strojów.",
+      "en": "This shirt comes from the Wisła Kraków – Chrobry Głogów game on 16 November 2024. The White Star won 3:0, and “Fred” came on in the 79th minute, replacing Łukasz Zwoliński. It was the debut of the third kit."
+    },
+    "draft": false,
     "wall": {
       "row": 4,
       "col": 15
-    }
+    },
+    "images": {
+      "front": "../assets/shirts/72/front.webp",
+      "back": "../assets/shirts/72/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/72/original-1.jpg",
+      "../assets/shirts/72/original-2.jpg"
+    ]
   },
   {
-    "id": "kiss-13-r4k16",
-    "player": "Kiss",
-    "number": 13,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
+    "id": "71-letkiewicz-28",
+    "igPost": 71,
+    "player": "Patryk Letkiewicz",
+    "number": 28,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "match": {
+      "pl": "Wisła Kraków – GKS Tychy 0:0, 4.11.2024",
+      "en": "Wisła Kraków – GKS Tychy 0:0, 4 Nov 2024"
+    },
+    "kind": "goalkeeper",
+    "color": "yellow",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu Wisła Kraków – GKS Tychy z 4 listopada 2024 r. Na boisku padł bezbramkowy remis, a Patryk rozegrał w tym spotkaniu pełne 90 minut.",
+      "en": "This shirt comes from the Wisła Kraków – GKS Tychy game on 4 November 2024. It ended in a goalless draw, and Patryk played the full 90 minutes."
+    },
+    "draft": false,
     "wall": {
       "row": 4,
-      "col": 16
-    }
+      "col": 14
+    },
+    "images": {
+      "front": "../assets/shirts/71/front.webp",
+      "back": "../assets/shirts/71/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/71/original-1.jpg",
+      "../assets/shirts/71/original-2.jpg"
+    ]
   },
   {
-    "id": "zwolinski-99-r4k17",
-    "player": "Zwoliński",
-    "number": 99,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
+    "id": "70-lasicki-26",
+    "igPost": 70,
+    "player": "Igor Łasicki",
+    "number": 26,
+    "season": "2024/25",
+    "seasonStart": 2024,
+    "competition": "Betclic 1 Liga",
+    "match": {
+      "pl": "Pogoń Siedlce – Wisła Kraków 1:3, 5.10.2024",
+      "en": "Pogoń Siedlce – Wisła Kraków 1:3, 5 Oct 2024"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Texom",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu w Siedlcach z miejscową Pogonią z 5 października 2024 r. Wisła wygrała 3:1, a Igor rozegrał pełne 90 minut i został ukarany żółtą kartką. Miałem okazję być na tym meczu.",
+      "en": "This shirt comes from the game against Pogoń in Siedlce on 5 October 2024. Wisła won 3:1, and Igor played the full 90 minutes and was booked. I was lucky enough to be at that game."
+    },
+    "draft": false,
     "wall": {
       "row": 4,
-      "col": 17
-    }
+      "col": 13
+    },
+    "images": {
+      "front": "../assets/shirts/70/front.webp",
+      "back": "../assets/shirts/70/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/70/original-1.jpg",
+      "../assets/shirts/70/original-2.jpg"
+    ]
   },
   {
-    "id": "malecki-19-r5k01",
-    "player": "Małecki",
-    "number": 19,
-    "kind": "unknown",
+    "id": "69-mlynski-11",
+    "igPost": 69,
+    "player": "Mateusz Młyński",
+    "number": 11,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "kind": "home",
     "color": "red",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Bardzo ciekawa koszulka w mojej kolekcji – trzeba zwrócić uwagę na mały napis Astraada i tym razem duży Synerise. Dodatkowym smaczkiem jest fakt, że musiała być też używana w Pucharze Polski, ponieważ na rękawie ma ślady od szwu patcha pucharowego.",
+      "en": "A very interesting shirt in my collection – note the small Astraada lettering and, this time, the large Synerise one. An extra treat is that it must also have been used in the Polish Cup, because the sleeve shows stitch marks left by a cup patch."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 1
-    }
+      "row": 4,
+      "col": 12
+    },
+    "images": {
+      "front": "../assets/shirts/69/front.webp",
+      "back": "../assets/shirts/69/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/69/original-1.jpg",
+      "../assets/shirts/69/original-2.jpg"
+    ]
   },
   {
-    "id": "sobolewski-7-r5k02",
-    "player": "Sobolewski",
-    "number": 7,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 5,
-      "col": 2
-    }
-  },
-  {
-    "id": "zyro-14-r5k03",
-    "player": "Żyro",
-    "number": 14,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 5,
-      "col": 3
-    }
-  },
-  {
-    "id": "sukiennicki-19-r5k04",
-    "player": "Sukiennicki",
-    "number": 19,
-    "kind": "unknown",
+    "id": "68-cisse-70",
+    "igPost": 68,
+    "player": "Momo Cissé",
+    "number": 70,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "match": {
+      "pl": "Wisła Kraków – Odra Opole 1:0 (Młyński), 5.08.2022",
+      "en": "Wisła Kraków – Odra Opole 1:0 (Młyński), 5 Aug 2022"
+    },
+    "kind": "home",
     "color": "red",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu z Odrą Opole z 5.08.2022 r., wygranego przez Wiślaków 1:0 po trafieniu Mateusza Młyńskiego. Momo pojawił się na boisku w 78. minucie, zastępując Michała Żyro. Warto też zwrócić uwagę na układ sponsorów – mały napis Astraada oraz Synerise.",
+      "en": "This shirt comes from the game against Odra Opole on 5 August 2022, which Wisła won 1:0 thanks to a Mateusz Młyński goal. Momo came on in the 78th minute, replacing Michał Żyro. The sponsor layout is worth a look too – the small Astraada and Synerise lettering."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 4
-    }
+      "row": 4,
+      "col": 11
+    },
+    "images": {
+      "front": "../assets/shirts/68/front.webp",
+      "back": "../assets/shirts/68/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/68/original-1.jpg",
+      "../assets/shirts/68/original-2.jpg"
+    ]
   },
   {
-    "id": "jovic-5-r5k05",
-    "player": "Jović",
-    "number": 5,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
+    "id": "67-rodado-9",
+    "igPost": 67,
+    "player": "Ángel Rodado",
+    "number": 9,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna Puchar Polski",
+    "match": {
+      "pl": "Półfinał: Wisła Kraków – Piast Gliwice 2:1, 3.04.2024",
+      "en": "Semi-final: Wisła Kraków – Piast Gliwice 2:1, 3 Apr 2024"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-issued",
     "signed": false,
-    "draft": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Mam i ja koszulkę z drogi na Narodowy i do Europy! Przygotowana do półfinału Pucharu Polski z Piastem Gliwice z 3.04.2024 r. Wiślacy wygrali 2:1, a potem wiemy, co działo się na Narodowym – mecz obserwowałem z poziomu trybun.",
+      "en": "I’ve got a shirt from the road to the National Stadium and to Europe too! It was prepared for the Polish Cup semi-final against Piast Gliwice on 3 April 2024. Wisła won 2:1, and we all know what happened next at the National Stadium – I watched the game from the stands."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
+      "row": 4,
+      "col": 10
+    },
+    "images": {
+      "front": "../assets/shirts/67/front.webp",
+      "back": "../assets/shirts/67/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/67/original-1.jpg",
+      "../assets/shirts/67/original-2.jpg"
+    ]
+  },
+  {
+    "id": "66-starzynski-54",
+    "igPost": 66,
+    "player": "Piotr Starzyński",
+    "number": 54,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "Mecz towarzyski",
+    "match": {
+      "pl": "Wisła Kraków – Podbeskidzie Bielsko-Biała 1:1, 17.07.2021",
+      "en": "Wisła Kraków – Podbeskidzie Bielsko-Biała 1:1, 17 Jul 2021"
+    },
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Mimo przestoju na „rynku koszulkowym” dopisuję koszulkę nr 62 w szafie. Należąca do Piotrka koszulka pochodzi z przedsezonowego sparingu z Podbeskidziem Bielsko-Biała z 17 lipca 2021 r. Padł wynik 1:1, a Piotrek rozegrał 65 minut i został zmieniony przez Stefana Savicia.",
+      "en": "Despite a lull on the “shirt market”, I’m adding shirt number 62 to the wardrobe. Piotrek’s shirt comes from the pre-season friendly against Podbeskidzie Bielsko-Biała on 17 July 2021. It ended 1:1, and Piotrek played 65 minutes before being replaced by Stefan Savić."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 9
+    },
+    "images": {
+      "front": "../assets/shirts/66/front.webp",
+      "back": "../assets/shirts/66/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/66/original-1.jpg",
+      "../assets/shirts/66/original-2.jpg"
+    ]
+  },
+  {
+    "id": "65-broda-46",
+    "igPost": 65,
+    "player": "Kamil Broda",
+    "number": 46,
+    "season": "2017/18",
+    "seasonStart": 2017,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "goalkeeper",
+    "color": "green",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Rozpoczynam kolejną „dziesiątkę” zapełniania swojej szafy. Tym razem trykot nr 61.",
+      "en": "I’m starting the next “ten” in filling up my wardrobe. This time it’s shirt number 61."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 8
+    },
+    "images": {
+      "front": "../assets/shirts/65/front.webp",
+      "back": "../assets/shirts/65/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/65/original-1.jpg",
+      "../assets/shirts/65/original-2.jpg"
+    ]
+  },
+  {
+    "id": "64-sobczak-23",
+    "igPost": 64,
+    "player": "Szymon Sobczak",
+    "number": 23,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna 1 Liga",
+    "match": {
+      "pl": "Wisła Kraków – Miedź Legnica 2:0, 15.03.2024",
+      "en": "Wisła Kraków – Miedź Legnica 2:0, 15 Mar 2024"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka nr 60 w kolekcji należy do Szymka Sobczaka i pochodzi z domowego meczu przeciwko Miedzi Legnica z 15.03.2024 r. Nasi zawodnicy wygrali 2:0. Szymek rozegrał 85 minut i strzelił gola, ale po analizie VAR bramka nie została uznana z powodu spalonego.",
+      "en": "Shirt number 60 in the collection belongs to Szymek Sobczak and comes from the home game against Miedź Legnica on 15 March 2024. Our players won 2:0. Szymek played 85 minutes and put the ball in the net, but after a VAR review the goal was ruled out for offside."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 7
+    },
+    "images": {
+      "front": "../assets/shirts/64/front.webp",
+      "back": "../assets/shirts/64/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/64/original-1.jpg",
+      "../assets/shirts/64/original-2.jpg"
+    ]
+  },
+  {
+    "id": "63-szota-17",
+    "igPost": 63,
+    "player": "Serafin Szota",
+    "number": 17,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "Mecz towarzyski",
+    "match": {
+      "pl": "Glinik Gorlice – Wisła Kraków 0:6, 9.10.2021",
+      "en": "Glinik Gorlice – Wisła Kraków 0:6, 9 Oct 2021"
+    },
+    "kind": "special",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z meczu jubileuszowego zorganizowanego z okazji 100-lecia klubu Glinik Gorlice. Mecz odbył się 9 października 2021 r., a nasi zawodnicy wygrali 6:0. Serafin w tej koszulce pojawił się na boisku w drugiej połowie i zdobył bramkę w 52. minucie. To 59. koszulka w kolekcji.",
+      "en": "This shirt comes from the anniversary game held to mark the centenary of Glinik Gorlice. It was played on 9 October 2021 and our players won 6:0. Serafin came on in this shirt in the second half and scored in the 52nd minute. It is shirt number 59 in the collection."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 6
+    },
+    "images": {
+      "front": "../assets/shirts/63/front.webp",
+      "back": "../assets/shirts/63/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/63/original-1.jpg",
+      "../assets/shirts/63/original-2.jpg"
+    ]
+  },
+  {
+    "id": "62-juszczyk-12",
+    "igPost": 62,
+    "player": "Marcin Juszczyk",
+    "number": 12,
+    "season": "2008/09",
+    "seasonStart": 2008,
+    "competition": "Remes Puchar Polski",
+    "kind": "goalkeeper",
+    "color": "other",
+    "status": "match-issued",
+    "signed": false,
+    "maker": "Umbro",
+    "sponsor": "TF Kable",
+    "story": {
+      "pl": "Pierwsza wygrana licytacja i kolejna cegiełka w kolekcji – koszulka przygotowana do Remes Pucharu Polski. Cel na 2024 rok? To chyba liczba 70.",
+      "en": "My first auction win and another building block of the collection – a shirt prepared for the Remes Polish Cup. The goal for 2024? I think it’s the number 70."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
       "col": 5
-    }
+    },
+    "images": {
+      "front": "../assets/shirts/62/front.webp",
+      "back": "../assets/shirts/62/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/62/original-1.jpg",
+      "../assets/shirts/62/original-2.jpg"
+    ]
   },
   {
-    "id": "nieznany-13-r5k06",
-    "player": "Do uzupełnienia",
-    "number": 13,
+    "id": "61-satrustegui-19",
+    "igPost": 61,
+    "player": "Eneko Satrústegui",
+    "number": 19,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna 1 Liga",
+    "match": {
+      "pl": "Termalica Nieciecza – Wisła Kraków 2:1, 1.12.2023",
+      "en": "Termalica Nieciecza – Wisła Kraków 2:1, 1 Dec 2023"
+    },
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z wyjazdowego spotkania w Niecieczy z miejscową Termalicą z 1 grudnia 2023 r., niestety przegranego przez nas 2:1. Należy do hiszpańskiego stopera Wisły Kraków Eneko Satrústeguiego, który rozegrał 90 minut, a w 88. został ukarany żółtą kartką. Jak widać na zdjęciach, koszulka dalej posiada „trudy” tego spotkania.",
+      "en": "This shirt comes from the away game against Termalica in Nieciecza on 1 December 2023, which we unfortunately lost 2:1. It belongs to Wisła Kraków’s Spanish centre-back Eneko Satrústegui, who played 90 minutes and was booked in the 88th. As the photos show, the shirt still bears the marks of that battle."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 4
+    },
+    "images": {
+      "front": "../assets/shirts/61/front.webp",
+      "back": "../assets/shirts/61/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/61/original-1.jpg",
+      "../assets/shirts/61/original-2.jpg"
+    ]
+  },
+  {
+    "id": "60-malecki-19",
+    "igPost": 60,
+    "player": "Patryk Małecki",
+    "number": 19,
+    "season": "2014/15",
+    "seasonStart": 2014,
+    "competition": "Mecz towarzyski",
     "kind": "unknown",
     "color": "blue",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka przygotowana najprawdopodobniej do meczów przedsezonowych. Zawodnicy w sparingach występowali wtedy w jednym meczu z „patchami” na koszulkach, a niektórzy bez.",
+      "en": "A shirt most likely prepared for pre-season games. In friendlies at the time, some players wore shirts with patches and others without them in the same match."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 6
-    }
+      "row": 4,
+      "col": 3
+    },
+    "images": {
+      "front": "../assets/shirts/60/front.webp",
+      "back": "../assets/shirts/60/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/60/original-1.jpg",
+      "../assets/shirts/60/original-2.jpg"
+    ]
   },
   {
-    "id": "broda-1-r5k07",
-    "player": "Broda",
+    "id": "59-uryga-6",
+    "igPost": 59,
+    "player": "Alan Uryga",
+    "number": 6,
+    "season": "2023/24",
+    "seasonStart": 2023,
+    "competition": "Fortuna 1 Liga",
+    "match": {
+      "pl": "Wisła Kraków – Znicz Pruszków 6:2, 7.10.2023",
+      "en": "Wisła Kraków – Znicz Pruszków 6:2, 7 Oct 2023"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka kapitana Alana Urygi pochodzi z meczu Wisła Kraków – Znicz Pruszków, rozegranego 7 października 2023 r. Nasi zawodnicy wygrali u siebie przekonująco, aż 6:2, a Alan rozegrał w tym spotkaniu 90 minut.",
+      "en": "Captain Alan Uryga’s shirt comes from the Wisła Kraków – Znicz Pruszków game played on 7 October 2023. Our players won convincingly at home, 6:2, and Alan played the full 90 minutes."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 2
+    },
+    "images": {
+      "front": "../assets/shirts/59/front.webp",
+      "back": "../assets/shirts/59/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/59/original-1.jpg",
+      "../assets/shirts/59/original-2.jpg"
+    ]
+  },
+  {
+    "id": "58-pawelek-81",
+    "igPost": 58,
+    "player": "Mariusz Pawełek",
+    "number": 81,
+    "season": "2009/10",
+    "seasonStart": 2009,
+    "competition": "Ekstraklasa",
+    "kind": "goalkeeper",
+    "color": "blue",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "Umbro",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Kolejna bramkarska koszulka w kolekcji – należąca do Mariusza Pawełka, który z Białą Gwiazdą na piersi wystąpił w ponad stu meczach! Mariusz to również były reprezentant Polski.",
+      "en": "Another goalkeeper shirt in the collection – it belonged to Mariusz Pawełek, who played more than a hundred games with the White Star on his chest! Mariusz is also a former Poland international."
+    },
+    "draft": false,
+    "wall": {
+      "row": 4,
+      "col": 1
+    },
+    "images": {
+      "front": "../assets/shirts/58/front.webp",
+      "back": "../assets/shirts/58/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/58/original-1.jpg",
+      "../assets/shirts/58/original-2.jpg"
+    ]
+  },
+  {
+    "id": "57-basha-66",
+    "igPost": 57,
+    "player": "Vullnet Basha",
+    "number": 66,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Kolejna koszulka należy do byłego reprezentanta Albanii, Vullneta Bashy. W takich koszulkach ze sponsorem „Ważne z KIM Group” nasza drużyna rozegrała ostatnie dwa mecze sezonu 2022/23.",
+      "en": "The next shirt belongs to former Albania international Vullnet Basha. Our team played the last two games of the 2022/23 season in shirts like this, with the “Ważne z KIM Group” sponsor."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 17
+    },
+    "images": {
+      "front": "../assets/shirts/57/front.webp",
+      "back": "../assets/shirts/57/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/57/original-1.jpg",
+      "../assets/shirts/57/original-2.jpg"
+    ]
+  },
+  {
+    "id": "56-juszczyk-12",
+    "igPost": 56,
+    "player": "Marcin Juszczyk",
+    "number": 12,
+    "season": "2005/06",
+    "seasonStart": 2005,
+    "competition": "Mecz towarzyski",
+    "kind": "goalkeeper",
+    "color": "other",
+    "status": "unconfirmed",
+    "signed": false,
+    "maker": "Nike",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Przed państwem koszulka nr 50 w mojej „stajni” – mały jubileusz, o którym na początku nawet nie myślałem, ale koszulkowe życie wciąga i zaskakuje! Pochodzi najprawdopodobniej z meczów sparingowych między sezonami 2004/05 a 2005/06. Z nr 12 grał wtedy Marcin Juszczyk, a historii tej koszulki wciąż szukam.",
+      "en": "Presenting shirt number 50 in my “stable” – a small milestone I did not even think about at the start, but the shirt-collecting life draws you in and surprises you! It most likely comes from friendlies between the 2004/05 and 2005/06 seasons. Marcin Juszczyk wore number 12 then, and I am still tracing this shirt’s story."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 16
+    },
+    "images": {
+      "front": "../assets/shirts/56/front.webp",
+      "back": "../assets/shirts/56/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/56/original-1.jpg",
+      "../assets/shirts/56/original-2.jpg"
+    ]
+  },
+  {
+    "id": "55-bieganski-31",
+    "igPost": 55,
+    "player": "Mikołaj Biegański",
+    "number": 31,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Puchar Polski",
+    "kind": "goalkeeper",
+    "color": "blue",
+    "status": "match-issued",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka przygotowana do rozgrywek Pucharu Polski. Uroku dodaje jej mały defekt na numerze „1” – brak gwiazdy. No i jest to oczywiście 49. koszulka w kolekcji, czekamy na jubileuszową!",
+      "en": "A shirt prepared for the Polish Cup. A small flaw on the number “1” – the missing star – adds to its charm. And of course it is shirt number 49 in the collection, so we are waiting for the milestone one!"
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 15
+    },
+    "images": {
+      "front": "../assets/shirts/55/front.webp",
+      "back": "../assets/shirts/55/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/55/original-1.jpg",
+      "../assets/shirts/55/original-2.jpg"
+    ]
+  },
+  {
+    "id": "54-szywacz-53",
+    "igPost": 54,
+    "player": "Wiktor Szywacz",
+    "number": 53,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka należąca do młodego zawodnika Wisły, Wiktora Szywacza. Zaklejony z tyłu sponsor „Astraada” może świadczyć, że koszulka była również używana na zimowym obozie w Turcji.",
+      "en": "A shirt belonging to young Wisła player Wiktor Szywacz. The taped-over “Astraada” sponsor on the back may suggest the shirt was also used at the winter training camp in Turkey."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 14
+    },
+    "images": {
+      "front": "../assets/shirts/54/front.webp",
+      "back": "../assets/shirts/54/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/54/original-1.jpg",
+      "../assets/shirts/54/original-2.jpg"
+    ]
+  },
+  {
+    "id": "53-broda-1",
+    "igPost": 53,
+    "player": "Kamil Broda",
     "number": 1,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "kind": "goalkeeper",
+    "color": "blue",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka należąca do bramkarza Wisły, Kamila Brody. Co ciekawe, pochodzi z sezonu 2022/23, ale w takiej konfiguracji sponsorów zawodnicy wybiegli na boisko tylko w dwóch ostatnich meczach oraz w pechowym barażu z Puszczą Niepołomice. Na koszulce pojawił się dodatkowy sponsor „Ważne z KIM”.",
+      "en": "A shirt belonging to Wisła goalkeeper Kamil Broda. Interestingly, it is from the 2022/23 season, but the players took the pitch with this sponsor line-up only in the last two games and in the ill-fated play-off against Puszcza Niepołomice. An extra sponsor, “Ważne z KIM”, appeared on the shirt."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 13
+    },
+    "images": {
+      "front": "../assets/shirts/53/front.webp",
+      "back": "../assets/shirts/53/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/53/original-1.jpg",
+      "../assets/shirts/53/original-2.jpg"
+    ]
+  },
+  {
+    "id": "52-lamey-31",
+    "igPost": 52,
+    "player": "Michael Lamey",
+    "number": 31,
+    "season": "2011/12",
+    "seasonStart": 2011,
+    "competition": "T-Mobile Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka należąca do holenderskiego obrońcy, który w wiślackich barwach rozegrał 29 spotkań i zanotował 4 bramki.",
+      "en": "A shirt belonging to a Dutch defender who played 29 games in Wisła colours and scored 4 goals."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 12
+    },
+    "images": {
+      "front": "../assets/shirts/52/front.webp",
+      "back": "../assets/shirts/52/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/52/original-1.jpg",
+      "../assets/shirts/52/original-2.jpg"
+    ]
+  },
+  {
+    "id": "50-sadlok-4",
+    "igPost": 50,
+    "player": "Maciej Sadlok",
+    "number": 4,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "Puchar Polski",
+    "kind": "home",
+    "color": "red",
+    "status": "match-issued",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka przygotowana do rozgrywek Pucharu Polski w sezonie 2019/20. Niestety nasza przygoda nie trwała długo, bo już w 1/32 finału wyeliminował nas zespół Błękitni Stargard.",
+      "en": "A shirt prepared for the 2019/20 Polish Cup. Sadly our run did not last long, as Błękitni Stargard knocked us out in the round of 64."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 11
+    },
+    "images": {
+      "front": "../assets/shirts/50/front.webp",
+      "back": "../assets/shirts/50/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/50/original-1.jpg",
+      "../assets/shirts/50/original-2.jpg"
+    ]
+  },
+  {
+    "id": "49-fernandez-10",
+    "igPost": 49,
+    "player": "Luis Fernández",
+    "number": 10,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Puchar Polski",
+    "match": {
+      "pl": "1/8 finału: Motor Lublin – Wisła Kraków 1:0, 9.11.2022",
+      "en": "Round of 16: Motor Lublin – Wisła Kraków 1:0, 9 Nov 2022"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z przegranego przez nas meczu 1/8 finału Pucharu Polski z Motorem Lublin. Luis wszedł na boisko w 58. minucie, a koszulka wciąż nosi ślady użytkowania. Mecz odbył się 9 listopada 2022 r. w Lublinie i skończył się zwycięstwem gospodarzy 1:0. Miałem okazję na nim być.",
+      "en": "The shirt comes from our Polish Cup round-of-16 defeat to Motor Lublin. Luis came on in the 58th minute, and the shirt still shows signs of use. The match was played in Lublin on 9 November 2022 and the hosts won 1–0. I had the chance to be there."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 10
+    },
+    "images": {
+      "front": "../assets/shirts/49/front.webp",
+      "back": "../assets/shirts/49/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/49/original-1.jpg",
+      "../assets/shirts/49/original-2.jpg"
+    ]
+  },
+  {
+    "id": "48-glowacki-6",
+    "igPost": 48,
+    "player": "Arkadiusz Głowacki",
+    "number": 6,
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Cieszy druga w kolekcji koszulka należąca do legendy Wisły Kraków, a mojego piłkarskiego idola z dzieciństwa – Arka Głowackiego.",
+      "en": "I am delighted with my second shirt belonging to a Wisła Kraków legend and my childhood football idol – Arek Głowacki."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 9
+    },
+    "images": {
+      "front": "../assets/shirts/48/front.webp",
+      "back": "../assets/shirts/48/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/48/original-1.jpg",
+      "../assets/shirts/48/original-2.jpg"
+    ]
+  },
+  {
+    "id": "47-jaliens-2",
+    "igPost": 47,
+    "player": "Kew Jaliens",
+    "number": 2,
+    "season": "2011/12",
+    "seasonStart": 2011,
+    "competition": "T-Mobile Ekstraklasa",
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka należąca do reprezentanta Holandii, który w drużynie narodowej rozegrał 15 meczów i zdobył jedną bramkę. Dla Białej Gwiazdy grał w latach 2011–13, rozegrał w tym czasie 46 meczów i również zaliczył jedno trafienie – przeciwko Lechii Gdańsk.",
+      "en": "A shirt belonging to a Netherlands international who won 15 caps and scored one goal for the national team. He played for the White Star in 2011–13, made 46 appearances in that time and also scored once – against Lechia Gdańsk."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 8
+    },
+    "images": {
+      "front": "../assets/shirts/47/front.webp",
+      "back": "../assets/shirts/47/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/47/original-1.jpg",
+      "../assets/shirts/47/original-2.jpg"
+    ]
+  },
+  {
+    "id": "46-bieganski-31",
+    "igPost": 46,
+    "player": "Mikołaj Biegański",
+    "number": 31,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "Fortuna Puchar Polski",
+    "kind": "goalkeeper",
+    "color": "green",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulkę zdobyłem jeszcze w 2022 roku, ale zostawiłem ją na mocny początek kolejnego roku poszukiwań. Cel na 2023 rok to przekroczyć barierę 50 trykotów!",
+      "en": "I got this shirt back in 2022, but saved it to start another year of hunting on a strong note. The goal for 2023 is to pass the 50-shirt mark!"
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 7
+    },
+    "images": {
+      "front": "../assets/shirts/46/front.webp",
+      "back": "../assets/shirts/46/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/46/original-1.jpg",
+      "../assets/shirts/46/original-2.jpg"
+    ]
+  },
+  {
+    "id": "45-colley-5",
+    "igPost": 45,
+    "player": "Joseph Colley",
+    "number": 5,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "PKO Ekstraklasa",
+    "match": {
+      "pl": "Wisła Kraków – Pogoń Szczecin 1:4, 18.03.2022",
+      "en": "Wisła Kraków – Pogoń Szczecin 1:4, 18 Mar 2022"
+    },
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka szwedzkiego stopera Josepha Colleya z przegranego 1:4 meczu z Pogonią Szczecin, rozegranego 18 marca 2022 r. Joseph zagrał 90 minut i wpisał się też na listę strzelców – niestety dla Portowców. Koszulka wciąż ma zabrudzenia, przez co staje się jeszcze bardziej wyjątkowa.",
+      "en": "The shirt of Swedish centre-back Joseph Colley from the 4–1 defeat to Pogoń Szczecin on 18 March 2022. Joseph played 90 minutes and also got on the scoresheet – unfortunately, for Pogoń. The shirt is still dirty, which makes it even more special."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 6
+    },
+    "images": {
+      "front": "../assets/shirts/45/front.webp",
+      "back": "../assets/shirts/45/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/45/original-1.jpg",
+      "../assets/shirts/45/original-2.jpg"
+    ]
+  },
+  {
+    "id": "44-manu-28",
+    "igPost": 44,
+    "player": "Elvis Manu",
+    "number": 28,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "PKO Ekstraklasa",
+    "match": {
+      "pl": "Wisła Kraków – Cracovia 0:0 (derby Krakowa), 1.05.2022",
+      "en": "Wisła Kraków – Cracovia 0:0 (Kraków derby), 1 May 2022"
+    },
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z derbów Krakowa, w których Wisła zremisowała 0:0 z Cracovią. W meczu rozegranym 1 maja 2022 r. Elvis Manu spędził na boisku 78 minut. Koszulka nadal nosi ślady użytkowania.",
+      "en": "The shirt comes from the Kraków derby, in which Wisła drew 0–0 with Cracovia. Elvis Manu played 78 minutes in the match on 1 May 2022. The shirt still shows signs of use."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 5
+    },
+    "images": {
+      "front": "../assets/shirts/44/front.webp",
+      "back": "../assets/shirts/44/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/44/original-1.jpg",
+      "../assets/shirts/44/original-2.jpg"
+    ]
+  },
+  {
+    "id": "43-gruszkowski-20",
+    "igPost": 43,
+    "player": "Konrad Gruszkowski",
+    "number": 20,
+    "season": "2022/23",
+    "seasonStart": 2022,
+    "competition": "Fortuna 1 Liga",
+    "match": {
+      "pl": "2. kolejka: Wisła Kraków – Resovia Rzeszów 2:0 (Żyro, Łasicki), 22.07.2022",
+      "en": "Matchday 2: Wisła Kraków – Resovia Rzeszów 2:0 (Żyro, Łasicki), 22 Jul 2022"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka Konrada Gruszkowskiego, wychowanka Wisły Kraków, z meczu drugiej kolejki z Resovią Rzeszów, wygranego przez piłkarzy Białej Gwiazdy 2:0. Konrad zameldował się na boisku w 77. minucie. Bramki zdobyli Michał Żyro i Igor Łasicki. Mecz odbył się 22 lipca 2022 r.",
+      "en": "The shirt of Wisła Kraków academy product Konrad Gruszkowski, from the matchday 2 game against Resovia Rzeszów, which the White Star won 2–0. Konrad came on in the 77th minute. Michał Żyro and Igor Łasicki scored. The match was played on 22 July 2022."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 4
+    },
+    "images": {
+      "front": "../assets/shirts/43/front.webp",
+      "back": "../assets/shirts/43/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/43/original-1.jpg",
+      "../assets/shirts/43/original-2.jpg"
+    ]
+  },
+  {
+    "id": "42-mojta-15",
+    "igPost": 42,
+    "player": "Adam Mójta",
+    "number": 15,
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Szlachetna Paczka",
+    "story": {
+      "pl": "Koszulka należąca do byłego obrońcy Wisły Kraków, który dla Białej Gwiazdy zagrał 10 razy i zdobył 2 bramki. To koszulka ze szczególnym emblematem „Szlachetnej Paczki”. Pamiętajmy, pomaganie wraca.",
+      "en": "A shirt belonging to a former Wisła Kraków defender who played 10 times for the White Star and scored 2 goals. It carries the special “Szlachetna Paczka” (Noble Gift) charity emblem. Remember, helping others comes back to you."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 3
+    },
+    "images": {
+      "front": "../assets/shirts/42/front.webp",
+      "back": "../assets/shirts/42/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/42/original-1.jpg",
+      "../assets/shirts/42/original-2.jpg"
+    ]
+  },
+  {
+    "id": "41-buchalik-22",
+    "igPost": 41,
+    "player": "Michał Buchalik",
+    "number": 22,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "goalkeeper",
+    "color": "green",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka należąca do byłego już bramkarza Michała Buchalika, który dla Wisły rozegrał ponad 120 meczów.",
+      "en": "A shirt belonging to now former goalkeeper Michał Buchalik, who played more than 120 games for Wisła."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 2
+    },
+    "images": {
+      "front": "../assets/shirts/41/front.webp",
+      "back": "../assets/shirts/41/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/41/original-1.jpg",
+      "../assets/shirts/41/original-2.jpg"
+    ]
+  },
+  {
+    "id": "40-ekwueme-26",
+    "igPost": 40,
+    "player": "Martins Ekwueme",
+    "number": 26,
+    "season": "2003/04",
+    "seasonStart": 2003,
+    "competition": "I liga",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": false,
+    "maker": "Nike",
+    "sponsor": "Era",
+    "story": {
+      "pl": "Kolejna koszulka w kolekcji, należąca kiedyś do nigeryjskiego pomocnika Martinsa Ekwueme, który grał dla Wisły w latach 2003–05 i w sumie rozegrał 13 spotkań.",
+      "en": "Another shirt in the collection, once belonging to Nigerian midfielder Martins Ekwueme, who played for Wisła in 2003–05 and made 13 appearances in total."
+    },
+    "draft": false,
+    "wall": {
+      "row": 3,
+      "col": 1
+    },
+    "images": {
+      "front": "../assets/shirts/40/front.webp",
+      "back": "../assets/shirts/40/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/40/original-1.jpg",
+      "../assets/shirts/40/original-2.jpg"
+    ]
+  },
+  {
+    "id": "39-sadlok-4",
+    "igPost": 39,
+    "player": "Maciej Sadlok",
+    "number": 4,
+    "season": "2021/22",
+    "seasonStart": 2021,
+    "competition": "Fortuna Puchar Polski",
+    "match": {
+      "pl": "Mecz z Olimpią Grudziądz – odpadnięcie po rzutach karnych",
+      "en": "Tie against Olimpia Grudziądz – eliminated on penalties"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "Orlen Oil",
+    "story": {
+      "pl": "Koszulka pochodzi z pechowego dla nas meczu, w którym odpadliśmy po karnych z trzecioligową Olimpią Grudziądz. Maciek rozegrał cały mecz i został ukarany żółtą kartką.",
+      "en": "The shirt comes from an unlucky game for us, in which we went out on penalties to third-tier Olimpia Grudziądz. Maciek played the whole match and was shown a yellow card."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 17
+    },
+    "images": {
+      "front": "../assets/shirts/39/front.webp",
+      "back": "../assets/shirts/39/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/39/original-1.jpg",
+      "../assets/shirts/39/original-2.jpg"
+    ]
+  },
+  {
+    "id": "38-brozek-23",
+    "igPost": 38,
+    "player": "Paweł Brożek",
+    "number": 23,
+    "season": "2014/15",
+    "seasonStart": 2014,
+    "competition": "T-Mobile Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Tym razem do mojej kolekcji trafia prawdziwa perełka – koszulka legendy Wisły Kraków, Pawła Brożka! Tego człowieka ani w Krakowie, ani w całej Polsce przedstawiać nie trzeba.",
+      "en": "This time a real gem joins my collection – the shirt of Wisła Kraków legend Paweł Brożek! He needs no introduction, either in Kraków or anywhere in Poland."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 16
+    },
+    "images": {
+      "front": "../assets/shirts/38/front.webp",
+      "back": "../assets/shirts/38/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/38/original-1.jpg",
+      "../assets/shirts/38/original-2.jpg"
+    ]
+  },
+  {
+    "id": "37-malecki-19",
+    "igPost": 37,
+    "player": "Patryk Małecki",
+    "number": 19,
+    "season": "2011/12",
+    "seasonStart": 2011,
+    "competition": "Superpuchar Polski",
+    "kind": "home",
+    "color": "red",
+    "status": "unconfirmed",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka zawodnika, którego krakowskim kibicom przedstawiać nie trzeba – Patryka Małeckiego. Ponad 200 meczów dla Białej Gwiazdy.",
+      "en": "The shirt of a player who needs no introduction to Kraków fans – Patryk Małecki. More than 200 games for the White Star."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 15
+    },
+    "images": {
+      "front": "../assets/shirts/37/front.webp",
+      "back": "../assets/shirts/37/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/37/original-1.jpg",
+      "../assets/shirts/37/original-2.jpg"
+    ]
+  },
+  {
+    "id": "36-zajac-36",
+    "igPost": 36,
+    "player": "Mateusz Zając",
+    "number": 36,
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
     "kind": "goalkeeper",
     "color": "green",
     "status": "unconfirmed",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "Szlachetna Paczka",
+    "story": {
+      "pl": "Koszulka należąca do Mateusza Zająca, wychowanka Akademii Wisły Kraków i trzeciego bramkarza drużyny seniorów.",
+      "en": "A shirt belonging to Mateusz Zając, a Wisła Kraków Academy graduate and the first team’s third-choice goalkeeper."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 7
-    }
+      "row": 2,
+      "col": 14
+    },
+    "images": {
+      "front": "../assets/shirts/36/front.webp",
+      "back": "../assets/shirts/36/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/36/original-1.jpg",
+      "../assets/shirts/36/original-2.jpg"
+    ]
   },
   {
-    "id": "boguski-9-r5k08",
-    "player": "Boguski",
-    "number": 9,
-    "kind": "unknown",
+    "id": "35-cleber-25",
+    "igPost": 35,
+    "player": "Cleber",
+    "number": 25,
+    "season": "2008/09",
+    "seasonStart": 2008,
+    "competition": "el. Ligi Mistrzów",
+    "kind": "third",
+    "color": "blue",
+    "status": "match-issued",
+    "signed": true,
+    "maker": "Umbro",
+    "sponsor": "TF Kable",
+    "story": {
+      "pl": "Bardzo ciekawa koszulka Clebera, najprawdopodobniej z trzeciego kompletu przygotowanego na eliminacje Ligi Mistrzów, w których Wisła grała jednak tylko w czerwonych i białych strojach. Clebera pamiętamy z bramki, która dała nam wygraną 1:0 ze słynną Barceloną, choć w dwumeczu byliśmy słabsi. Ślad po odklejonym „patchu meczowym” na rękawie może świadczyć, że koszulki użyto też w innych rozgrywkach.",
+      "en": "A very interesting Cleber shirt, most likely from the third kit prepared for the Champions League qualifiers, in which Wisła nevertheless played only in red and white. We remember Cleber for the goal that gave us a 1–0 win over the famous Barcelona, although we lost on aggregate. The mark left by a removed match patch on the sleeve may suggest the shirt was also used in other competitions."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 13
+    },
+    "images": {
+      "front": "../assets/shirts/35/front.webp",
+      "back": "../assets/shirts/35/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/35/original-1.jpg",
+      "../assets/shirts/35/original-2.jpg"
+    ]
+  },
+  {
+    "id": "34-burliga-21",
+    "igPost": 34,
+    "player": "Łukasz Burliga",
+    "number": 21,
+    "season": "2012/13",
+    "seasonStart": 2012,
+    "competition": "Puchar Polski",
+    "kind": "home",
     "color": "red",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Łukasz Burliga rozegrał dla Wisły Kraków ponad 150 spotkań!",
+      "en": "Łukasz Burliga played more than 150 games for Wisła Kraków!"
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 8
-    }
+      "row": 2,
+      "col": 12
+    },
+    "images": {
+      "front": "../assets/shirts/34/front.webp",
+      "back": "../assets/shirts/34/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/34/original-1.jpg",
+      "../assets/shirts/34/original-2.jpg"
+    ]
   },
   {
-    "id": "duda-41-r5k09",
-    "player": "Duda",
-    "number": 41,
-    "kind": "unknown",
-    "color": "red",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 5,
-      "col": 9
-    }
-  },
-  {
-    "id": "swiatko-49-r5k10",
-    "player": "Świątko",
-    "number": 49,
-    "kind": "unknown",
+    "id": "33-guzmics-26",
+    "igPost": 33,
+    "player": "Richard Guzmics",
+    "number": 26,
+    "season": "2015/16",
+    "seasonStart": 2015,
+    "competition": "Ekstraklasa",
+    "kind": "away",
     "color": "white",
-    "status": "unconfirmed",
+    "status": "match-worn",
     "signed": false,
-    "draft": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Tym razem w moje ręce wpada koszulka reprezentanta Węgier! Polak, Węgier – dwa bratanki.",
+      "en": "This time a Hungary international’s shirt lands in my hands! Pole and Hungarian – two good friends."
+    },
+    "draft": false,
     "wall": {
-      "row": 5,
-      "col": 10
-    }
-  },
-  {
-    "id": "ondrasek-14-r5k11",
-    "player": "Ondrášek",
-    "number": 14,
-    "kind": "unknown",
-    "color": "white",
-    "status": "unconfirmed",
-    "signed": false,
-    "draft": true,
-    "wall": {
-      "row": 5,
+      "row": 2,
       "col": 11
-    }
+    },
+    "images": {
+      "front": "../assets/shirts/33/front.webp",
+      "back": "../assets/shirts/33/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/33/original-1.jpg",
+      "../assets/shirts/33/original-2.jpg"
+    ]
+  },
+  {
+    "id": "32-blaszczykowski-16",
+    "igPost": 32,
+    "player": "Jakub Błaszczykowski",
+    "number": 16,
+    "season": "2020/21",
+    "seasonStart": 2020,
+    "competition": "PKO Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Kuby Błaszczykowskiego z rundy jesiennej sezonu 2020/21. Tu wystarczy przeczytać nazwisko.",
+      "en": "Kuba Błaszczykowski’s shirt from the autumn round of the 2020/21 season. The name says it all."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 10
+    },
+    "images": {
+      "front": "../assets/shirts/32/front.webp",
+      "back": "../assets/shirts/32/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/32/original-1.jpg",
+      "../assets/shirts/32/original-2.jpg"
+    ]
+  },
+  {
+    "id": "31-wasilewski-27",
+    "igPost": 31,
+    "player": "Marcin Wasilewski",
+    "number": 27,
+    "season": "2017/18",
+    "seasonStart": 2017,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "third",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Trzeci komplet strojów i koszulka należąca do Marcina Wasilewskiego.",
+      "en": "The third kit, in a shirt belonging to Marcin Wasilewski."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 9
+    },
+    "images": {
+      "front": "../assets/shirts/31/front.webp",
+      "back": "../assets/shirts/31/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/31/original-1.jpg",
+      "../assets/shirts/31/original-2.jpg"
+    ]
+  },
+  {
+    "id": "30-plewka-80",
+    "igPost": 30,
+    "player": "Patryk Plewka",
+    "number": 80,
+    "season": "2020/21",
+    "seasonStart": 2020,
+    "competition": "PKO Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Macron",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Wyjazdowa koszulka z sezonu 2020/21 należąca do naszego wychowanka Patryka Plewki.",
+      "en": "An away shirt from the 2020/21 season belonging to our academy graduate Patryk Plewka."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 8
+    },
+    "images": {
+      "front": "../assets/shirts/30/front.webp",
+      "back": "../assets/shirts/30/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/30/original-1.jpg",
+      "../assets/shirts/30/original-2.jpg"
+    ]
+  },
+  {
+    "id": "29-chuca-18",
+    "igPost": 29,
+    "player": "Chuca",
+    "number": 18,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Wyjazdowa koszulka Victora Moya Martineza, popularnego „Chuci”, który występował dla Białej Gwiazdy w latach 2019–21.",
+      "en": "The away shirt of Victor Moya Martinez, popularly known as “Chuca”, who played for the White Star from 2019 to 2021."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 7
+    },
+    "images": {
+      "front": "../assets/shirts/29/front.webp",
+      "back": "../assets/shirts/29/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/29/original-1.jpg",
+      "../assets/shirts/29/original-2.jpg"
+    ]
+  },
+  {
+    "id": "28-zienczuk-17",
+    "igPost": 28,
+    "player": "Marek Zieńczuk",
+    "number": 17,
+    "season": "2015/16",
+    "seasonStart": 2015,
+    "competition": "Gwiazdy dla Białej Gwiazdy",
+    "match": {
+      "pl": "Gwiazdy dla Białej Gwiazdy, 10.10.2015",
+      "en": "Gwiazdy dla Białej Gwiazdy (Stars for the White Star), 10 Oct 2015"
+    },
+    "kind": "special",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka Marka Zieńczuka, który w latach 2004–2009 rozegrał dla Białej Gwiazdy ponad 100 meczów.",
+      "en": "The shirt of Marek Zieńczuk, who played more than 100 games for the White Star between 2004 and 2009."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 6
+    },
+    "images": {
+      "front": "../assets/shirts/28/front.webp",
+      "back": "../assets/shirts/28/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/28/original-1.jpg",
+      "../assets/shirts/28/original-2.jpg"
+    ]
+  },
+  {
+    "id": "27-basha-20",
+    "igPost": 27,
+    "player": "Vullnet Basha",
+    "number": 20,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Mecz o Puchar Henryka Reymana",
+    "match": {
+      "pl": "Mecz o Puchar Henryka Reymana: Wisła Kraków – AS Monaco, 7.07.2018",
+      "en": "Henryk Reyman Cup match: Wisła Kraków – AS Monaco, 7 Jul 2018"
+    },
+    "kind": "special",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Vullneta Bashy z meczu Wisły Kraków z AS Monaco o Puchar Henryka Reymana.",
+      "en": "Vullnet Basha’s shirt from Wisła Kraków’s game against AS Monaco for the Henryk Reyman Cup."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 5
+    },
+    "images": {
+      "front": "../assets/shirts/27/front.webp",
+      "back": "../assets/shirts/27/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/27/original-1.jpg",
+      "../assets/shirts/27/original-2.jpg"
+    ]
+  },
+  {
+    "id": "26-yeboah-40",
+    "igPost": 26,
+    "player": "Yaw Yeboah",
+    "number": 40,
+    "season": "2020/21",
+    "seasonStart": 2020,
+    "competition": "PKO Ekstraklasa",
+    "match": {
+      "pl": "Wisła Kraków – Lech Poznań 1:2, 8.05.2021",
+      "en": "Wisła Kraków – Lech Poznań 1:2, 8 May 2021"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Macron",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Yawa Yeboaha z niestety przegranego 1:2 meczu Wisły Kraków z Lechem Poznań (8.05.2021). Ghański pomocnik Wisły rozegrał w nim 87 minut.",
+      "en": "Yaw Yeboah’s shirt from Wisła Kraków’s unfortunately lost game against Lech Poznań (1:2, 8 May 2021). Wisła’s Ghanaian midfielder played 87 minutes."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 4
+    },
+    "images": {
+      "front": "../assets/shirts/26/front.webp",
+      "back": "../assets/shirts/26/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/26/original-1.jpg",
+      "../assets/shirts/26/original-2.jpg"
+    ]
+  },
+  {
+    "id": "25-boguski-9",
+    "igPost": 25,
+    "player": "Rafał Boguski",
+    "number": 9,
+    "season": "2011/12",
+    "seasonStart": 2011,
+    "competition": "el. Ligi Mistrzów",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka należąca do Rafała Boguskiego, jednej z legend naszej kochanej Wisełki, który z Gwiazdą na piersi rozegrał ponad 350 spotkań. Z Wisłą Kraków związany od sezonu 2005/06, z roczną przerwą na wypożyczenie.",
+      "en": "A shirt belonging to Rafał Boguski, one of the legends of our beloved Wisełka, who has played more than 350 games with the Star on his chest. He has been with Wisła Kraków since the 2005/06 season, apart from a one-year loan spell."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 3
+    },
+    "images": {
+      "front": "../assets/shirts/25/front.webp",
+      "back": "../assets/shirts/25/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/25/original-1.jpg",
+      "../assets/shirts/25/original-2.jpg"
+    ]
+  },
+  {
+    "id": "23-vidlicka-24",
+    "igPost": 23,
+    "player": "Vlastimil Vidlička",
+    "number": 24,
+    "season": "2004/05",
+    "seasonStart": 2004,
+    "competition": "Idea Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "Nike",
+    "sponsor": "Era",
+    "story": {
+      "pl": "Koszulka Vlastimila Vidlički z mistrzowskiego sezonu naszej drużyny. Czeski obrońca, wypożyczony do Wisły Kraków w 2005 roku, rozegrał dla Białej Gwiazdy 7 spotkań.",
+      "en": "Vlastimil Vidlička’s shirt from our team’s championship season. The Czech defender, loaned to Wisła Kraków in 2005, played 7 games for the White Star."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 2
+    },
+    "images": {
+      "front": "../assets/shirts/23/front.webp",
+      "back": "../assets/shirts/23/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/23/original-1.jpg",
+      "../assets/shirts/23/original-2.jpg"
+    ]
+  },
+  {
+    "id": "22-cwielong-86",
+    "igPost": 22,
+    "player": "Piotr Ćwielong",
+    "number": 86,
+    "season": "2009/10",
+    "seasonStart": 2009,
+    "competition": "Puchar Polski",
+    "match": {
+      "pl": "Puchar Polski: mecz Wisły z MKS Bytovią II Bytów",
+      "en": "Polish Cup: Wisła v MKS Bytovia II Bytów"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Umbro",
+    "sponsor": "bet-at-home",
+    "story": {
+      "pl": "Koszulka Piotra Ćwielonga z drugiej połowy meczu Pucharu Polski z MKS Bytovią II Bytów. Piotr Ćwielong reprezentował barwy Wisły od 2007 do 2010 roku i w tym czasie w 36 meczach zdobył 4 bramki.",
+      "en": "Piotr Ćwielong’s shirt from the second half of the Polish Cup game against MKS Bytovia II Bytów. Ćwielong played for Wisła from 2007 to 2010, scoring 4 goals in 36 games."
+    },
+    "draft": false,
+    "wall": {
+      "row": 2,
+      "col": 1
+    },
+    "images": {
+      "front": "../assets/shirts/22/front.webp",
+      "back": "../assets/shirts/22/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/22/original-1.jpg",
+      "../assets/shirts/22/original-2.jpg"
+    ]
+  },
+  {
+    "id": "21-broda-48",
+    "igPost": 21,
+    "player": "Kamil Broda",
+    "number": 48,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "goalkeeper",
+    "color": "green",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Łączy nas pasja",
+    "story": {
+      "pl": "Koszulka Kamila Brody, wówczas bramkarza Wisły Kraków. Kamil nie był pełnoletni i nie mógł prezentować napisu sponsora, stąd napis „Łączy nas pasja”.",
+      "en": "The shirt of Kamil Broda, then a Wisła Kraków goalkeeper. Kamil was not yet 18 and could not display the sponsor’s print, hence the “Łączy nas pasja” (“Passion unites us”) lettering."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 17
+    },
+    "images": {
+      "front": "../assets/shirts/21/front.webp",
+      "back": "../assets/shirts/21/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/21/original-1.jpg",
+      "../assets/shirts/21/original-2.jpg"
+    ]
+  },
+  {
+    "id": "19-buchalik-22",
+    "igPost": 19,
+    "player": "Michał Buchalik",
+    "number": 22,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "PKO Ekstraklasa",
+    "kind": "goalkeeper",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Udało się – pierwsza bramkarska koszulka w kolekcji, należąca do Michała Buchalika z sezonu 2019/20. I te ucięte rękawy!",
+      "en": "I did it – the first goalkeeper shirt in the collection, Michał Buchalik’s from the 2019/20 season. And those cut-off sleeves!"
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 16
+    },
+    "images": {
+      "front": "../assets/shirts/19/front.webp",
+      "back": "../assets/shirts/19/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/19/original-1.jpg",
+      "../assets/shirts/19/original-2.jpg"
+    ]
+  },
+  {
+    "id": "18-czekaj-3",
+    "igPost": 18,
+    "player": "Michał Czekaj",
+    "number": 3,
+    "season": "2014/15",
+    "seasonStart": 2014,
+    "competition": "T-Mobile Ekstraklasa",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Wyjazdowa koszulka Michała Czekaja z sezonu 2014/15. Michał grał w Wiśle od 2009 do 2016 roku. Z Gwiazdą na piersi wystąpił 61 razy i zdobył 7 bramek (kariera seniorska).",
+      "en": "Michał Czekaj’s away shirt from the 2014/15 season. Michał played for Wisła from 2009 to 2016. With the Star on his chest he made 61 appearances and scored 7 goals (senior career)."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 15
+    },
+    "images": {
+      "front": "../assets/shirts/18/front.webp",
+      "back": "../assets/shirts/18/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/18/original-1.jpg",
+      "../assets/shirts/18/original-2.jpg"
+    ]
+  },
+  {
+    "id": "17-maczynski-29",
+    "igPost": 17,
+    "player": "Krzysztof Mączyński",
+    "number": 29,
+    "season": "2016/17",
+    "seasonStart": 2016,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "third",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "story": {
+      "pl": "Trzeci komplet strojów z sezonu 2016/17, w którym występował Krzysztof Mączyński. Koszulka została wylicytowana, by pomóc niepełnosprawnym kibicom Wisły w organizacji wyjazdów na mecze. To chyba najbardziej szalony sezon, jeśli chodzi o zmiany koszulek w trakcie – było ich aż 5.",
+      "en": "The third kit of the 2016/17 season, in which Krzysztof Mączyński played. The shirt was auctioned to help Wisła’s disabled fans travel to matches. It was probably the craziest season for mid-season shirt changes – there were as many as 5."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 14
+    },
+    "images": {
+      "front": "../assets/shirts/17/front.webp",
+      "back": "../assets/shirts/17/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/17/original-1.jpg",
+      "../assets/shirts/17/original-2.jpg"
+    ]
+  },
+  {
+    "id": "16-glowacki-6",
+    "igPost": 16,
+    "player": "Arkadiusz Głowacki",
+    "number": 6,
+    "season": "2015/16",
+    "seasonStart": 2015,
+    "competition": "Ekstraklasa",
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Długo wyczekiwana i wymarzona koszulka w końcu trafiła w moje ręce. Arek Głowacki to mój wzór z dzieciństwa, ale myślę, że nie tylko mój. Legenda Wisły, kapitan na boisku i poza nim. Jako piłkarz spędził w Wiśle 16 lat, w koszulce z gwiazdą na piersi zagrał 360 spotkań i strzelił 13 bramek.",
+      "en": "The long-awaited shirt of my dreams is finally in my hands. Arek Głowacki was my childhood role model, and I think not only mine. A Wisła legend, a captain on and off the pitch. He spent 16 years at Wisła as a player, making 360 appearances with the star on his chest and scoring 13 goals."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 13
+    },
+    "images": {
+      "front": "../assets/shirts/16/front.webp",
+      "back": "../assets/shirts/16/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/16/original-1.jpg",
+      "../assets/shirts/16/original-2.jpg"
+    ]
+  },
+  {
+    "id": "15-zajac-15",
+    "igPost": 15,
+    "player": "Marek Zając",
+    "number": 15,
+    "season": "1998/99",
+    "seasonStart": 1998,
+    "competition": "I liga",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Prawdziwa bomba: koszulka, która ma ponad 20 lat, wówczas najstarsza w mojej kolekcji, również zdobyta na aukcji charytatywnej. Należała niegdyś do Marka Zająca, który występował w Wiśle w latach 1997–2002 i rozegrał w tym czasie 103 mecze, w których strzelił 17 bramek.",
+      "en": "A real gem: a shirt more than 20 years old, the oldest in my collection at the time, also won at a charity auction. It once belonged to Marek Zając, who played for Wisła from 1997 to 2002, making 103 appearances and scoring 17 goals."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 12
+    },
+    "images": {
+      "front": "../assets/shirts/15/front.webp",
+      "back": "../assets/shirts/15/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/15/original-1.jpg",
+      "../assets/shirts/15/original-2.jpg"
+    ]
+  },
+  {
+    "id": "13-holownia-14",
+    "igPost": 13,
+    "player": "Mateusz Hołownia",
+    "number": 14,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "PKO Ekstraklasa",
+    "match": {
+      "pl": "Wisła Kraków – Korona Kielce 1:1, 11.07.2020",
+      "en": "Wisła Kraków – Korona Kielce 1:1, 11 Jul 2020"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka z sezonu 2019/20, w której występował wypożyczony do Wisły Mateusz Hołownia. Pochodzi z meczu Wisły z Koroną Kielce, rozegranego 11 lipca 2020 r. i zakończonego remisem 1:1.",
+      "en": "A 2019/20 shirt worn by Mateusz Hołownia during his loan spell at Wisła. It comes from the game between Wisła and Korona Kielce, played on 11 July 2020, which ended in a 1:1 draw."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 11
+    },
+    "images": {
+      "front": "../assets/shirts/13/front.webp",
+      "back": "../assets/shirts/13/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/13/original-1.jpg",
+      "../assets/shirts/13/original-2.jpg"
+    ]
+  },
+  {
+    "id": "12-manuel-70",
+    "igPost": 12,
+    "player": "Zé Manuel",
+    "number": 70,
+    "season": "2017/18",
+    "seasonStart": 2017,
+    "competition": "Puchar Polski",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Portugalczyka Zé Manuela, który był wypożyczony do Wisły Kraków w sezonie 2017/18. Zaliczył w niej 7 występów.",
+      "en": "The shirt of Portuguese player Zé Manuel, who was on loan at Wisła Kraków in the 2017/18 season. He made 7 appearances for the club."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 10
+    },
+    "images": {
+      "front": "../assets/shirts/12/front.webp",
+      "back": "../assets/shirts/12/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/12/original-1.jpg",
+      "../assets/shirts/12/original-2.jpg"
+    ]
+  },
+  {
+    "id": "11-jovic-5",
+    "igPost": 11,
+    "player": "Boban Jović",
+    "number": 5,
+    "season": "2015/16",
+    "seasonStart": 2015,
+    "competition": "Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "Telefonika",
+    "story": {
+      "pl": "Koszulka słoweńskiego obrońcy Bobana Jovicia, który występował w Wiśle w latach 2015–17. W tym czasie wystąpił w 61 meczach i zdobył 1 gola.",
+      "en": "The shirt of Slovenian defender Boban Jović, who played for Wisła from 2015 to 2017. In that time he made 61 appearances and scored 1 goal."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 9
+    },
+    "images": {
+      "front": "../assets/shirts/11/front.webp",
+      "back": "../assets/shirts/11/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/11/original-1.jpg",
+      "../assets/shirts/11/original-2.jpg"
+    ]
+  },
+  {
+    "id": "10-korczyk-51",
+    "igPost": 10,
+    "player": "Damian Korczyk",
+    "number": 51,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Puchar Polski",
+    "kind": "away",
+    "color": "white",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "story": {
+      "pl": "Pierwsza pucharowa koszulka w mojej kolekcji należała do Damiana Korczyka. Brakuje na niej sponsora LV BET – Damian nie był wtedy jeszcze pełnoletni, stąd brak tego napisu.",
+      "en": "The first cup shirt in my collection belonged to Damian Korczyk. It has no LV BET sponsor logo – Damian was not yet 18 at the time, hence the missing print."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 8
+    },
+    "images": {
+      "front": "../assets/shirts/10/front.webp",
+      "back": "../assets/shirts/10/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/10/original-1.jpg",
+      "../assets/shirts/10/original-2.jpg"
+    ]
+  },
+  {
+    "id": "9-wojtkowski-26",
+    "igPost": 9,
+    "player": "Kamil Wojtkowski",
+    "number": 26,
+    "season": "2017/18",
+    "seasonStart": 2017,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka młodzieżowego reprezentanta Polski Kamila Wojtkowskiego, który występował w Wiśle w latach 2017–20. Pochodzi z jego pierwszego sezonu w klubie. Kamil zanotował 76 występów, w których strzelił 4 bramki.",
+      "en": "The shirt of Polish youth international Kamil Wojtkowski, who played for Wisła from 2017 to 2020. It comes from his first season at the club. Kamil made 76 appearances and scored 4 goals."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 7
+    },
+    "images": {
+      "front": "../assets/shirts/9/front.webp",
+      "back": "../assets/shirts/9/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/9/original-1.jpg",
+      "../assets/shirts/9/original-2.jpg"
+    ]
+  },
+  {
+    "id": "8-basha-10",
+    "igPost": 8,
+    "player": "Vullnet Basha",
+    "number": 10,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "third",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": false,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Vullneta Bashy z trzeciego kompletu strojów na rundę wiosenną sezonu 2018/19. Vullnet zaliczył też występ w reprezentacji Albanii.",
+      "en": "Vullnet Basha’s shirt from the third kit of the spring round of the 2018/19 season. Vullnet has also made an appearance for the Albanian national team."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 6
+    },
+    "images": {
+      "front": "../assets/shirts/8/front.webp",
+      "back": "../assets/shirts/8/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/8/original-1.jpg",
+      "../assets/shirts/8/original-2.jpg"
+    ]
+  },
+  {
+    "id": "6-klemenz-5",
+    "igPost": 6,
+    "player": "Lukas Klemenz",
+    "number": 5,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "PKO Ekstraklasa",
+    "match": {
+      "pl": "Wisła Kraków – Górnik Zabrze 1:0 (Chuca), 5.08.2019",
+      "en": "Wisła Kraków – Górnik Zabrze 1:0 (Chuca), 5 Aug 2019"
+    },
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Lukasa Klemenza z domowego meczu Wisły z Górnikiem Zabrze (1:0). To właśnie wtedy debiutancką bramkę w naszej drużynie zdobył Victor Moya Martinez, znany jako „Chuca”.",
+      "en": "Lukas Klemenz’s shirt from Wisła’s home game against Górnik Zabrze (1:0). That was the day Victor Moya Martinez, known as “Chuca”, scored his first goal for our team."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 5
+    },
+    "images": {
+      "front": "../assets/shirts/6/front.webp",
+      "back": "../assets/shirts/6/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/6/original-1.jpg",
+      "../assets/shirts/6/original-2.jpg"
+    ]
+  },
+  {
+    "id": "5-wasilewski-27",
+    "igPost": 5,
+    "player": "Marcin Wasilewski",
+    "number": 27,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "PKO Ekstraklasa",
+    "kind": "home",
+    "color": "red",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka domowego kompletu Wisły Kraków, której właścicielem był sam Marcin Wasilewski – człowiek legenda, którego nie trzeba przedstawiać. W każdym dotychczasowym klubie uważany za człowieka i piłkarza wielkiej klasy, to również były reprezentant Polski. Wylicytowana na aukcji charytatywnej, z własnoręcznym podpisem Marcina.",
+      "en": "A Wisła Kraków home shirt that belonged to Marcin Wasilewski himself – a legend who needs no introduction. At every club he had played for he was regarded as a class act both as a person and a footballer, and he is also a former Poland international. Won at a charity auction, hand-signed by Marcin."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 4
+    },
+    "images": {
+      "front": "../assets/shirts/5/front.webp",
+      "back": "../assets/shirts/5/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/5/original-1.jpg",
+      "../assets/shirts/5/original-2.jpg"
+    ]
+  },
+  {
+    "id": "4-peszko-7",
+    "igPost": 4,
+    "player": "Sławomir Peszko",
+    "number": 7,
+    "season": "2018/19",
+    "seasonStart": 2018,
+    "competition": "Lotto Ekstraklasa",
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Koszulka Sławomira Peszki, byłego reprezentanta Polski i jednego z najbardziej rozpoznawalnych polskich piłkarzy XXI wieku. W Wiśle był na wypożyczeniu – w 14 meczach strzelił 3 bramki. Piłkarz wystawił koszulkę na aukcję charytatywną.",
+      "en": "The shirt of Sławomir Peszko, a former Poland international and one of the most recognisable Polish footballers of the 21st century. He played for Wisła on loan, scoring 3 goals in 14 games. The player put the shirt up for a charity auction."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 3
+    },
+    "images": {
+      "front": "../assets/shirts/4/front.webp",
+      "back": "../assets/shirts/4/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/4/original-1.jpg",
+      "../assets/shirts/4/original-2.jpg"
+    ]
+  },
+  {
+    "id": "3-pawlowski-99",
+    "igPost": 3,
+    "player": "Damian Pawłowski",
+    "number": 99,
+    "season": "2019/20",
+    "seasonStart": 2019,
+    "competition": "PKO Ekstraklasa",
+    "kind": "third",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "adidas",
+    "sponsor": "LV BET",
+    "story": {
+      "pl": "Trzeci komplet strojów Wisły z sezonu 2019/20 i moja ulubiona koszulka. Damian wystawił ją na aukcję charytatywną, a po wylicytowaniu wybrałem się do Krakowa na mecz Wisły, gdzie miałem okazję spotkać się z nim i dłużej porozmawiać. Koszulkę od razu też podpisał.",
+      "en": "Wisła’s third kit from the 2019/20 season and my favourite shirt. Damian put it up for a charity auction, and after winning it I travelled to Kraków for a Wisła game, where I had the chance to meet him and have a longer chat. He signed the shirt straight away."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 2
+    },
+    "images": {
+      "front": "../assets/shirts/3/front.webp",
+      "back": "../assets/shirts/3/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/3/original-1.jpg",
+      "../assets/shirts/3/original-2.jpg"
+    ]
+  },
+  {
+    "id": "1-maczynski-29",
+    "igPost": 1,
+    "player": "Krzysztof Mączyński",
+    "number": 29,
+    "season": "2009/10",
+    "seasonStart": 2009,
+    "competition": "Ekstraklasa",
+    "kind": "unknown",
+    "color": "blue",
+    "status": "match-worn",
+    "signed": true,
+    "maker": "Umbro",
+    "sponsor": "bet-at-home",
+    "story": {
+      "pl": "To dzięki tej koszulce, pierwszej w kolekcji, zacząłem coraz bardziej wkręcać się w zbieranie. Wylicytowana na aukcji charytatywnej, docelowo miała skończyć w ramie jako pamiątka, a zapoczątkowała historię, która, miejmy nadzieję, będzie trwać bardzo długo. Ma też podpisy piłkarzy grających wtedy w naszej Wisełce – niestety nie każdy dałem radę rozszyfrować.",
+      "en": "It was this shirt, the first in the collection, that got me more and more hooked on collecting. Won at a charity auction, it was meant to end up framed as a keepsake, but it started a story that will hopefully last a very long time. It is also signed by the players of our Wisełka at the time – unfortunately I could not decipher every autograph."
+    },
+    "draft": false,
+    "wall": {
+      "row": 1,
+      "col": 1
+    },
+    "images": {
+      "front": "../assets/shirts/1/front.webp",
+      "back": "../assets/shirts/1/back.webp"
+    },
+    "originals": [
+      "../assets/shirts/1/original-1.jpg",
+      "../assets/shirts/1/original-2.jpg"
+    ]
   }
 ]
