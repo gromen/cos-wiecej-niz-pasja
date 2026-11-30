@@ -12,7 +12,7 @@ const l = t.labels;
 
 const rows: { label: string; value: string }[] = [
   { label: l.player, value: shirt.player },
-  { label: l.number, value: String(shirt.number) },
+  shirt.number !== undefined && { label: l.number, value: String(shirt.number) },
   shirt.season && { label: l.season, value: `${shirt.seasonApprox ? `${t.approx} ` : ''}${shirt.season}` },
   shirt.competition && { label: l.competition, value: shirt.competition },
   shirt.match && { label: l.match, value: shirt.match.pl },

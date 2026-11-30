@@ -58,7 +58,7 @@ const starPoints = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.
 <section class="stage" aria-labelledby="exhibit-title" data-stage>
   <div class="backdrop" aria-hidden="true">
     <svg class="bigstar" viewBox="0 0 24 24" focusable="false"><polygon points={starPoints}></polygon></svg>
-    <span class="ghost">{data.number}</span>
+    {data.number !== undefined && <span class="ghost">{data.number}</span>}
     <div class="sash"><span>{sash}</span></div>
   </div>
 
@@ -159,7 +159,11 @@ const starPoints = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.
     }
     <h1 id="exhibit-title" style={`--i:2;--len:${longestWord}`}>
       <span class="player">{data.player}</span>{' '}
-      <span class="no"><span class="visually-hidden">{t.numberSr} </span>{data.number}</span>
+      {
+        data.number !== undefined && (
+          <span class="no"><span class="visually-hidden">{t.numberSr} </span>{data.number}</span>
+        )
+      }
     </h1>
     <p class="hint" data-hint style="--i:4">
       <span class="hint-touch">{t.hintTouch}</span>

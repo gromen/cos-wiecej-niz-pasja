@@ -18,6 +18,7 @@ import {
   colorLabel,
   kindLabel,
   lastName,
+  seasonKey,
   shirtHref,
   shirtPalette,
   shirtTransitionName,
@@ -60,7 +61,11 @@ const hasBack = !data.draft;
 const isPhoto = Boolean(front);
 /** Touch screens have no hover: a small button flips photo cards to the back. */
 const canFlip = Boolean(front && back);
-const srLabel = [fullName, `${strings.number} ${data.number}`, data.draft && strings.draft]
+const srLabel = [
+  fullName,
+  data.number !== undefined && `${strings.number} ${data.number}`,
+  data.draft && strings.draft,
+]
   .filter(Boolean)
   .join(', ');
 // The shirt is ~76% of the card; grid: 2 → 3 → 4 → 5 columns.
@@ -80,13 +85,15 @@ const loading = eager || priority ? 'eager' : 'lazy';
   data-draft={data.draft ? '1' : '0'}
   data-number={data.number}
   data-season={data.seasonStart ?? ''}
+  data-season-key={fold(seasonKey(data))}
   data-order={order}
   data-search={unknownPlayer ? '' : fold(data.player)}
   data-photo={isPhoto ? '1' : '0'}
 >
   <a class="card__link" href={shirtHref(id, lang)}>
+    {/* The plate stays without a number too: it keeps the lockers of a row aligned. */}
     <span class="card__plate" aria-hidden="true">
-      <span class="card__no">{data.number}</span>
+      {data.number !== undefined && <span class="card__no">{data.number}</span>}
     </span>
 
     <div class="card__cell">

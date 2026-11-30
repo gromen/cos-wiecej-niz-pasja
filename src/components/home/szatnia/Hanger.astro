@@ -53,13 +53,13 @@ const sizes = '(min-width: 64rem) 19rem, (min-width: 40rem) 16rem, (min-width: 2
         </span>
       </span>
       <span class="tag" aria-hidden="true">
-        <span class="tag-no">{strings.tagNo} {data.number}</span>
+        {data.number !== undefined && <span class="tag-no">{strings.tagNo} {data.number}</span>}
         <span class="tag-name">{lastName(data.player)}</span>
         {data.season && <span class="tag-season">{data.season}</span>}
       </span>
     </span>
     <span class="visually-hidden">
-      {data.player}, {strings.number} {data.number}{data.season && `, ${data.season}`} – {strings.open}
+      {data.player}{data.number !== undefined && `, ${strings.number} ${data.number}`}{data.season && `, ${data.season}`} – {strings.open}
     </span>
   </a>
 </li>

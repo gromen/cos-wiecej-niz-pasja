@@ -3,7 +3,8 @@
  * „Czerwona szatnia” hero: short – the big „KOLEKCJA”, the live count as an outline numeral
  * (updated by the client runtime through [data-count-*]) and the lead. Below it the sash hangs
  * as the locker-room rail: a slow, pausable marquee (no reveal wipe). Then the visible
- * „Szatnia” heading with the described / waiting tally, introducing the filters and lockers.
+ * „Szatnia” heading (plus the described / waiting tally while there are drafts), introducing the
+ * filters and lockers.
  * The page body paints the red → claret background; this band is transparent.
  */
 import { plural } from './search';
@@ -17,7 +18,9 @@ interface Props {
 }
 
 const { strings, forms, total, described } = Astro.props;
-const tally = strings.tally.replace('{described}', String(described)).replace('{drafts}', String(total - described));
+const drafts = total - described;
+/* Nothing is waiting for a description → no tally (the big count already says it all). */
+const tally = drafts > 0 && strings.tally.replace('{described}', String(described)).replace('{drafts}', String(drafts));
 const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6';
 ---
 
@@ -65,7 +68,7 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
 
 <div class="room">
   <h2 class="room__title">{strings.room}</h2>
-  <p class="room__tally">{tally}</p>
+  {tally && <p class="room__tally">{tally}</p>}
 </div>
 
 <script>

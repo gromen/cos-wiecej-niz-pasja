@@ -58,7 +58,10 @@ const t = {
   szatnia: {
     kicker: 'Prosto z wieszaka',
     title: 'Szatnia',
-    sub: 'Eksponaty #{from}–#{to} · przód i plecy · każda z własną historią',
+    subRange: 'Najnowsze eksponaty #{from}–#{to}',
+    subSingle: 'Najnowszy eksponat #{to}',
+    subBacks: 'przód i plecy',
+    subStories: 'każda z własną historią',
     hintPointer: 'Przeciągnij wieszak · najedź, by odwrócić →',
     hintTouch: 'Przesuń w bok →',
     stripLabel: 'Wieszak z koszulkami – strzałki przechodzą między koszulkami',
@@ -78,6 +81,11 @@ const t = {
     stopLabel: 'Sezon',
     prev: 'Poprzedni sezon',
     next: 'Następny sezon',
+    /** Link to the filtered collection when a season has more shirts than its stop shows. */
+    allInSeason: {
+      few: 'Wszystkie {n} koszulki z sezonu',
+      many: 'Wszystkie {n} koszulek z sezonu',
+    },
   },
   collectionLink: 'Zobacz całą kolekcję',
   /** Second CTA – distinct label so the two links aren't announced identically. `{n}` = count. */
@@ -150,6 +158,37 @@ const followLinks: FollowLink[] = [
 ---
 
 <BaseLayout title={t.meta.title} description={t.meta.description} themeColor="#c6102e">
+  <script is:inline slot="head">
+    // Coming back from a detail page: hand its shirt's view-transition-name to one visible copy –
+    // the one that was clicked (history state, see home.ts), else the first on screen. Rail and
+    // featured shirts have no static name. Inline: `pagereveal` fires before module scripts run.
+    addEventListener('pagereveal', (event) => {
+      const from = window.navigation?.activation?.from?.url;
+      if (!event.viewTransition || !from) return;
+      const id = new URL(from).pathname.match(/^\/kolekcja\/([^/]+)\/$/)?.[1];
+      if (!id) return;
+      const name = `shirt-${decodeURIComponent(id)}`;
+      const visuals = [...document.querySelectorAll('[data-vt]')];
+      const inView = (el) => {
+        const { top, right, bottom, left } = el.getBoundingClientRect();
+        return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
+      };
+      const copies = visuals.filter((el) => el.dataset.vt === name);
+      const clicked = visuals[history.state?.homeVt];
+      const target = [clicked, ...copies].find((el) => copies.includes(el) && inView(el));
+      // Everything else stays out of the transition (so does the shirt itself if no copy is visible).
+      const before = visuals.map((el) => el.style.viewTransitionName);
+      visuals.forEach((el) => {
+        el.style.viewTransitionName = el === target ? name : 'none';
+      });
+      const done = () => {
+        visuals.forEach((el, i) => {
+          el.style.viewTransitionName = before[i];
+        });
+      };
+      event.viewTransition.finished.then(done, done);
+    });
+  </script>
   <Grain />
   <!-- Fixed floating bar over the kick-off (its top padding already clears the bar). -->
   <SiteHeader tone="red" current="start" overlay />

@@ -34,7 +34,7 @@ const cards = [
           <li class:list={['slot', `slot--${dir}`]}>
             <a class="nb" href={shirtHref(entry.id)} rel={dir} data-nav={dir} aria-keyshortcuts={key}>
               <span class="nb-tile" aria-hidden="true">
-                <span class="nb-no">{entry.data.number}</span>
+                {entry.data.number !== undefined && <span class="nb-no">{entry.data.number}</span>}
                 <span class="nb-vis" data-vt={shirtTransitionName(entry.id)}>
                   <ShirtFace shirt={entry.data} uid={`nb-${dir}`} sizes="(min-width: 48rem) 9vw, 22vw" />
                 </span>
@@ -45,7 +45,7 @@ const cards = [
                 {dir === 'next' && <span aria-hidden="true"> →</span>}
               </span>
               <span class="nb-name">
-                {entry.data.player} <span class="nb-num">{entry.data.number}</span>
+                {entry.data.player} {entry.data.number !== undefined && <span class="nb-num">{entry.data.number}</span>}
               </span>
             </a>
           </li>

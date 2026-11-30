@@ -10,7 +10,8 @@
  *    Esc, inert page come free with showModal(); a popover would leave the page interactive).
  *  - Height/offset tokens (--hdr-*) live in tokens.css so pages and sticky UI can clear the bar.
  */
-import { COLLECTION_SIZE, socials } from '../../data/collection';
+import { socials } from '../../data/collection';
+import { getShirts } from '../../lib/shirts';
 
 interface Props {
   /** 'red' on red pages, 'ink' on dark pages, 'paper' on white pages – tints the glass bar. */
@@ -42,6 +43,11 @@ const links = [
   { href: socials.instagram, label: 'Instagram' },
   { href: socials.facebook, label: 'Facebook' },
 ];
+
+const count = (await getShirts()).length;
+/** Polish plural: 1 koszulka, 2–4 koszulki (but not 12–14), otherwise koszulek. */
+const plural = new Intl.PluralRules('pl-PL').select(count);
+const shirtsWord = plural === 'one' ? 'koszulka' : plural === 'few' ? 'koszulki' : 'koszulek';
 
 const newTab = '(otwiera się w nowej karcie)';
 const sash = '★ Biała Gwiazda ★ mecz po meczu ★ koszulka po koszulce ';
@@ -171,7 +177,7 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
       </ul>
       <p class="menu__count">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points={star}></polygon></svg>
-        {COLLECTION_SIZE} koszulek w kolekcji
+        {count} {shirtsWord} w kolekcji
       </p>
     </div>
   </nav>

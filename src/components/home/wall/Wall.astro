@@ -92,7 +92,7 @@ const sashRepeats = Array.from({ length: 4 }, (_, i) => i);
                 >
                   <span class="visually-hidden">{copy.linkName(player, number, draft)}</span>
                   <span class="tag" aria-hidden="true">
-                    <span class="tag-no">{copy.tagNumber(number)}</span>
+                    {number !== undefined && <span class="tag-no">{copy.tagNumber(number)}</span>}
                     <span class="tag-name">{player}</span>
                     {draft ? (
                       <span class="tag-meta is-draft">{copy.tagDraft}</span>

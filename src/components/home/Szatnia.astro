@@ -1,6 +1,6 @@
 ---
 /**
- * „Szatnia” – the real cut-out shirts hanging side by side on a rail.
+ * „Szatnia” – the newest real cut-out shirts hanging side by side on a rail.
  *
  * Base (no JS / reduced motion / touch): a native horizontal scroller of links – momentum,
  * trackpad and keyboard scrolling are the browser's own. rack.ts adds the sway, mouse drag,
@@ -13,8 +13,13 @@ import type { ShirtEntry } from '../../lib/shirts';
 export interface SzatniaStrings extends HangerStrings {
   kicker: string;
   title: string;
-  /** `{from}` / `{to}` = first / last Instagram post number on the rail. */
-  sub: string;
+  /** `{from}` / `{to}` = lowest / highest Instagram post number on the rail. */
+  subRange: string;
+  /** Used instead of `subRange` when only one post number hangs there; `{to}` = it. */
+  subSingle: string;
+  /** Appended only if every shirt on the rail has a back photo / a story. */
+  subBacks: string;
+  subStories: string;
   hintPointer: string;
   hintTouch: string;
   stripLabel: string;
@@ -27,12 +32,26 @@ interface Props {
 
 const { shirts, strings } = Astro.props;
 
-/* Only shirts with a real front cut-out hang here (newest post first, as getShirts sorts them). */
-const items = shirts.filter(({ data }) => !data.draft && data.images?.front);
+/** A rail, not the whole collection: any longer and nobody reaches its end. */
+const LIMIT = 12;
+
+/* Only shirts with a real front cut-out hang here: the newest posts, newest first. */
+const items = shirts
+  .filter(({ data }) => !data.draft && data.images?.front)
+  .sort((a, b) => (b.data.igPost ?? 0) - (a.data.igPost ?? 0))
+  .slice(0, LIMIT);
 const posts = items.map(({ data }) => data.igPost).filter((n): n is number => n !== undefined);
-const sub = strings.sub
-  .replace('{from}', String(posts.length ? Math.min(...posts) : ''))
-  .replace('{to}', String(posts.length ? Math.max(...posts) : ''));
+const from = Math.min(...posts);
+const to = Math.max(...posts);
+const range = posts.length === 0 ? '' : from === to ? strings.subSingle : strings.subRange;
+/* The subtitle describes exactly what hangs here – no claim about backs or stories that are missing. */
+const sub = [
+  range.replace('{from}', String(from)).replace('{to}', String(to)),
+  items.every(({ data }) => data.images?.back) && strings.subBacks,
+  items.every(({ data }) => data.story?.pl) && strings.subStories,
+]
+  .filter(Boolean)
+  .join(' · ');
 ---
 
 {
@@ -44,7 +63,7 @@ const sub = strings.sub
         <h2 id="szatnia-title" class="title">
           {strings.title}
         </h2>
-        <p class="sub">{sub}</p>
+        {sub && <p class="sub">{sub}</p>}
       </header>
 
       <div class="rack">

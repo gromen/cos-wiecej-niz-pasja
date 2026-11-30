@@ -24,14 +24,17 @@ export const copy = {
   photoAlt: (total: number, rows: number) =>
     `Ściana kolekcji: ${shirts(total)} Wisły Kraków powieszonych w ${rows} rzędach na ogrodzeniu; w środku dolnego rzędu siedzi kolekcjoner.`,
   groupLabel: 'Koszulki na ścianie',
-  linkName: (player: string, number: number, draft: boolean) =>
-    `${player}, numer ${number}${draft ? ' – dane w przygotowaniu' : ''}`,
+  linkName: (player: string, number: number | undefined, draft: boolean) =>
+    `${player}${number === undefined ? '' : `, numer ${number}`}${draft ? ' – dane w przygotowaniu' : ''}`,
   tagNumber: (number: number) => `Nr ${number}`,
   tagDraft: 'w przygotowaniu',
   helpHover: 'Najedź na koszulkę, by zobaczyć podpis. Kliknij, by ją otworzyć.',
   helpTouch: 'Dotknij koszulki, by zobaczyć podpis. Dotknij ponownie, by ją otworzyć.',
   helpKeys: 'Strzałki przesuwają po ścianie, Home i End – na początek i koniec rzędu, Enter otwiera koszulkę.',
-  stats: (total: number, described: number) =>
-    `${shirts(total)} · ${described} ${plural(described, 'opisana', 'opisane', 'opisanych')}, reszta w przygotowaniu`,
+  stats: (total: number, described: number) => {
+    if (described >= total) return `${shirts(total)} · komplet opisów`;
+    if (described === 0) return `${shirts(total)} · opisy w przygotowaniu`;
+    return `${shirts(total)} · ${described} ${plural(described, 'opisana', 'opisane', 'opisanych')}, reszta w przygotowaniu`;
+  },
   pan: 'Przesuń',
 } as const;

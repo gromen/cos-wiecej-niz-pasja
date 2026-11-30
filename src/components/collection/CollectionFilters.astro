@@ -31,6 +31,8 @@ const sorts = Object.entries(strings.sortOptions) as [keyof typeof strings.sortO
 
 const values = (group: Facet['group']): Set<string> =>
   new Set(facets.find((facet) => facet.group === group)?.options.map((option) => option.value) ?? []);
+/* „Opisane” only filters anything while some shirts are still drafts. */
+const hasDrafts = describedCount < total;
 const eras = values('era');
 const kinds = values('kind');
 const colors = facets.find((facet) => facet.group === 'color')?.options ?? [];
@@ -46,7 +48,7 @@ interface Quick {
 const groups: Quick[][] = [
   [
     { label: quick.signed, star: true, targets: [['signed', '1']] },
-    { label: quick.described, targets: [['described', '1']] },
+    ...(hasDrafts ? [{ label: quick.described, targets: [['described', '1']] as Quick['targets'] }] : []),
   ],
   quick.decades
     .map(({ label, eras: list }) => ({
@@ -208,11 +210,15 @@ const groups: Quick[][] = [
           <span><span aria-hidden="true">★ </span>{strings.signed}</span>
           <span class="chip__count" data-facet-count="signed">{signedCount}</span>
         </label>
-        <label class="switch">
-          <input type="checkbox" role="switch" name="described" value="1" form={FORM} />
-          <span>{strings.described}</span>
-          <span class="chip__count" data-facet-count="described">{describedCount}</span>
-        </label>
+        {
+          hasDrafts && (
+            <label class="switch">
+              <input type="checkbox" role="switch" name="described" value="1" form={FORM} />
+              <span>{strings.described}</span>
+              <span class="chip__count" data-facet-count="described">{describedCount}</span>
+            </label>
+          )
+        }
       </div>
     </fieldset>
   </div>

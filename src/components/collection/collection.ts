@@ -33,8 +33,10 @@ interface Card {
   facets: Record<Group, string>;
   signed: boolean;
   draft: boolean;
-  number: number;
+  number: number | null;
   season: number | null;
+  /** Folded season name („lata 70/80”) – what the search field matches. */
+  seasonKey: string;
   order: number;
   search: string;
 }
@@ -97,8 +99,9 @@ if (root && form && grid) {
       facets: { era, kind, color, status },
       signed: el.dataset.signed === '1',
       draft: el.dataset.draft === '1',
-      number: Number(el.dataset.number),
+      number: el.dataset.number ? Number(el.dataset.number) : null,
       season: el.dataset.season ? Number(el.dataset.season) : null,
+      seasonKey: el.dataset.seasonKey ?? '',
       order: Number(el.dataset.order),
       search: el.dataset.search ?? '',
     };
@@ -176,7 +179,7 @@ if (root && form && grid) {
   /* ——— Matching & sorting ——— */
 
   const matches = (card: Card, state: State, skip?: Group | Toggle): boolean => {
-    if (state.tokens.length && !matchesTokens(state.tokens, card.search, card.number)) return false;
+    if (state.tokens.length && !matchesTokens(state.tokens, card.search, card.number, card.seasonKey)) return false;
     for (const group of GROUPS) {
       const set = state.sets[group];
       // Placeholders (draft) never match a facet chip – except colour, which is known from the wall photo.
@@ -190,7 +193,7 @@ if (root && form && grid) {
 
   const comparators: Record<Sort, (a: Card, b: Card) => number> = {
     newest: (a, b) => a.order - b.order,
-    number: (a, b) => a.number - b.number || a.order - b.order,
+    number: (a, b) => (a.number ?? Infinity) - (b.number ?? Infinity) || a.order - b.order,
     season: (a, b) => (b.season ?? -Infinity) - (a.season ?? -Infinity) || a.order - b.order,
   };
 

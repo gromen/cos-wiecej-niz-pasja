@@ -15,7 +15,8 @@ const shirts = defineCollection({
       /** Instagram post number (🔵#93) – not the same as the position in the collection. */
       igPost: z.number().int().optional(),
       player: z.string(),
-      number: z.number().int(),
+      /** Back number – left out for shirts printed without one. */
+      number: z.number().int().optional(),
       season: z.string().optional(),
       /** First year of the season, used for sorting/filtering (2026 for 2026/27). */
       seasonStart: z.number().int().optional(),

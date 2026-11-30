@@ -7,7 +7,7 @@ import Placard from '../../components/detail/Placard.astro';
 import Story from '../../components/detail/Story.astro';
 import Originals from '../../components/detail/Originals.astro';
 import Neighbours from '../../components/detail/Neighbours.astro';
-import { t } from '../../components/detail/copy';
+import { hashName, t } from '../../components/detail/copy';
 import { getShirts, shirtHref, statusLabel, type ShirtEntry } from '../../lib/shirts';
 
 export const getStaticPaths = (async () => {
@@ -35,7 +35,7 @@ const { data } = entry;
 const describe = (): string => {
   if (data.draft || !data.story) return t.metaDraft(data.player, data.number);
   const facts = [statusLabel[data.status].pl, data.season, data.competition].filter(Boolean).join(', ');
-  const text = `${data.player} #${data.number} (${facts}). ${data.story.pl}`;
+  const text = `${hashName(data.player, data.number)} (${facts}). ${data.story.pl}`;
   return text.length > 160 ? `${text.slice(0, 157).replace(/\s+\S*$/, '')}…` : text;
 };
 

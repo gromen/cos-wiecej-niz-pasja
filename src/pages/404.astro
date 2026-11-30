@@ -178,10 +178,12 @@ const HOOK = 70;
             {suggestions.map(({ id, data }) => (
               <li>
                 <a class="card" href={shirtHref(id)} style={`--body:${shirtPalette[data.color].body}`}>
-                  <span class="card-no">
-                    <span class="visually-hidden">{t.suggest.number} </span>
-                    {data.number}
-                  </span>
+                  {data.number !== undefined && (
+                    <span class="card-no">
+                      <span class="visually-hidden">{t.suggest.number} </span>
+                      {data.number}
+                    </span>
+                  )}
                   <span class="card-name">
                     {firstName(data.player) && <span class="card-first">{firstName(data.player)}</span>}
                     <span class="card-last">{lastName(data.player)}</span>
@@ -526,6 +528,11 @@ const HOOK = 70;
       @media (min-width: 48rem) {
         grid-template-columns: repeat(3, 1fr);
       }
+
+      /* Cards of a row share one height, with or without a number. */
+      & li {
+        display: grid;
+      }
     }
 
     & .card {
@@ -553,6 +560,15 @@ const HOOK = 70;
         background: var(--c-navy);
         border-color: var(--line-control);
         border-block-start-color: var(--body, var(--c-red));
+      }
+
+      /* No back number: name and meta take the whole card. */
+      &:not(:has(.card-no)) {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          'name'
+          'meta';
+        align-content: center;
       }
     }
 

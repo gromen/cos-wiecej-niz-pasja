@@ -2,6 +2,8 @@
 /**
  * „Sezony” – the real shirts grouped by season, oldest → newest.
  * Every stop is a composed spread: year block (+ meta) → shirt(s) on a floor shadow → caption card.
+ * A stop shows at most two shirts (those with a `match` first, then the newest posts; hung in post
+ * order); a bigger season links to the collection filtered to it.
  *
  * Base layout (mobile, reduced motion, no scroll-driven animations; JS not required):
  *   a native horizontal scroll-snap strip – one season per card, stacked year → shirt(s) → caption.
@@ -26,7 +28,14 @@
  * Each shirt is an <article>: the card's link finds its visual via `closest('article')`.
  */
 import ShirtFace from '../shirt/ShirtFace.astro';
-import { lastName, shirtHref, shirtTransitionName, type ShirtEntry } from '../../lib/shirts';
+import {
+  collectionSeasonHref,
+  lastName,
+  seasonKey,
+  shirtHref,
+  shirtTransitionName,
+  type ShirtEntry,
+} from '../../lib/shirts';
 
 export interface SeasonsStrings {
   kicker: string;
@@ -40,6 +49,8 @@ export interface SeasonsStrings {
   /** Accessible names of the prev/next arrow buttons. */
   prev: string;
   next: string;
+  /** „All N shirts of this season” (always N ≥ 3), by Polish plural category; `{n}` = the count. */
+  allInSeason: { few: string; many: string };
 }
 
 interface Props {
@@ -57,34 +68,55 @@ interface Stop {
   big: string;
   small: string;
   prefix: string;
+  /** The shirts the stop shows (≤ PER_STOP, post order). */
   shirts: ShirtEntry[];
+  /** All shirts of the season, shown or not. */
+  total: number;
 }
 
-const bySeason = new Map<string, Stop>();
+const PER_STOP = 2;
+
+const bySeason = new Map<string, ShirtEntry[]>();
 shirts
-  .filter(({ data }) => !data.draft && data.seasonStart !== undefined)
+  .filter(({ data }) => !data.draft && seasonKey(data))
   .forEach((entry) => {
-    const { season = '', seasonStart = 0, seasonApprox } = entry.data;
-    const key = season || String(seasonStart);
-    const stop = bySeason.get(key);
-    if (stop) {
-      stop.shirts.push(entry);
-      return;
-    }
-    const split = /^(\d{4})\/(\d{2})$/.exec(season);
-    const approx = /(\d{2}\/\d{2})/.exec(season);
-    bySeason.set(key, {
-      key,
-      start: seasonStart,
-      big: split ? split[1] : seasonApprox && approx ? approx[1] : season,
-      small: split ? `/${split[2]}` : '',
-      prefix: seasonApprox ? strings.approxPrefix : '',
-      shirts: [entry],
-    });
+    const key = seasonKey(entry.data);
+    bySeason.set(key, [...(bySeason.get(key) ?? []), entry]);
   });
 
-const stops = [...bySeason.values()].sort((a, b) => a.start - b.start);
-stops.forEach((stop) => stop.shirts.sort((a, b) => (a.data.igPost ?? 0) - (b.data.igPost ?? 0)));
+const byPost = (a: ShirtEntry, b: ShirtEntry): number =>
+  (a.data.igPost ?? 0) - (b.data.igPost ?? 0) || a.id.localeCompare(b.id);
+/** Who gets one of the stop's places: a known match first, then the newer post. */
+const byPriority = (a: ShirtEntry, b: ShirtEntry): number =>
+  Number(Boolean(b.data.match?.pl)) - Number(Boolean(a.data.match?.pl)) || byPost(b, a);
+
+const stops: Stop[] = [...bySeason]
+  .flatMap(([key, all]) => {
+    /* A season without a start year can't be placed on the timeline. */
+    const dated = all.find(({ data }) => data.seasonStart !== undefined);
+    if (dated?.data.seasonStart === undefined) return [];
+    const approx = Boolean(dated.data.seasonApprox);
+    const split = /^(\d{4})\/(\d{2})$/.exec(key);
+    const short = /(\d{2}\/\d{2})/.exec(key);
+    return [
+      {
+        key,
+        start: dated.data.seasonStart,
+        /* The prefix is printed separately, so „lata 90” must not repeat it. */
+        big: split ? split[1] : approx ? (short?.[1] ?? key.replace(/^lata\s+/i, '')) : key,
+        small: split ? `/${split[2]}` : '',
+        prefix: approx ? strings.approxPrefix : '',
+        shirts: [...all].sort(byPriority).slice(0, PER_STOP).sort(byPost),
+        total: all.length,
+      },
+    ];
+  })
+  .sort((a, b) => a.start - b.start || a.key.localeCompare(b.key));
+
+const pluralRules = new Intl.PluralRules('pl');
+const allLabel = (count: number): string =>
+  strings.allInSeason[pluralRules.select(count) === 'few' ? 'few' : 'many'].replace('{n}', String(count));
+
 /*
  * Rendered shirt width per layout (keep in sync with the CSS below):
  *   < 40rem   stop = min(84vw, 26rem); one shirt = 72% of it, two = half each
@@ -171,6 +203,12 @@ const excerpt = (entry: ShirtEntry): string => {
                     {stop.small && <span class="small">{stop.small}</span>}
                   </h3>
                   {comps && <p class="comps">{comps}</p>}
+                  {stop.total > stop.shirts.length && (
+                    <a class="all" href={collectionSeasonHref(stop.key)} data-astro-prefetch="hover">
+                      {/* No whitespace between the parts: the arrow stays glued to the last word. */}
+                      {allLabel(stop.total)}<span class="visually-hidden">: {stop.key}</span><span aria-hidden="true">&nbsp;→</span>
+                    </a>
+                  )}
                 </div>
 
                 <div class="shots">
@@ -207,10 +245,12 @@ const excerpt = (entry: ShirtEntry): string => {
                         <div class="card">
                           <h4 class="name">
                             {lastName(player)}
-                            <span class="num">
-                              <span class="visually-hidden">{strings.number} </span>
-                              {number}
-                            </span>
+                            {number !== undefined && (
+                              <span class="num">
+                                <span class="visually-hidden">{strings.number} </span>
+                                {number}
+                              </span>
+                            )}
                           </h4>
                           {many && competition && <p class="comp">{competition}</p>}
                           {match?.pl && <p class="match">{match.pl}</p>}
@@ -270,6 +310,7 @@ const excerpt = (entry: ShirtEntry): string => {
 
   .bar {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
     padding-inline: var(--gutter);
   }
@@ -288,17 +329,41 @@ const excerpt = (entry: ShirtEntry): string => {
     display: none;
   }
 
-  .index ol {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  /* One row at any number of seasons: it scrolls sideways (home.ts keeps the current chip in
+     sight) and fades out over the page gutter on both sides. */
+  .index {
+    min-inline-size: 0;
+    margin-inline: calc(-1 * var(--gutter));
+
+    & ol {
+      --fade: var(--gutter);
+      /* offsetParent of the chips – home.ts scrolls the row by their offsetLeft. */
+      position: relative;
+      display: flex;
+      gap: 0.4rem;
+      margin: 0;
+      /* Block padding: room for the focus ring inside the scroller. */
+      padding: 0.4rem var(--fade);
+      overflow-x: auto;
+      overscroll-behavior-inline: contain;
+      scroll-padding-inline: var(--fade);
+      scrollbar-width: none;
+      list-style: none;
+      mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    & li {
+      flex: none;
+    }
   }
 
   .index a {
     display: inline-block;
+    white-space: nowrap;
     padding: 0.45rem 0.7rem 0.4rem;
     border: 1.5px solid var(--c-red);
     font-family: var(--font-mono);
@@ -391,6 +456,26 @@ const excerpt = (entry: ShirtEntry): string => {
   .comps {
     color: var(--c-red);
     text-wrap: balance;
+  }
+
+  /* „Wszystkie N koszulek z sezonu →” – the same underlined mono link as the cards' one. */
+  .all {
+    padding-block: 0.5rem 0.3rem;
+    border-block-end: 1.5px solid currentColor;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+    text-wrap: balance;
+    color: var(--c-red);
+    text-decoration: none;
+    transition: color var(--dur-fast);
+
+    &:hover {
+      color: var(--c-ink);
+    }
   }
 
   /* Stacked block: big year, outlined „/09” tucked under its right edge. */
@@ -583,6 +668,15 @@ const excerpt = (entry: ShirtEntry): string => {
     }
   }
 
+  /* …and a long match line must not push the captions out of the stage. */
+  .stop:not([data-count='1']) .match {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+  }
+
   /* Narrow two-up captions: tighter tracking so the link label fits one line where it can. */
   .stop:not([data-count='1']) .more {
     letter-spacing: 0.02em;
@@ -590,7 +684,8 @@ const excerpt = (entry: ShirtEntry): string => {
 
   /* Single red ring: 5.4:1 on the white section, no ink halo needed. */
   .figure:focus-visible,
-  .more:focus-visible {
+  .more:focus-visible,
+  .all:focus-visible {
     outline-color: var(--c-red);
     box-shadow: none;
   }
@@ -604,25 +699,30 @@ const excerpt = (entry: ShirtEntry): string => {
     padding-inline: var(--gutter);
   }
 
+  /* The dots take what the arrows leave and shrink to fit it, however many seasons there are. */
   .dots {
     display: flex;
-    gap: 0.4rem;
+    /* Too many to sit beside the arrows at a legible size (phones) → the arrows wrap below. */
+    flex: 1 1 calc(var(--stops) * 0.75rem);
+    gap: 0.25rem;
+    min-inline-size: 0;
     margin: 0;
     padding: 0;
     list-style: none;
 
     & li {
-      inline-size: 0.5rem;
+      flex: 0 1 0.5rem;
+      min-inline-size: 0;
       block-size: 0.5rem;
       border-radius: 0.25rem;
       background: rgb(198 16 46 / 0.25);
       transition:
-        inline-size var(--dur) var(--ease-out),
+        flex-basis var(--dur) var(--ease-out),
         background-color var(--dur-fast);
     }
 
     & li[data-active] {
-      inline-size: 1.5rem;
+      flex: 0 0 1.5rem;
       background: var(--c-red);
     }
   }
@@ -679,6 +779,7 @@ const excerpt = (entry: ShirtEntry): string => {
   }
 
   .hint {
+    flex-basis: 100%;
     margin: 0;
     font-family: var(--font-mono);
     font-size: var(--fs-xs);
@@ -710,6 +811,10 @@ const excerpt = (entry: ShirtEntry): string => {
     .seasons {
       --stop-w: min(60vw, 30rem);
       --gap: 2rem;
+    }
+
+    .dots {
+      gap: 0.4rem;
     }
   }
 
@@ -1004,13 +1109,22 @@ const excerpt = (entry: ShirtEntry): string => {
 
       .bar {
         grid-area: 1 / 1;
-        grid-template-columns: auto 1fr;
+        grid-template-columns: auto minmax(0, 1fr);
         /* First row at least the arrows' height, so they line up with the chips (see .steps). */
         grid-template-rows: minmax(2.75rem, auto);
         align-items: center;
         gap: 0.75rem 2rem;
         /* Room for the prev/next arrows at its right end (see .steps below). */
         padding-inline-end: calc(var(--gutter) + 6.5rem);
+      }
+
+      /* Beside the kicker: no gutter to bleed into, a fixed fade instead. */
+      .index {
+        margin-inline: 0;
+
+        & ol {
+          --fade: 1.5rem;
+        }
       }
 
       /* Fill = strip scroll progress (home.ts sets --progress on the section). */

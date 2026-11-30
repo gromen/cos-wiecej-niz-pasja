@@ -4,7 +4,9 @@
  * `featured` – two real entries transcribed from @cos_wiecej_niz_pasja posts.
  * `wall` – every shirt visible on the collection wall photo
  *   (src/assets/sciana-kolekcji.webp, 1440×834), row by row, left → right.
- *   Names marked `?` were not legible in the photo.
+ *   `?` marks a shirt without a known name (a nameless reserve-team #13).
+ *   scripts/seed-shirts.mjs parses these entries with a regex – keep the one-line
+ *   `{ player: '…', number: …, color: '…' }` shape and always 86 slots.
  *   Row geometry (approx., % of image): see `wallRows`.
  */
 
@@ -23,8 +25,6 @@ export interface Shirt {
   story: { pl: string; en: string };
   instagram?: string;
 }
-
-export const COLLECTION_SIZE = 86;
 
 export const featured: Shirt[] = [
   {
@@ -82,7 +82,7 @@ export const wall: WallShirt[][] = [
     { player: 'Klemenz', number: 5, color: 'red' },
     { player: 'Basha', number: 10, color: 'blue' },
     { player: 'Wojtkowski', number: 26, color: 'red' },
-    { player: 'Korczyn', number: 51, color: 'white' },
+    { player: 'Korczyk', number: 51, color: 'white' },
     { player: 'Jović', number: 5, color: 'red' },
     { player: 'Zé Manuel', number: 70, color: 'white' },
     { player: 'Hołownia', number: 14, color: 'red' },
@@ -95,7 +95,7 @@ export const wall: WallShirt[][] = [
   ],
   [
     { player: 'Cwielong', number: 86, color: 'red' },
-    { player: '?', number: 24, color: 'red' },
+    { player: 'Vidlička', number: 24, color: 'red' },
     { player: 'Boguski', number: 9, color: 'white' },
     { player: 'Yeboah', number: 40, color: 'red' },
     { player: 'Basha', number: 20, color: 'red' },
@@ -128,7 +128,7 @@ export const wall: WallShirt[][] = [
     { player: 'Broda', number: 1, color: 'blue' },
     { player: 'Szywacz', number: 53, color: 'red' },
     { player: 'Biegański', number: 31, color: 'blue' },
-    { player: '?', number: 12, color: 'other' },
+    { player: 'Juszczyk', number: 12, color: 'other' },
     { player: 'Basha', number: 66, color: 'red' },
   ],
   [
@@ -162,7 +162,7 @@ export const wall: WallShirt[][] = [
     { player: 'Duda', number: 41, color: 'red' },
     { player: 'Świątko', number: 49, color: 'white' },
     { player: 'Ondrášek', number: 14, color: 'white' },
-    { player: '?', number: 7, color: 'other' },
+    { player: 'Iwan', number: 7, color: 'other' },
     { player: 'Buchalik', number: 22, color: 'other' },
     { player: 'Buksa', number: 44, color: 'red' },
     { player: 'Duda', number: 41, color: 'red' },

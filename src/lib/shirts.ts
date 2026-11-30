@@ -62,3 +62,11 @@ export const getShirts = async (): Promise<ShirtEntry[]> => {
 
 export const shirtHref = (id: string, lang: Lang = 'pl'): string =>
   lang === 'pl' ? `/kolekcja/${id}/` : `/en/collection/${id}/`;
+
+/** One name per season: the „Sezony” stops group by it and the collection search matches it. */
+export const seasonKey = ({ season, seasonStart }: ShirtData): string =>
+  season || (seasonStart === undefined ? '' : String(seasonStart));
+
+/** The collection filtered to one season (through the search field, see search.ts). */
+export const collectionSeasonHref = (key: string, lang: Lang = 'pl'): string =>
+  `${lang === 'pl' ? '/kolekcja/' : '/en/collection/'}?q=${encodeURIComponent(key)}`;

@@ -59,7 +59,7 @@ const meta = (entry: ShirtEntry): string =>
           <li class="item" style={`--k:${i}`}>
             <article class="spread" aria-labelledby={titleId} data-reveal>
               <a class="stage" href={shirtHref(entry.id)} tabindex="-1" aria-hidden="true" data-shirt-link data-astro-prefetch="hover">
-                <span class="bignum">{data.number}</span>
+                {data.number !== undefined && <span class="bignum">{data.number}</span>}
                 <span class="sash" />
                 <span class="visual" data-vt={shirtTransitionName(entry.id)}>
                   <ShirtFace shirt={data} uid={`ex-${entry.id}`} sizes="(min-width: 64rem) 36vw, 82vw" />
@@ -77,10 +77,12 @@ const meta = (entry: ShirtEntry): string =>
                 <h3 id={titleId} class="name">
                   <span class="first">{data.player.slice(0, data.player.length - lastName(data.player).length).trim()}</span>
                   <span class="last">{lastName(data.player)}</span>
-                  <span class="num">
-                    <span class="visually-hidden">{strings.number} </span>
-                    {data.number}
-                  </span>
+                  {data.number !== undefined && (
+                    <span class="num">
+                      <span class="visually-hidden">{strings.number} </span>
+                      {data.number}
+                    </span>
+                  )}
                 </h3>
                 <blockquote class="quote">
                   <p>{quote}</p>
@@ -251,6 +253,11 @@ const meta = (entry: ShirtEntry): string =>
     font-weight: 900;
     line-height: 0.85;
     text-transform: uppercase;
+
+    /* No back number: one column, so no stray gap next to the surname. */
+    &:not(:has(.num)) {
+      grid-template-columns: auto;
+    }
   }
 
   .first {

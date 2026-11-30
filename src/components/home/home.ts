@@ -183,10 +183,23 @@ const initSeasons = (): void => {
     strip.scrollTo({ left, behavior: smooth ? behavior() : 'instant' });
   };
 
+  // Centre a chip in its own scrolling row (not scrollIntoView – that could move the page too).
+  const revealChip = (index: number, smooth: boolean): void => {
+    const link = links[index];
+    const row = link?.closest('ol');
+    if (!link || !row) return;
+    row.scrollTo({
+      left: link.offsetLeft + link.offsetWidth / 2 - row.clientWidth / 2,
+      behavior: smooth ? behavior() : 'instant',
+    });
+  };
+
   // Scroll spy: highlight the chip of the stop currently in the centre.
   let activeIndex = -1;
   const setActive = (index: number): void => {
     if (index === activeIndex) return;
+    // The first highlight (load, bfcache return) jumps there; later ones glide.
+    revealChip(index, activeIndex >= 0);
     activeIndex = index;
     links.forEach((link, i) => {
       if (i === index) link.setAttribute('aria-current', 'step');
@@ -252,7 +265,10 @@ const initSeasons = (): void => {
     const width = entry?.contentRect.width ?? 0;
     if (width === lastWidth) return;
     lastWidth = width;
-    if (activeIndex >= 0) show(activeIndex, false);
+    if (activeIndex >= 0) {
+      show(activeIndex, false);
+      revealChip(activeIndex, false);
+    }
     spy();
   }).observe(strip);
 
@@ -293,6 +309,10 @@ const initSeasons = (): void => {
     spy();
   });
 
+  // The chips are wired up – show them (CSS hides them without JS). Before the first highlight:
+  // a hidden chip row can't be scrolled.
+  root.dataset.ready = '';
+
   // Arriving with a season's #hash: the browser may have scrolled the (hidden-overflow) strip to it
   // or not – centre it explicitly.
   const hashed = stops.findIndex((stop) => `#${stop.id}` === location.hash);
@@ -301,15 +321,20 @@ const initSeasons = (): void => {
     show(hashed, false);
   }
   spy();
-  // The chips are wired up – show them (CSS hides them without JS).
-  root.dataset.ready = '';
 };
 
 /**
- * The same shirt can appear twice on the page (timeline + featured). Duplicate
- * view-transition-names abort the transition, so the name lives only on the clicked one.
+ * The same shirt can appear several times on the page (rail, timeline, featured). Duplicate
+ * view-transition-names abort the transition, so the name lives only on the clicked one – whose
+ * position is remembered in the history entry for the way back (inline script in index.astro:
+ * rail and featured shirts have no static name for the detail page to morph into).
  */
 const initMorph = (): void => {
+  const rename = (el: HTMLElement, name: string): void => {
+    el.dataset.vtOrig ??= el.style.viewTransitionName;
+    el.style.viewTransitionName = name;
+  };
+
   document.addEventListener('click', (event) => {
     const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-shirt-link]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
@@ -319,9 +344,21 @@ const initMorph = (): void => {
     const name = visual?.dataset.vt;
     if (!visual || !name) return;
     document.querySelectorAll<HTMLElement>(`[data-vt="${CSS.escape(name)}"]`).forEach((el) => {
-      el.dataset.vtOrig ??= el.style.viewTransitionName;
-      el.style.viewTransitionName = el === visual ? name : 'none';
+      rename(el, el === visual ? name : 'none');
     });
+    const homeVt = [...document.querySelectorAll('[data-vt]')].indexOf(visual);
+    history.replaceState({ ...history.state, homeVt }, '');
+  });
+
+  // Leaving: shirts out of sight (most of the timeline) stay out of the snapshot – they would be
+  // captured for nothing, or fly in from off-screen.
+  window.addEventListener('pageswap', (event) => {
+    if (!(event as Event & { viewTransition?: object | null }).viewTransition) return;
+    const outOfSight = [...document.querySelectorAll<HTMLElement>('[data-vt]')].filter((el) => {
+      const { top, right, bottom, left } = el.getBoundingClientRect();
+      return bottom <= 0 || top >= window.innerHeight || right <= 0 || left >= window.innerWidth;
+    });
+    outOfSight.forEach((el) => rename(el, 'none'));
   });
 
   // Back/forward cache restore: put the markup's names back so the detail → home morph has its target again.

@@ -17,6 +17,7 @@ interface Props {
 const { shirt } = Astro.props;
 const originals = shirt.originals ?? [];
 const total = originals.length;
+const fromIg = Boolean(shirt.instagram) || shirt.igPost !== undefined;
 ---
 
 {
@@ -31,7 +32,7 @@ const total = originals.length;
           </svg>
           {t.originalsTitle}
         </h2>
-        <p class="lead">{t.originalsLead}</p>
+        <p class="lead">{t.originalsLead(fromIg)}</p>
       </div>
 
       <ul class="strip" data-local-nav>
@@ -41,7 +42,7 @@ const total = originals.length;
               <button type="button" class="thumb" data-original-open={index} aria-haspopup="dialog">
                 <Picture
                   src={photo}
-                  alt={t.originalAlt(index, shirt.player, shirt.number)}
+                  alt={t.originalAlt(index, fromIg, shirt.player, shirt.number)}
                   widths={[320, 480, 640, 880]}
                   sizes="(min-width: 60rem) 22rem, (min-width: 40rem) 40vw, 72vw"
                   formats={['avif']}
@@ -55,7 +56,7 @@ const total = originals.length;
                   </svg>
                 </span>
               </button>
-              <figcaption>{t.originalCaption(index)}</figcaption>
+              <figcaption>{t.originalCaption(index, fromIg)}</figcaption>
             </figure>
           </li>
         ))}
@@ -86,7 +87,7 @@ const total = originals.length;
               <div class="zoom" data-zoom>
                 <Picture
                   src={photo}
-                  alt={t.originalAlt(index, shirt.player, shirt.number)}
+                  alt={t.originalAlt(index, fromIg, shirt.player, shirt.number)}
                   widths={[720, 1080, 1440]}
                   sizes="min(100vw, 82svh)"
                   formats={['avif']}
@@ -96,7 +97,7 @@ const total = originals.length;
                   draggable="false"
                 />
               </div>
-              <figcaption>{t.originalCaption(index)}</figcaption>
+              <figcaption>{t.originalCaption(index, fromIg)}</figcaption>
             </figure>
           ))}
 
