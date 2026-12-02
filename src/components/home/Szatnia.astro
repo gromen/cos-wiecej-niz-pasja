@@ -42,10 +42,22 @@ const items = shirts
 {
   items.length > 0 && (
     <section class="szatnia" aria-labelledby="szatnia-title" data-szatnia>
+      {/* Arm the print-in before first paint (a module script runs after it, so the letters
+          would flash in full, vanish, then print). If the module never takes over, show them. */}
+      <script is:inline>
+        (() => {
+          const root = document.currentScript.parentElement;
+          if (!matchMedia('(prefers-reduced-motion: no-preference)').matches || !('IntersectionObserver' in window)) return;
+          root.dataset.print = '';
+          setTimeout(() => { if (!('io' in root.dataset)) root.dataset.in = ''; }, 3000);
+        })();
+      </script>
       <header class="head">
         <span class="sash" aria-hidden="true" />
         <p class="kicker">{strings.kicker}</p>
-        <h2 id="szatnia-title" class="title" aria-label={strings.title}>
+        <h2 id="szatnia-title" class="title">
+          {/* Real text for screen readers, find-in-page and translation; the letters are decoration. */}
+          <span class="visually-hidden">{strings.title}</span>
           <span class="letters" aria-hidden="true">
             {[...strings.title.normalize('NFC')].map((ch, i) => (
               <span class="ch" style={`--i: ${i}`}>
@@ -287,18 +299,23 @@ const items = shirts
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Print-in: hidden only once JS has armed it (data-print), revealed by data-in. */
+    /* Print-in: hidden only once the inline script has armed it (data-print), revealed by data-in. */
+    /* The transition lives only on the reveal: arming hides the letters instantly. Were it on
+       the hidden state too, they would fade out with staggered delays first, and an early
+       data-in (section already in view on load, back navigation) would print „NIA” before „SZAT”. */
     .szatnia[data-print] {
       & .ch {
+        opacity: 0;
+        translate: 0 0.3em;
+      }
+
+      &[data-in] .ch {
+        opacity: 1;
+        translate: 0 0;
         transition:
           opacity 0.38s ease-out,
           translate 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
         transition-delay: calc(var(--i) * 60ms);
-      }
-
-      &:not([data-in]) .ch {
-        opacity: 0;
-        translate: 0 0.3em;
       }
     }
 
@@ -325,21 +342,22 @@ const items = shirts
   const printIn = !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   document.querySelectorAll<HTMLElement>('[data-szatnia]').forEach((root) => {
-    initRack(root);
-    if (!printIn) return;
-
-    // Arm the letter print-in, then fire it once when the heading is properly in view.
+    // Print-in first: marking data-io early stops the inline 3 s fallback even if initRack is slow.
     const head = root.querySelector('.head');
-    if (!head || !('IntersectionObserver' in window)) return;
-    root.dataset.print = '';
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (!entries.some((e) => e.isIntersecting)) return;
-        root.dataset.in = '';
-        io.disconnect();
-      },
-      { threshold: 0.5 },
-    );
-    io.observe(head);
+    if (printIn && head && 'print' in root.dataset) {
+      root.dataset.io = '';
+      const io = new IntersectionObserver(
+        (entries) => {
+          // isIntersecting is already true at the first pixel; wait for the 0.5 threshold itself.
+          if (!entries.some((e) => e.isIntersecting && e.intersectionRatio >= 0.5)) return;
+          root.dataset.in = '';
+          io.disconnect();
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(head);
+    }
+
+    initRack(root);
   });
 </script>
