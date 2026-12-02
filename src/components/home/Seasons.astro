@@ -272,9 +272,6 @@ const excerpt = (entry: ShirtEntry): string => {
     </div>
 
     <div class="foot">
-      <ol class="dots" role="list" aria-hidden="true">
-        {stops.map((_, i) => <li data-stop-dot={i} />)}
-      </ol>
       {/* Prev/next: home.ts wires them (and keeps aria-disabled in sync); hidden without JS like the chips. */}
       <div class="steps">
         <button type="button" class="step" data-step="-1" aria-disabled="true">
@@ -699,34 +696,6 @@ const excerpt = (entry: ShirtEntry): string => {
     padding-inline: var(--gutter);
   }
 
-  /* The dots take what the arrows leave and shrink to fit it, however many seasons there are. */
-  .dots {
-    display: flex;
-    /* Too many to sit beside the arrows at a legible size (phones) → the arrows wrap below. */
-    flex: 1 1 calc(var(--stops) * 0.75rem);
-    gap: 0.25rem;
-    min-inline-size: 0;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-
-    & li {
-      flex: 0 1 0.5rem;
-      min-inline-size: 0;
-      block-size: 0.5rem;
-      border-radius: 0.25rem;
-      background: rgb(198 16 46 / 0.25);
-      transition:
-        flex-basis var(--dur) var(--ease-out),
-        background-color var(--dur-fast);
-    }
-
-    & li[data-active] {
-      flex: 0 0 1.5rem;
-      background: var(--c-red);
-    }
-  }
-
   /* Prev/next season: round red-outline buttons, filled on hover/focus (gold ring from base.css). */
   .steps {
     display: flex;
@@ -811,10 +780,6 @@ const excerpt = (entry: ShirtEntry): string => {
     .seasons {
       --stop-w: min(60vw, 30rem);
       --gap: 2rem;
-    }
-
-    .dots {
-      gap: 0.4rem;
     }
   }
 
@@ -1311,12 +1276,11 @@ const excerpt = (entry: ShirtEntry): string => {
         line-clamp: 2;
       }
 
-      /* The foot's dots/hint give way to the progress bar; its arrows move up to the bar's right end
+      /* The foot's hint gives way to the progress bar; its arrows move up to the bar's right end
          (display: contents lifts them into the stage grid, row 1 – the bar keeps room for them). */
       .foot {
         display: contents;
 
-        & .dots,
         & .hint {
           display: none;
         }

@@ -161,7 +161,6 @@ const initSeasons = (): void => {
 
   const stops = [...root.querySelectorAll<HTMLElement>('[data-stop]')];
   const links = [...root.querySelectorAll<HTMLAnchorElement>('[data-stop-link]')];
-  const dots = [...root.querySelectorAll<HTMLElement>('[data-stop-dot]')];
   const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
   const behavior = (): ScrollBehavior => (reduceMotion.matches ? 'auto' : 'smooth');
 
@@ -205,7 +204,6 @@ const initSeasons = (): void => {
       if (i === index) link.setAttribute('aria-current', 'step');
       else link.removeAttribute('aria-current');
     });
-    dots.forEach((dot, i) => dot.toggleAttribute('data-active', i === index));
     steps.forEach((step) => {
       const to = index + Number(step.dataset.step);
       step.setAttribute('aria-disabled', String(to < 0 || to >= stops.length));
