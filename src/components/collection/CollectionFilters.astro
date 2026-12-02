@@ -2,7 +2,7 @@
 /**
  * Collection filters – „Szybkie filtry” (Airbnb / Google Shopping style).
  * The real runtime (collection.ts) drives filtering, URL sync, counts and the live region:
- *  - `.filters-bar`   [data-bar] sticky: search (collapses to an icon on small phones), live count,
+ *  - `.filters-bar`   [data-bar] fixed to the bottom on phones, sticky under the header from 48rem: search (collapses to an icon on small phones), live count,
  *               sort as an icon menu (the one and only `sort` select), „Wszystkie filtry” + badge
  *  - `.filters-rail`  the white sash with ONE scrolling row of quick chips – aria-pressed buttons
  *               that toggle the real checkboxes in the dialog (see quick-filters.ts)
@@ -239,18 +239,65 @@ const groups: Quick[][] = [
     overflow: hidden;
   }
 
-  /* ——— Sticky bar: search · count · sort · „Wszystkie filtry” ——— */
+  /* ——— Bar: search · count · sort · „Wszystkie filtry” ———
+     Phones: fixed to the bottom edge (thumb reach, and no second bar stacked under the
+     floating site header). From 48rem: sticky under the header, as before. */
   .filters-bar {
-    position: sticky;
-    inset-block-start: var(--hdr-offset, 0px);
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
     z-index: 30;
-    padding: 0.5rem var(--gutter);
+    padding: 0.5rem var(--gutter) max(0.5rem, env(safe-area-inset-bottom, 0px));
     background: var(--c-red-deep);
-    border-block: 1px solid var(--line);
+    border-block-start: 1px solid var(--line);
+    box-shadow: 0 -0.75rem 1.5rem -0.75rem rgb(0 0 0 / 0.45);
     view-transition-name: collection-bar;
 
-    @media (prefers-reduced-motion: no-preference) {
-      transition: inset-block-start 420ms var(--ease-out);
+    /* Phones: frosted glass like the floating site header. iOS Safari 26 keeps a strip of page
+       under its floating toolbar below the bar, so the page scrolling under translucent chrome
+       is the intended look rather than a gap. Solid fallback where backdrop-filter is missing. */
+    @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+      background: rgb(142 10 32 / 0.72);
+      -webkit-backdrop-filter: blur(16px) saturate(1.5);
+      backdrop-filter: blur(16px) saturate(1.5);
+      border-block-start-color: rgb(250 250 250 / 0.16);
+    }
+
+    @media (min-width: 48rem) {
+      position: sticky;
+      inset-inline: auto;
+      inset-block: var(--hdr-offset, 0px) auto;
+      padding-block: 0.5rem;
+      background: var(--c-red-deep);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border-block: 1px solid var(--line);
+      box-shadow: none;
+
+      @media (prefers-reduced-motion: no-preference) {
+        transition: inset-block-start 420ms var(--ease-out);
+      }
+    }
+  }
+
+  /* Phones: keep the page's end (footer) and focus / anchor scroll targets clear of the fixed
+     bottom bar. --bar-h is its measured height (collection.ts); the fallback is the bar at rest:
+     2.75rem controls + 0.5rem top padding + 1px border + the bottom padding (home-indicator inset). */
+  :global(:root:has(.filters-bar)) {
+    --bar-space: var(--bar-h, calc(3.25rem + 1px + max(0.5rem, env(safe-area-inset-bottom, 0px))));
+
+    scroll-padding-block-end: var(--bar-space);
+
+    @media (min-width: 48rem) {
+      scroll-padding-block-end: 0;
+    }
+  }
+
+  :global(body:has(.filters-bar)) {
+    padding-block-end: var(--bar-space);
+
+    @media (min-width: 48rem) {
+      padding-block-end: 0;
     }
   }
 

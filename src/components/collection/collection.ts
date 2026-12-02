@@ -281,9 +281,20 @@ if (root && form && grid) {
   };
 
   /** Keep results in view: if the user is deep in the grid, jump back to its top. */
+  // Phones: publish the fixed bottom bar's real height (safe-area padding included) as --bar-h,
+  // so the page's end and scroll targets keep clear of it whatever its contents measure.
+  if (bar && 'ResizeObserver' in window) {
+    new ResizeObserver(() => {
+      html.style.setProperty('--bar-h', `${bar.getBoundingClientRect().height}px`);
+    }).observe(bar);
+  }
+
   const keepGridInView = (): void => {
     if (!results) return;
-    const offset = (bar?.offsetHeight ?? 0) + 8;
+    // The fixed site header always covers the top; from 48rem the sticky bar sits under it too
+    // (on phones the bar is at the bottom instead).
+    const headerBottom = document.querySelector<HTMLElement>('.site-header')?.getBoundingClientRect().bottom ?? 0;
+    const offset = Math.max(0, headerBottom) + (desktop.matches ? (bar?.offsetHeight ?? 0) : 0) + 8;
     const top = results.getBoundingClientRect().top;
     if (top < offset) window.scrollTo({ top: window.scrollY + top - offset, behavior: 'instant' });
   };
