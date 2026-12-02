@@ -6,6 +6,10 @@
  * trackpad and keyboard scrolling are the browser's own. rack.ts adds the sway, mouse drag,
  * wheel mapping and arrow-key focus. Hover/focus lifts a shirt, turns it round (3D flip
  * front → back) and drops a museum tag from the hook.
+ *
+ * Heading: letters „print” in one by one the first time the section enters the viewport
+ * (like a number pressed onto a shirt back), and the sash drifts along its own axis faster
+ * than the text while scrolling (parallax – translate only, nothing stretches).
  */
 import Hanger, { type HangerStrings } from './szatnia/Hanger.astro';
 import type { ShirtEntry } from '../../lib/shirts';
@@ -13,13 +17,6 @@ import type { ShirtEntry } from '../../lib/shirts';
 export interface SzatniaStrings extends HangerStrings {
   kicker: string;
   title: string;
-  /** `{from}` / `{to}` = lowest / highest Instagram post number on the rail. */
-  subRange: string;
-  /** Used instead of `subRange` when only one post number hangs there; `{to}` = it. */
-  subSingle: string;
-  /** Appended only if every shirt on the rail has a back photo / a story. */
-  subBacks: string;
-  subStories: string;
   hintPointer: string;
   hintTouch: string;
   stripLabel: string;
@@ -40,18 +37,6 @@ const items = shirts
   .filter(({ data }) => !data.draft && data.images?.front)
   .sort((a, b) => (b.data.igPost ?? 0) - (a.data.igPost ?? 0))
   .slice(0, LIMIT);
-const posts = items.map(({ data }) => data.igPost).filter((n): n is number => n !== undefined);
-const from = Math.min(...posts);
-const to = Math.max(...posts);
-const range = posts.length === 0 ? '' : from === to ? strings.subSingle : strings.subRange;
-/* The subtitle describes exactly what hangs here – no claim about backs or stories that are missing. */
-const sub = [
-  range.replace('{from}', String(from)).replace('{to}', String(to)),
-  items.every(({ data }) => data.images?.back) && strings.subBacks,
-  items.every(({ data }) => data.story?.pl) && strings.subStories,
-]
-  .filter(Boolean)
-  .join(' · ');
 ---
 
 {
@@ -60,10 +45,15 @@ const sub = [
       <header class="head">
         <span class="sash" aria-hidden="true" />
         <p class="kicker">{strings.kicker}</p>
-        <h2 id="szatnia-title" class="title">
-          {strings.title}
+        <h2 id="szatnia-title" class="title" aria-label={strings.title}>
+          <span class="letters" aria-hidden="true">
+            {[...strings.title.normalize('NFC')].map((ch, i) => (
+              <span class="ch" style={`--i: ${i}`}>
+                {ch}
+              </span>
+            ))}
+          </span>
         </h2>
-        {sub && <p class="sub">{sub}</p>}
       </header>
 
       <div class="rack">
@@ -156,18 +146,6 @@ const sub = [
     text-transform: uppercase;
   }
 
-  .sub {
-    margin: 0;
-    max-inline-size: 40ch;
-    padding: 0.35rem 0.6rem 0.3rem;
-    background: var(--c-ink);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    line-height: 1.5;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--c-mist);
-  }
 
   /* ── Rack ── */
   .rack {
@@ -279,33 +257,63 @@ const sub = [
     }
   }
 
-  @keyframes szatnia-stretch {
+  /* One word, many inline-blocks: forbid breaks between letters. */
+  .letters {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .ch {
+    display: inline-block;
+    white-space: pre;
+  }
+
+  @keyframes szatnia-sash-drift {
     from {
-      font-stretch: 62%;
+      transform: translate(6vw, 2.5rem);
     }
     to {
-      font-stretch: 125%;
+      transform: translate(-6vw, -2.5rem);
     }
   }
 
-  @keyframes szatnia-sash-in {
+  @keyframes szatnia-text-drift {
     from {
-      scale: 0 1;
+      translate: 0 1rem;
+    }
+    to {
+      translate: 0 -1rem;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    @supports (animation-timeline: view()) {
-      .title {
-        animation: szatnia-stretch linear both;
-        animation-timeline: view();
-        animation-range: entry 10% cover 50%;
+    /* Print-in: hidden only once JS has armed it (data-print), revealed by data-in. */
+    .szatnia[data-print] {
+      & .ch {
+        transition:
+          opacity 0.38s ease-out,
+          translate 0.38s cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition-delay: calc(var(--i) * 60ms);
       }
 
-      .sash {
-        animation: szatnia-sash-in linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 40%;
+      &:not([data-in]) .ch {
+        opacity: 0;
+        translate: 0 0.3em;
+      }
+    }
+
+    @supports (animation-timeline: view()) {
+      .head {
+        & > * {
+          animation: szatnia-text-drift linear both;
+          animation-timeline: view();
+          animation-range: cover 0% cover 100%;
+        }
+
+        /* `transform` composes after `rotate`, so the sash slides along its own diagonal. */
+        & > .sash {
+          animation-name: szatnia-sash-drift;
+        }
       }
     }
   }
@@ -314,5 +322,24 @@ const sub = [
 <script>
   import { initRack } from './szatnia/rack';
 
-  document.querySelectorAll<HTMLElement>('[data-szatnia]').forEach((root) => initRack(root));
+  const printIn = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-szatnia]').forEach((root) => {
+    initRack(root);
+    if (!printIn) return;
+
+    // Arm the letter print-in, then fire it once when the heading is properly in view.
+    const head = root.querySelector('.head');
+    if (!head || !('IntersectionObserver' in window)) return;
+    root.dataset.print = '';
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        root.dataset.in = '';
+        io.disconnect();
+      },
+      { threshold: 0.5 },
+    );
+    io.observe(head);
+  });
 </script>
