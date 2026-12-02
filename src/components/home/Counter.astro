@@ -17,7 +17,7 @@ const { count, strings } = Astro.props;
 const ghost = '8'.repeat(String(count).length);
 ---
 
-<section class="num" aria-labelledby="num-title" data-reveal>
+<section class="num" aria-labelledby="num-title" data-reveal data-counter>
   <h2 id="num-title" class="visually-hidden">{strings.title.replace('{n}', String(count))}</h2>
 
   <div class="fig" aria-hidden="true" style={`--target:${count}`}>
@@ -124,6 +124,18 @@ const ghost = '8'.repeat(String(count).length);
     }
   }
 
+  /* Progress probe for home.ts: animates nothing visible, only exposes the scroll progress
+     through getAnimations(). Safari animates the integer --n discretely (0 → target at 50%),
+     so with JS the number is written per frame from this probe instead. */
+  @keyframes count-probe {
+    from {
+      --count-probe: 0;
+    }
+    to {
+      --count-probe: 1;
+    }
+  }
+
   @keyframes counter-rise {
     from {
       clip-path: inset(100% 0 0 0);
@@ -137,6 +149,11 @@ const ghost = '8'.repeat(String(count).length);
         animation: count linear both;
         animation-timeline: view();
         animation-range: entry 15% cover 45%;
+      }
+
+      /* JS drives --n (inline) from the same timeline and range. */
+      .num[data-js-count] .fig {
+        animation-name: count-probe;
       }
 
       .fill {

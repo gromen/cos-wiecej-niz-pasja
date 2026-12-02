@@ -220,6 +220,13 @@ const followLinks: FollowLink[] = [
     initial-value: 0;
   }
 
+  /* Scroll-progress probe read by home.ts (Counter); registered so it interpolates predictably. */
+  @property --count-probe {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
   /* Scoped to this page and more specific than base.css `body`, so source order doesn't matter. */
   html:has(.home) body {
     background: var(--c-red);

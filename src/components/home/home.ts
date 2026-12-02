@@ -4,7 +4,8 @@
  *  2. pausing marquees while off-screen or on user request (WCAG 2.2.2 toggle),
  *  3. scroll-velocity reaction of the marquees,
  *  4. „Sezony”: prev/next arrows + index chips, scroll spy, keyboard-focus centring,
- *  5. shared-element morph: only the clicked shirt carries its view-transition-name.
+ *  5. shared-element morph: only the clicked shirt carries its view-transition-name,
+ *  6. the 0 → total counter, written per frame from a CSS scroll-timeline probe (Safari).
  */
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -369,7 +370,61 @@ const initMorph = (): void => {
   });
 };
 
+/**
+ * Counter 0 → total, scrubbed by scroll. CSS owns the timeline and range (a `count-probe`
+ * animation on `.fig`); JS reads its progress and writes the integer, because Safari animates
+ * the registered integer `--n` discretely – it would jump from 0 straight to the total.
+ * Runs in every browser with view timelines (no UA sniffing), so all of them count the same way.
+ */
+const initCounter = (): void => {
+  const root = document.querySelector<HTMLElement>('[data-counter]');
+  const fig = root?.querySelector<HTMLElement>('.fig');
+  if (!root || !fig || !CSS.supports('animation-timeline: view()')) return;
+
+  const target = Number(getComputedStyle(fig).getPropertyValue('--target')) || 0;
+  let probe: Animation | undefined;
+  let frame = 0;
+
+  const update = (): void => {
+    frame = 0;
+    const progress = probe?.effect?.getComputedTiming().progress;
+    if (progress == null) return;
+    fig.style.setProperty('--n', String(Math.round(progress * target)));
+  };
+  const schedule = (): void => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+
+  const enable = (): void => {
+    if (reduceMotion.matches) {
+      // CSS shows the final number without motion; drop the JS-driven value.
+      delete root.dataset.jsCount;
+      fig.style.removeProperty('--n');
+      probe = undefined;
+      return;
+    }
+    root.dataset.jsCount = '';
+    probe = fig.getAnimations().find((a) => (a as CSSAnimation).animationName === 'count-probe');
+    if (!probe) {
+      // No probe (CSS not applied as expected): fall back to the pure-CSS path.
+      delete root.dataset.jsCount;
+      return;
+    }
+    update();
+  };
+
+  enable();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  reduceMotion.addEventListener('change', enable);
+  // Back/forward cache restore: no scroll event fires, so re-read the progress once.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) schedule();
+  });
+};
+
 initReveal();
+initCounter();
 initSeasons();
 initMorph();
 initMarquees();
