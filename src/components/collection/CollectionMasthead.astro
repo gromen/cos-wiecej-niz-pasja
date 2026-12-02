@@ -190,6 +190,9 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
   }
 
   .rail__band {
+    /* The band stretches to the toggle's 2.75rem tap height; centre the text in it. */
+    display: flex;
+    align-items: center;
     flex: 1;
     min-inline-size: 0;
     overflow: hidden;
