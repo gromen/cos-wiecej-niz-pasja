@@ -5,16 +5,19 @@
  * detail.ts names the clicked card at `pageswap`, so it morphs into the next exhibit.
  */
 import ShirtFace from '../shirt/ShirtFace.astro';
-import { shirtHref, shirtTransitionName, type ShirtEntry } from '../../lib/shirts';
-import { t } from './copy';
+import { shirtHref, shirtTransitionName, type Lang, type ShirtEntry } from '../../lib/shirts';
+import { detail } from '../../i18n/detail';
+import { routes } from '../../i18n/routes';
 
 interface Props {
   prev?: ShirtEntry;
   next?: ShirtEntry;
   total: number;
+  lang: Lang;
 }
 
-const { prev, next, total } = Astro.props;
+const { prev, next, total, lang } = Astro.props;
+const t = detail[lang];
 const cards = [
   prev && { dir: 'prev' as const, entry: prev, label: t.prev, key: 'ArrowLeft' },
   next && { dir: 'next' as const, entry: next, label: t.next, key: 'ArrowRight' },
@@ -32,7 +35,7 @@ const cards = [
       <ul>
         {cards.map(({ dir, entry, label, key }) => (
           <li class:list={['slot', `slot--${dir}`]}>
-            <a class="nb" href={shirtHref(entry.id)} rel={dir} data-nav={dir} aria-keyshortcuts={key}>
+            <a class="nb" href={shirtHref(entry.id, lang)} rel={dir} data-nav={dir} aria-keyshortcuts={key}>
               <span class="nb-tile" aria-hidden="true">
                 {entry.data.number !== undefined && <span class="nb-no">{entry.data.number}</span>}
                 <span class="nb-vis" data-vt={shirtTransitionName(entry.id)}>
@@ -51,7 +54,7 @@ const cards = [
           </li>
         ))}
       </ul>
-      <a class="all" href="/kolekcja/">
+      <a class="all" href={routes.collection(lang)}>
         {t.all} <span class="all-count">({total})</span>
       </a>
     </nav>

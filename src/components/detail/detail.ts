@@ -79,7 +79,8 @@ const mountBack = (back: HTMLElement | null): void => {
 const whenIdle = (task: () => void): void => {
   const run = (): void => {
     if ('requestIdleCallback' in window) requestIdleCallback(task, { timeout: 3000 });
-    else window.setTimeout(task, 1500);
+    // `in` narrows `window` to never here (the DOM lib always declares requestIdleCallback).
+    else setTimeout(task, 1500);
   };
   if (document.readyState === 'complete') run();
   else addEventListener('load', run, { once: true });

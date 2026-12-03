@@ -1,14 +1,18 @@
 /**
- * Shape of every user-facing string on the collection page. The page owns the
- * actual copy (one object at its top) – an EN page only needs another object of this type.
+ * Shape of every user-facing string on the collection page.
+ * The copy itself lives in src/i18n/collection.ts (one object per language).
  */
+import type { Lang } from '../../i18n/lang';
+import type { PluralForms } from '../../i18n/plural';
 
 /** Strings the client runtime needs; serialised into `data-strings` on the page root. */
 export interface ClientStrings {
-  /** Plural forms: [1, 2–4, 5+] – e.g. ['koszulka', 'koszulki', 'koszulek']. */
-  forms: [string, string, string];
-  /** Plural forms after a verb (accusative): „Pokaż 1 koszulkę”. */
-  applyForms: [string, string, string];
+  /** Page language – picks the plural form through Intl.PluralRules (see src/i18n/plural.ts). */
+  lang: Lang;
+  /** Plural forms [one, few, many] – e.g. ['koszulka', 'koszulki', 'koszulek'] / ['shirt', 'shirts', 'shirts']. */
+  forms: PluralForms;
+  /** Plural forms after a verb (Polish accusative): „Pokaż 1 koszulkę”. */
+  applyForms: PluralForms;
   /** „12 z 87” – the joiner before the total. */
   of: string;
   /** Sheet button – `{n}` count, `{forms}` plural noun. */
@@ -21,7 +25,7 @@ export interface ClientStrings {
 }
 
 export interface CollectionStrings {
-  lang: 'pl' | 'en';
+  lang: Lang;
   meta: { title: string; description: string };
   skip: string;
   masthead: {

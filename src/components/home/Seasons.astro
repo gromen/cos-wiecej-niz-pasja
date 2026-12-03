@@ -30,10 +30,14 @@
 import ShirtFace from '../shirt/ShirtFace.astro';
 import {
   collectionSeasonHref,
+  competitionLabel,
   lastName,
+  localized,
   seasonKey,
+  seasonLabel,
   shirtHref,
   shirtTransitionName,
+  type Lang,
   type ShirtEntry,
 } from '../../lib/shirts';
 
@@ -41,6 +45,8 @@ export interface SeasonsStrings {
   kicker: string;
   hint: string;
   approxPrefix: string;
+  /** „70/80” → the big label shown for an approximate season. */
+  approxBig: (digits: string) => string;
   number: string;
   open: string;
   navLabel: string;
@@ -49,8 +55,8 @@ export interface SeasonsStrings {
   /** Accessible names of the prev/next arrow buttons. */
   prev: string;
   next: string;
-  /** „All N shirts of this season” (always N ≥ 3), by Polish plural category; `{n}` = the count. */
-  allInSeason: { few: string; many: string };
+  /** „All N shirts of this season” (always N ≥ 3); plural handled per language (src/i18n/home.ts). */
+  allInSeason: (count: number) => string;
 }
 
 interface Props {
@@ -58,9 +64,10 @@ interface Props {
   strings: SeasonsStrings;
   /** id of the heading (rendered by the Flip right before this section). */
   labelledby: string;
+  lang: Lang;
 }
 
-const { shirts, strings, labelledby } = Astro.props;
+const { shirts, strings, labelledby, lang } = Astro.props;
 
 interface Stop {
   key: string;
@@ -103,7 +110,7 @@ const stops: Stop[] = [...bySeason]
         key,
         start: dated.data.seasonStart,
         /* The prefix is printed separately, so „lata 90” must not repeat it. */
-        big: split ? split[1] : approx ? (short?.[1] ?? key.replace(/^lata\s+/i, '')) : key,
+        big: split ? split[1] : approx ? strings.approxBig(short?.[1] ?? key.replace(/^lata\s+/i, '')) : key,
         small: split ? `/${split[2]}` : '',
         prefix: approx ? strings.approxPrefix : '',
         shirts: [...all].sort(byPriority).slice(0, PER_STOP).sort(byPost),
@@ -113,9 +120,7 @@ const stops: Stop[] = [...bySeason]
   })
   .sort((a, b) => a.start - b.start || a.key.localeCompare(b.key));
 
-const pluralRules = new Intl.PluralRules('pl');
-const allLabel = (count: number): string =>
-  strings.allInSeason[pluralRules.select(count) === 'few' ? 'few' : 'many'].replace('{n}', String(count));
+const allLabel = (count: number): string => strings.allInSeason(count);
 
 /*
  * Rendered shirt width per layout (keep in sync with the CSS below):
@@ -147,13 +152,13 @@ stops.forEach((stop, i) => {
 });
 const slug = (stop: Stop): string => slugs.get(stop) ?? '';
 const competitions = (stop: Stop): string =>
-  [...new Set(stop.shirts.map(({ data }) => data.competition).filter(Boolean))].join(' · ');
+  [...new Set(stop.shirts.map(({ data }) => competitionLabel(data.competition, lang)).filter(Boolean))].join(' · ');
 /**
- * Short teaser from story.pl: whole sentences until ~80 chars (CSS clamps the rest).
+ * Short teaser from the story (page language, Polish fallback): whole sentences until ~80 chars (CSS clamps the rest).
  * A sentence ends after ≥3 non-space chars + . ! ? … (so „śp. Andrzeja” doesn't split).
  */
 const excerpt = (entry: ShirtEntry): string => {
-  const sentences = (entry.data.story?.pl ?? '').split(/(?<=\S{3}[.!?…])\s+(?=[\p{Lu}„])/u);
+  const sentences = (localized(entry.data.story, lang) ?? '').split(/(?<=\S{3}[.!?…])\s+(?=[\p{Lu}„])/u);
   return sentences.reduce((out, sentence) => (out.length >= 80 ? out : `${out} ${sentence}`.trim()), '');
 };
 ---
@@ -204,9 +209,9 @@ const excerpt = (entry: ShirtEntry): string => {
                   </h3>
                   {comps && <p class="comps">{comps}</p>}
                   {stop.total > stop.shirts.length && (
-                    <a class="all" href={collectionSeasonHref(stop.key)} data-astro-prefetch="hover">
+                    <a class="all" href={collectionSeasonHref(stop.key, lang)} data-astro-prefetch="hover">
                       {/* No whitespace between the parts: the arrow stays glued to the last word. */}
-                      {allLabel(stop.total)}<span class="visually-hidden">: {stop.key}</span><span aria-hidden="true">&nbsp;→</span>
+                      {allLabel(stop.total)}<span class="visually-hidden">: {seasonLabel(stop.key, lang)}</span><span aria-hidden="true">&nbsp;→</span>
                     </a>
                   )}
                 </div>
@@ -214,8 +219,10 @@ const excerpt = (entry: ShirtEntry): string => {
                 <div class="shots">
                   {stop.shirts.map((entry) => {
                     const vt = shirtTransitionName(entry.id);
-                    const href = shirtHref(entry.id);
-                    const { player, number, competition, match } = entry.data;
+                    const href = shirtHref(entry.id, lang);
+                    const { player, number } = entry.data;
+                    const competition = competitionLabel(entry.data.competition, lang);
+                    const match = localized(entry.data.match, lang);
                     const teaser = excerpt(entry);
                     return (
                       <article class="shot">
@@ -253,7 +260,7 @@ const excerpt = (entry: ShirtEntry): string => {
                             )}
                           </h4>
                           {many && competition && <p class="comp">{competition}</p>}
-                          {match?.pl && <p class="match">{match.pl}</p>}
+                          {match && <p class="match">{match}</p>}
                           {teaser && <p class="story">{teaser}</p>}
                           <a class="more" href={href} data-shirt-link data-astro-prefetch="hover">
                             {/* No whitespace between the parts: the arrow stays glued to the last word. */}

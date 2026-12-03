@@ -7,7 +7,7 @@
  * the static names, home.ts initMorph moves the name to the clicked element.
  */
 import ShirtFace from '../../shirt/ShirtFace.astro';
-import { lastName, shirtHref, shirtTransitionName, type ShirtEntry } from '../../../lib/shirts';
+import { lastName, seasonLabel, shirtHref, shirtTransitionName, type Lang, type ShirtEntry } from '../../../lib/shirts';
 
 export interface HangerStrings {
   number: string;
@@ -19,10 +19,12 @@ interface Props {
   entry: ShirtEntry;
   index: number;
   strings: HangerStrings;
+  lang: Lang;
 }
 
-const { entry, index, strings } = Astro.props;
+const { entry, index, strings, lang } = Astro.props;
 const { data } = entry;
+const season = seasonLabel(data.season, lang);
 const vt = shirtTransitionName(entry.id);
 const hasBack = Boolean(data.images?.back);
 /* Matches the --w steps in Szatnia.astro (mobile 58vw → 16rem → 19rem). */
@@ -30,7 +32,7 @@ const sizes = '(min-width: 64rem) 19rem, (min-width: 40rem) 16rem, (min-width: 2
 ---
 
 <li class="peg" style={`--k:${index}`}>
-  <a class="hanger" href={shirtHref(entry.id)} draggable="false" data-shirt-link data-astro-prefetch="hover">
+  <a class="hanger" href={shirtHref(entry.id, lang)} draggable="false" data-shirt-link data-astro-prefetch="hover">
     <span class="swing" data-swing>
       <svg class="hook" viewBox="0 0 40 64" aria-hidden="true" focusable="false">
         <path d="M20 64V32c0-8 8-10 8-18 0-7-5-11-10-11s-8 4-7 8" />
@@ -55,11 +57,11 @@ const sizes = '(min-width: 64rem) 19rem, (min-width: 40rem) 16rem, (min-width: 2
       <span class="tag" aria-hidden="true">
         {data.number !== undefined && <span class="tag-no">{strings.tagNo} {data.number}</span>}
         <span class="tag-name">{lastName(data.player)}</span>
-        {data.season && <span class="tag-season">{data.season}</span>}
+        {season && <span class="tag-season">{season}</span>}
       </span>
     </span>
     <span class="visually-hidden">
-      {data.player}{data.number !== undefined && `, ${strings.number} ${data.number}`}{data.season && `, ${data.season}`} – {strings.open}
+      {data.player}{data.number !== undefined && `, ${strings.number} ${data.number}`}{season && `, ${season}`} – {strings.open}
     </span>
   </a>
 </li>

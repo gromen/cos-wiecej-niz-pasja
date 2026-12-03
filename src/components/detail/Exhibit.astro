@@ -13,17 +13,28 @@
  */
 import { getImage } from 'astro:assets';
 import ShirtFace from '../shirt/ShirtFace.astro';
-import { kindLabel, lastName, shirtTransitionName, type ShirtEntry } from '../../lib/shirts';
-import { t } from './copy';
+import {
+  competitionLabel,
+  kindLabel,
+  lastName,
+  seasonLabel,
+  shirtTransitionName,
+  type Lang,
+  type ShirtEntry,
+} from '../../lib/shirts';
+import { detail } from '../../i18n/detail';
+import { routes } from '../../i18n/routes';
 
 interface Props {
   entry: ShirtEntry;
   /** 0-based position in getShirts() order. */
   index: number;
   total: number;
+  lang: Lang;
 }
 
-const { entry, index, total } = Astro.props;
+const { entry, index, total, lang } = Astro.props;
+const t = detail[lang];
 const { id, data } = entry;
 
 const surname = lastName(data.player).toUpperCase();
@@ -31,8 +42,12 @@ const surname = lastName(data.player).toUpperCase();
 const longestWord = Math.max(...data.player.split(/\s+/).map((word) => word.length));
 const sash = Array.from({ length: 8 }, () => surname).join(' ★ ');
 const position = String(index + 1).padStart(String(total).length, '0');
-const season = data.season ? `${data.seasonApprox ? `${t.approx} ` : ''}${data.season}` : undefined;
-const eyebrow = [data.kind !== 'unknown' ? kindLabel[data.kind].pl : undefined, season, data.competition].filter(
+const season = data.season ? `${data.seasonApprox ? `${t.approx} ` : ''}${seasonLabel(data.season, lang)}` : undefined;
+const eyebrow = [
+  data.kind !== 'unknown' ? kindLabel[data.kind][lang] : undefined,
+  season,
+  competitionLabel(data.competition, lang),
+].filter(
   (part): part is string => Boolean(part),
 );
 
@@ -63,7 +78,7 @@ const starPoints = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.
   </div>
 
   <div class="bar">
-    <a class="back" href="/kolekcja/" data-back style="--i:0">
+    <a class="back" href={routes.collection(lang)} data-back style="--i:0">
       <span aria-hidden="true">←</span>
       {t.back}
     </a>

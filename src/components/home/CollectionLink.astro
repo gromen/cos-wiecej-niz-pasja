@@ -3,14 +3,19 @@
  * Full-width „Zobacz całą kolekcję (86)” bar with a red sash wiping in on hover/focus.
  * A label containing `{n}` gets the count inlined instead of the trailing „(86)”.
  */
+import type { Lang } from '../../i18n/lang';
+import { routes } from '../../i18n/routes';
+
 interface Props {
   label: string;
   count: number;
   href?: string;
   tone?: 'white' | 'ink';
+  /** Language of the default link target (the collection). */
+  lang: Lang;
 }
 
-const { label, count, href = '/kolekcja/', tone = 'white' } = Astro.props;
+const { label, count, lang, href = routes.collection(lang), tone = 'white' } = Astro.props;
 const inline = label.includes('{n}');
 ---
 

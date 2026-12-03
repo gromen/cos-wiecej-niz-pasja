@@ -1,0 +1,333 @@
+---
+/**
+ * Language switcher for the shared header (SiteHeader.astro). Plain links built at build time –
+ * no JS needed; three looks:
+ *
+ *  - 'bar'  (≥48rem): „PL / EN” at the far end of the strip, after a thin divider.
+ *  - 'chip' (<48rem): a glass pill with only the other language's code, left of „Menu”.
+ *  - 'menu' (mobile menu dialog foot): „Polski · English”.
+ *
+ * A link to the other language starts its accessible name with the visible text and goes on in
+ * the page's language: „EN – English – zmień język” on Polish pages (the menu's „English –
+ * zmień język”). Only the language's own name/code is marked `lang`, so the rest is read in the
+ * page's voice. On click the link picks up the live query/hash (pages are static, so e.g. the
+ * collection's ?q= filter only exists in the browser) – minus the free-text search.
+ */
+import { langs, languages, type Lang } from '../../i18n/lang';
+import { alternatePath, routes } from '../../i18n/routes';
+import { site } from '../../i18n/site';
+
+interface Props {
+  lang: Lang;
+  variant: 'bar' | 'chip' | 'menu';
+}
+
+const { lang, variant } = Astro.props;
+const t = site[lang].switcher;
+
+// Root-absolute counterparts. 404s are built at /404/ but served as /404.html (and at any missing
+// URL): point at the other language's 404 – the script below swaps in the missing URL's counterpart.
+const trim = (path: string): string => path.replace(/\/+$/, '') || '/';
+const isNotFound = trim(Astro.url.pathname) === trim(routes.notFound(lang));
+const items = langs.map((code) => ({
+  code,
+  current: code === lang,
+  href: isNotFound ? routes.notFound(code) : alternatePath(Astro.url.pathname + Astro.url.search, code),
+  short: languages[code].short,
+  name: languages[code].name,
+  hreflang: languages[code].hreflang,
+}));
+const other = items.find((item) => !item.current)!;
+// The menu sits inside the dialog's own <nav>: a group there, not a nested landmark.
+const Wrapper = variant === 'menu' ? 'div' : 'nav';
+---
+
+{
+  variant === 'chip' ? (
+    <a
+      class="lang-chip"
+      href={other.href}
+      hreflang={other.hreflang}
+      data-astro-prefetch="hover"
+      data-lang-switch={other.code}
+    >
+      <span class="lang-chip__pill" lang={other.code}>
+        {other.short}
+      </span>
+      <span class="visually-hidden">
+        {' – '}
+        <span lang={other.code}>{other.name}</span>
+        {` – ${t.change}`}
+      </span>
+    </a>
+  ) : (
+    <Wrapper
+      class:list={['lang', `lang--${variant}`]}
+      role={variant === 'menu' ? 'group' : undefined}
+      aria-label={t.label}
+    >
+      <ul>
+        {items.map((item, i) => (
+          <li>
+            {i > 0 && (
+              <span class="lang__sep" aria-hidden="true">
+                {variant === 'bar' ? '/' : '·'}
+              </span>
+            )}
+            {item.current ? (
+              <span class="lang__item" aria-current="true" lang={item.code}>
+                <span aria-hidden="true">{variant === 'bar' ? item.short : item.name}</span>
+                <span class="visually-hidden">
+                  {item.name}
+                  <span lang={lang}>, {t.current}</span>
+                </span>
+              </span>
+            ) : (
+              <a
+                class="lang__item"
+                href={item.href}
+                hreflang={item.hreflang}
+                data-astro-prefetch="hover"
+                data-lang-switch={item.code}
+              >
+                <span lang={item.code}>{variant === 'bar' ? item.short : item.name}</span>
+                <span class="visually-hidden">
+                  {variant === 'bar' && (
+                    <>
+                      {' – '}
+                      <span lang={item.code}>{item.name}</span>
+                    </>
+                  )}
+                  {` – ${t.change}`}
+                </span>
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </Wrapper>
+  )
+}
+
+<style>
+  /* ───────────── Shared list (bar + menu) ───────────── */
+  .lang ul {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .lang li {
+    display: flex;
+    align-items: center;
+  }
+
+  .lang__item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .lang__sep {
+    opacity: 0.45;
+  }
+
+  /* ───────────── Desktop strip: „PL / EN” ───────────── */
+  .lang--bar {
+    display: none;
+
+    @media (min-width: 48rem) {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: clamp(1rem, 2vw, 2rem);
+      margin-inline-start: clamp(0.25rem, 1.5vw, 1.25rem);
+      font-family: var(--font-mono);
+      font-size: var(--fs-xs);
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+
+      /* Thin divider after the socials – shorter than the strip, like a rule between labels. */
+      &::before {
+        content: '';
+        block-size: 1.25rem;
+        border-inline-start: 1px solid var(--hdr-border);
+      }
+    }
+
+    ul {
+      gap: 0.6rem;
+    }
+
+    li {
+      gap: 0.6rem;
+    }
+
+    .lang__item {
+      min-block-size: 2.5rem;
+
+      /* Same underline as the page links: full for the current language, grows on hover. */
+      &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0 0.12em;
+        inset-block-end: 0.45rem;
+        block-size: 2px;
+        background: currentColor;
+        scale: 0 1;
+        transform-origin: left;
+        transition: scale var(--dur-fast) var(--ease-out);
+      }
+
+      &[aria-current] {
+        font-weight: 700;
+
+        &::after {
+          scale: 1 1;
+        }
+      }
+    }
+
+    a.lang__item {
+      opacity: 0.72;
+      transition: opacity var(--dur-fast);
+
+      &:hover,
+      &:focus-visible {
+        opacity: 1;
+
+        &::after {
+          scale: 1 1;
+        }
+      }
+    }
+  }
+
+  /* ───────────── Mobile chip: other language's code ───────────── */
+  /* 44×44 hit area (the link itself); the visible pill is smaller and centred in it. */
+  .lang-chip {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    /* Hit areas touch; the pills keep a visual gap from the menu button. */
+    margin-inline-end: -0.5rem;
+    border-radius: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    @media (min-width: 48rem) {
+      display: none;
+    }
+
+    /* The global ring sits on the hit area; round it like the pill. */
+    &:focus-visible {
+      border-radius: 999px;
+    }
+  }
+
+  .lang-chip__pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 2.25rem;
+    block-size: 1.9rem;
+    padding-inline: 0.5rem 0.38rem;
+    border: 1px solid var(--hdr-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--hdr-fg) 8%, transparent);
+    font: 700 var(--fs-xs) / 1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition:
+      background-color var(--dur-fast),
+      color var(--dur-fast),
+      border-color var(--dur-fast);
+
+    .lang-chip:hover & {
+      border-color: color-mix(in srgb, var(--hdr-fg) 40%, transparent);
+      background: color-mix(in srgb, var(--hdr-fg) 16%, transparent);
+    }
+
+    .lang-chip:active & {
+      background: var(--hdr-fg);
+      color: var(--hdr-current-fg);
+    }
+  }
+
+  /* ───────────── Menu dialog foot: „Polski · English” ───────────── */
+  .lang--menu {
+    ul {
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+
+    li {
+      gap: 0.75rem;
+    }
+
+    .lang__item {
+      min-block-size: 2.75rem;
+      font-weight: 700;
+
+      &[aria-current] {
+        color: var(--c-gold);
+        text-decoration: underline;
+        text-decoration-thickness: 2px;
+        text-underline-offset: 0.35em;
+      }
+    }
+
+    a.lang__item {
+      text-decoration: underline;
+      text-decoration-color: rgb(250 250 250 / 0.4);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.35em;
+      transition: text-decoration-color var(--dur-fast);
+
+      &:hover {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+</style>
+
+<script>
+  import { isLang } from '../../i18n/lang';
+  import { alternatePath, getLang } from '../../i18n/routes';
+
+  // Pages are static: the build-time href knows neither the live query (e.g. the collection's
+  // ?q= filter) nor, on a 404, the URL actually requested. Rebuild it from location right before
+  // the browser follows the link.
+  // The search text is language-specific (aliases, labels), so ?q= stays behind; other params
+  // and the hash travel along.
+  const carry = (event: Event): void => {
+    const link = (event.target as Element | null)?.closest<HTMLAnchorElement>('a[data-lang-switch]');
+    const target = link?.dataset.langSwitch;
+    if (!link || !isLang(target)) return;
+    const params = new URLSearchParams(location.search);
+    if (target !== getLang(location.pathname)) params.delete('q');
+    const query = params.size ? `?${params}` : '';
+    link.href = alternatePath(location.pathname + query + location.hash, target);
+  };
+  addEventListener('click', carry, { capture: true });
+  addEventListener('auxclick', carry, { capture: true });
+
+  // Changing language swaps every label: no shared-element morph (header, shirt photos)
+  // between the two pages – a plain navigation reads better.
+  addEventListener('pageswap', (event) => {
+    const { viewTransition, activation } = event as Event & {
+      viewTransition?: { skipTransition(): void } | null;
+      activation?: { entry?: { url?: string } } | null;
+    };
+    const to = activation?.entry?.url;
+    if (!viewTransition || !to) return;
+    if (getLang(new URL(to)) !== getLang(location.pathname)) viewTransition.skipTransition();
+  });
+</script>

@@ -1,22 +1,18 @@
 ---
-export interface FooterStrings {
-  brand: string;
-  disclaimer: string;
-  nav: string;
-  collection: string;
-  instagram: string;
-  facebook: string;
-  newTab: string;
-  copyright: string;
-}
+import type { FooterStrings } from '../../i18n/site';
+import type { Lang } from '../../i18n/lang';
+import { routes } from '../../i18n/routes';
+
+export type { FooterStrings };
 
 interface Props {
   strings: FooterStrings;
   instagram: string;
   facebook: string;
+  lang: Lang;
 }
 
-const { strings, instagram, facebook } = Astro.props;
+const { strings, instagram, facebook, lang } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -30,7 +26,7 @@ const year = new Date().getFullYear();
 
   <nav aria-label={strings.nav}>
     <ul role="list">
-      <li><a href="/kolekcja/">{strings.collection}</a></li>
+      <li><a href={routes.collection(lang)}>{strings.collection}</a></li>
       <li>
         <a href={instagram} target="_blank" rel="noopener">
           {strings.instagram}<span class="visually-hidden"> {strings.newTab}</span>

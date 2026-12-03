@@ -1,24 +1,35 @@
 ---
 /** Museum placard („Metryczka”): mono, gold hairlines; missing fields are simply left out. */
-import { colorLabel, kindLabel, statusLabel, type ShirtData } from '../../lib/shirts';
-import { t } from './copy';
+import {
+  colorLabel,
+  competitionLabel,
+  kindLabel,
+  localized,
+  seasonLabel,
+  statusLabel,
+  type Lang,
+  type ShirtData,
+} from '../../lib/shirts';
+import { detail } from '../../i18n/detail';
 
 interface Props {
   shirt: ShirtData;
+  lang: Lang;
 }
 
-const { shirt } = Astro.props;
+const { shirt, lang } = Astro.props;
+const t = detail[lang];
 const l = t.labels;
 
 const rows: { label: string; value: string }[] = [
   { label: l.player, value: shirt.player },
   shirt.number !== undefined && { label: l.number, value: String(shirt.number) },
-  shirt.season && { label: l.season, value: `${shirt.seasonApprox ? `${t.approx} ` : ''}${shirt.season}` },
-  shirt.competition && { label: l.competition, value: shirt.competition },
-  shirt.match && { label: l.match, value: shirt.match.pl },
-  shirt.kind !== 'unknown' && { label: l.kind, value: kindLabel[shirt.kind].pl },
-  { label: l.status, value: statusLabel[shirt.status].pl },
-  { label: l.color, value: colorLabel[shirt.color].pl },
+  shirt.season && { label: l.season, value: `${shirt.seasonApprox ? `${t.approx} ` : ''}${seasonLabel(shirt.season, lang)}` },
+  shirt.competition && { label: l.competition, value: competitionLabel(shirt.competition, lang) },
+  shirt.match && { label: l.match, value: localized(shirt.match, lang) ?? '' },
+  shirt.kind !== 'unknown' && { label: l.kind, value: kindLabel[shirt.kind][lang] },
+  { label: l.status, value: statusLabel[shirt.status][lang] },
+  { label: l.color, value: colorLabel[shirt.color][lang] },
   shirt.maker && { label: l.maker, value: shirt.maker },
   shirt.sponsor && { label: l.sponsor, value: shirt.sponsor },
   // Drafts default to `signed: false` – that means "unknown", not "no".

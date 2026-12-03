@@ -16,9 +16,12 @@ import ShirtUse from '../shirt/ShirtUse.astro';
 import { VIEWBOX } from '../shirt/geometry';
 import {
   colorLabel,
+  competitionLabel,
   kindLabel,
   lastName,
   seasonKey,
+  seasonLabel,
+  searchExtras,
   shirtHref,
   shirtPalette,
   shirtTransitionName,
@@ -51,9 +54,14 @@ const surname = unknownPlayer ? strings.unknownPlayer : lastName(data.player);
 const firstNames = unknownPlayer ? '' : data.player.slice(0, data.player.length - surname.length).trim();
 const fullName = unknownPlayer ? strings.unknownPlayerFull : data.player;
 
+const season = seasonLabel(data.season, lang) ?? strings.unknownSeason;
 const meta = data.draft
-  ? [colorLabel[data.color][lang], data.season ?? strings.unknownSeason]
-  : [data.season ?? strings.unknownSeason, data.competition ?? kindLabel[data.kind][lang]];
+  ? [colorLabel[data.color][lang], season]
+  : [season, competitionLabel(data.competition, lang) ?? kindLabel[data.kind][lang]];
+
+/** Non-Polish pages: the search also knows the localised season names and competition. */
+const extras = searchExtras(data, lang);
+const searchText = unknownPlayer ? '' : fold([data.player, extras.text].filter(Boolean).join(' '));
 
 const front = data.images?.front;
 const back = data.images?.back;
@@ -86,8 +94,9 @@ const loading = eager || priority ? 'eager' : 'lazy';
   data-number={data.number}
   data-season={data.seasonStart ?? ''}
   data-season-key={fold(seasonKey(data))}
+  data-season-aliases={extras.seasons.length ? extras.seasons.map(fold).join('|') : undefined}
   data-order={order}
-  data-search={unknownPlayer ? '' : fold(data.player)}
+  data-search={searchText}
   data-photo={isPhoto ? '1' : '0'}
 >
   <a class="card__link" href={shirtHref(id, lang)}>

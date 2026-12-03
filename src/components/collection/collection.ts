@@ -14,7 +14,8 @@
  *  - Changes made in the „Wszystkie filtry” <dialog> are applied (with the transition) once
  *    it has closed.
  */
-import { matchesTokens, plural, tokenize } from './search';
+import { plural } from '../../i18n/plural';
+import { matchesTokens, tokenize } from './search';
 import type { ClientStrings } from './strings';
 
 type Group = 'era' | 'kind' | 'color' | 'status';
@@ -37,6 +38,8 @@ interface Card {
   season: number | null;
   /** Folded season name („lata 70/80”) – what the search field matches. */
   seasonKey: string;
+  /** Folded localised season names on non-Polish pages („1970s/80s”, „70s”…); empty in Polish. */
+  seasonAliases: string[];
   order: number;
   search: string;
 }
@@ -102,6 +105,7 @@ if (root && form && grid) {
       number: el.dataset.number ? Number(el.dataset.number) : null,
       season: el.dataset.season ? Number(el.dataset.season) : null,
       seasonKey: el.dataset.seasonKey ?? '',
+      seasonAliases: el.dataset.seasonAliases ? el.dataset.seasonAliases.split('|') : [],
       order: Number(el.dataset.order),
       search: el.dataset.search ?? '',
     };
@@ -179,7 +183,7 @@ if (root && form && grid) {
   /* ——— Matching & sorting ——— */
 
   const matches = (card: Card, state: State, skip?: Group | Toggle): boolean => {
-    if (state.tokens.length && !matchesTokens(state.tokens, card.search, card.number, card.seasonKey)) return false;
+    if (state.tokens.length && !matchesTokens(state.tokens, card.search, card.number, card.seasonKey, card.seasonAliases)) return false;
     for (const group of GROUPS) {
       const set = state.sets[group];
       // Placeholders (draft) never match a facet chip – except colour, which is known from the wall photo.
@@ -213,7 +217,7 @@ if (root && form && grid) {
         ? fill(strings.statusAll, { total })
         : shown === 0
           ? strings.statusEmpty
-          : fill(strings.status, { n: shown, forms: plural(shown, strings.forms), total });
+          : fill(strings.status, { n: shown, forms: plural(shown, strings.forms, strings.lang), total });
     }, 450);
   };
 
@@ -225,7 +229,7 @@ if (root && form && grid) {
       el.textContent = String(filtered ? shown : total);
     });
     countLabel.forEach((el) => {
-      el.textContent = filtered ? `${strings.of} ${total}` : plural(total, strings.forms);
+      el.textContent = filtered ? `${strings.of} ${total}` : plural(total, strings.forms, strings.lang);
     });
     if (activeBadge && activeNum) {
       activeBadge.hidden = active === 0;
@@ -236,7 +240,7 @@ if (root && form && grid) {
     });
     if (applyButton) {
       applyButton.textContent =
-        shown === 0 ? strings.applyEmpty : fill(strings.apply, { n: shown, forms: plural(shown, strings.applyForms) });
+        shown === 0 ? strings.applyEmpty : fill(strings.apply, { n: shown, forms: plural(shown, strings.applyForms, strings.lang) });
     }
 
     // Facet counts: how many results each option would give with the other filters kept.

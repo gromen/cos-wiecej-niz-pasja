@@ -1,0 +1,133 @@
+---
+/**
+ * Home page (shared by / and /en/). All copy comes from src/i18n/home.ts.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import Grain from '../components/home/Grain.astro';
+import Kickoff from '../components/home/Kickoff.astro';
+import Counter from '../components/home/Counter.astro';
+import Terrace from '../components/home/Terrace.astro';
+import Flip from '../components/home/Flip.astro';
+import Szatnia from '../components/home/Szatnia.astro';
+import Seasons from '../components/home/Seasons.astro';
+import Featured from '../components/home/Featured.astro';
+import CollectionLink from '../components/home/CollectionLink.astro';
+import About from '../components/home/About.astro';
+import Follow, { type FollowLink } from '../components/home/Follow.astro';
+import HomeFooter from '../components/home/HomeFooter.astro';
+import Wall from '../components/home/wall/Wall.astro';
+import { getShirts } from '../lib/shirts';
+import { socials } from '../data/collection';
+import type { Lang } from '../i18n/lang';
+import { home } from '../i18n/home';
+import { shirtPathPattern } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+
+/** X/Twitter handle without „@” – unknown yet (TODO). The link renders only when this is set. */
+const X_HANDLE = '';
+
+const shirts = await getShirts();
+const total = shirts.length;
+const real = shirts.filter(({ data }) => !data.draft);
+const byAge = [...real].filter(({ data }) => data.seasonStart).sort((a, b) => a.data.seasonStart! - b.data.seasonStart!);
+const oldest = byAge.at(0)?.data.season ?? '';
+const newest = byAge.at(-1)?.data.season ?? '';
+
+const t = home[lang]({ total, oldest, newest });
+
+const followLinks: FollowLink[] = [
+  { label: t.follow.instagram, handle: '@cos_wiecej_niz_pasja', href: socials.instagram },
+  { label: t.follow.facebook, handle: t.follow.facebookHandle, href: socials.facebook },
+  ...(X_HANDLE ? [{ label: t.follow.x, handle: `@${X_HANDLE}`, href: `https://x.com/${X_HANDLE}` }] : []),
+];
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description} lang={lang} themeColor="#c6102e">
+  <script is:inline slot="head" define:vars={{ shirtPathPattern }}>
+    // Coming back from a detail page: hand its shirt's view-transition-name to one visible copy –
+    // the one that was clicked (history state, see home.ts), else the first on screen. Rail and
+    // featured shirts have no static name. Inline: `pagereveal` fires before module scripts run.
+    addEventListener('pagereveal', (event) => {
+      const from = window.navigation?.activation?.from?.url;
+      if (!event.viewTransition || !from) return;
+      const id = new URL(from).pathname.match(new RegExp(shirtPathPattern))?.[1];
+      if (!id) return;
+      const name = `shirt-${decodeURIComponent(id)}`;
+      const visuals = [...document.querySelectorAll('[data-vt]')];
+      const inView = (el) => {
+        const { top, right, bottom, left } = el.getBoundingClientRect();
+        return bottom > 0 && top < innerHeight && right > 0 && left < innerWidth;
+      };
+      const copies = visuals.filter((el) => el.dataset.vt === name);
+      const clicked = visuals[history.state?.homeVt];
+      const target = [clicked, ...copies].find((el) => copies.includes(el) && inView(el));
+      // Everything else stays out of the transition (so does the shirt itself if no copy is visible).
+      const before = visuals.map((el) => el.style.viewTransitionName);
+      visuals.forEach((el) => {
+        el.style.viewTransitionName = el === target ? name : 'none';
+      });
+      const done = () => {
+        visuals.forEach((el, i) => {
+          el.style.viewTransitionName = before[i];
+        });
+      };
+      event.viewTransition.finished.then(done, done);
+    });
+  </script>
+  <Grain />
+  <!-- Fixed floating bar over the kick-off (its top padding already clears the bar). -->
+  <SiteHeader tone="red" current="start" overlay lang={lang} />
+
+  <main id="main" class="home">
+    <Kickoff strings={t.kickoff} />
+    <Counter count={total} strings={t.counter} />
+    <Terrace strings={t.terrace} />
+    <Szatnia shirts={shirts} strings={t.szatnia} lang={lang} />
+
+    <Flip id="seasons-title" title={t.seasons.title} kicker={t.seasons.flipKicker} />
+    <Seasons shirts={shirts} strings={t.seasons} labelledby="seasons-title" lang={lang} />
+    <CollectionLink label={t.collectionLink} count={total} tone="white" lang={lang} />
+
+    <Featured shirts={shirts} picks={t.picks} strings={t.featured} lang={lang} />
+    <CollectionLink label={t.collectionLinkBrowse} count={total} tone="ink" lang={lang} />
+
+    <Wall lang={lang} />
+
+    <About count={total} strings={t.about} />
+    <Follow links={followLinks} strings={t.follow} />
+  </main>
+
+  <HomeFooter strings={t.footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
+</BaseLayout>
+
+<style is:global>
+  /* Registered so the 0→count counter can be animated by pure CSS.
+     The shown value always comes from Counter's inline --target, never from this initial value. */
+  @property --n {
+    syntax: '<integer>';
+    inherits: true;
+    initial-value: 0;
+  }
+
+  /* Scroll-progress probe read by home.ts (Counter); registered so it interpolates predictably. */
+  @property --count-probe {
+    syntax: '<number>';
+    inherits: false;
+    initial-value: 0;
+  }
+
+  /* Scoped to this page and more specific than base.css `body`, so source order doesn't matter. */
+  html:has(.home) body {
+    background: var(--c-red);
+  }
+</style>
+
+<script>
+  import '../components/home/home';
+</script>

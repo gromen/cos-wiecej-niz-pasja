@@ -24,26 +24,25 @@ export const tokenize = (query: string): string[] => fold(query).split(' ').filt
  * every token must match: four digits the first year of the season („iwan 2008”), other digits
  * only the shirt number, a token with a slash also a part of the season („iwan 70/80”),
  * anything else the name.
+ *
+ * `aliases` – folded localised names of the same season on non-Polish pages („1970s/80s”, „70s”);
+ * a whole query equal to one, or a token with a digit inside one („iwan 1970s”), matches too.
+ * Empty on Polish pages, where matching is exactly the rule above.
  */
 export const matchesTokens = (
   tokens: readonly string[],
   haystack: string,
   number: number | null,
   season: string,
-): boolean =>
-  (season !== '' && tokens.join(' ') === season) ||
-  tokens.every((token) =>
+  aliases: readonly string[] = [],
+): boolean => {
+  const query = tokens.join(' ');
+  if ((season !== '' && query === season) || aliases.includes(query)) return true;
+  return tokens.every((token) =>
     /^\d+$/.test(token)
       ? number === Number(token) || (token.length === 4 && season.startsWith(token))
-      : haystack.includes(token) || (token.includes('/') && season.includes(token)),
+      : haystack.includes(token) ||
+        (token.includes('/') && season.includes(token)) ||
+        (/\d/.test(token) && aliases.some((alias) => alias.includes(token))),
   );
-
-/** Polish plural form index: 1 koszulka · 2–4 koszulki · 5+ koszulek (22–24 koszulki, 12–14 koszulek). */
-export const pluralIndex = (n: number): 0 | 1 | 2 => {
-  if (n === 1) return 0;
-  const units = n % 10;
-  const tens = n % 100;
-  return units >= 2 && units <= 4 && (tens < 12 || tens > 14) ? 1 : 2;
 };
-
-export const plural = (n: number, forms: readonly [string, string, string]): string => forms[pluralIndex(n)];

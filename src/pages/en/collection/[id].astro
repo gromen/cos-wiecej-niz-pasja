@@ -1,0 +1,11 @@
+---
+import type { GetStaticPaths } from 'astro';
+import ShirtPage from '../../../views/ShirtPage.astro';
+import { shirtStaticPaths, type ShirtPageProps } from '../../../views/shirt-paths';
+
+export const getStaticPaths = (() => shirtStaticPaths()) satisfies GetStaticPaths;
+
+type Props = ShirtPageProps;
+---
+
+<ShirtPage {...Astro.props} lang="en" />

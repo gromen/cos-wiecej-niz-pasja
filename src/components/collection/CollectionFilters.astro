@@ -13,7 +13,7 @@
  */
 import type { Facet } from './model';
 import type { CollectionStrings } from './strings';
-import { plural } from './search';
+import { plural } from '../../i18n/plural';
 
 interface Props {
   strings: CollectionStrings['filters'];
@@ -23,9 +23,11 @@ interface Props {
   signedCount: number;
   describedCount: number;
   forms: CollectionStrings['client']['forms'];
+  /** Page language (plural rules). */
+  lang: CollectionStrings['lang'];
 }
 
-const { strings, quick, facets, total, signedCount, describedCount, forms } = Astro.props;
+const { strings, quick, facets, total, signedCount, describedCount, forms, lang } = Astro.props;
 const FORM = 'collection-filters';
 const sorts = Object.entries(strings.sortOptions) as [keyof typeof strings.sortOptions, string][];
 
@@ -47,7 +49,7 @@ interface Quick {
 /** Quick-chip groups (a star separates them on the rail); options missing from the data are dropped. */
 const groups: Quick[][] = [
   [
-    { label: quick.signed, star: true, targets: [['signed', '1']] },
+    { label: quick.signed, star: true, targets: [['signed', '1']] } satisfies Quick,
     ...(hasDrafts ? [{ label: quick.described, targets: [['described', '1']] as Quick['targets'] }] : []),
   ],
   quick.decades
@@ -56,8 +58,8 @@ const groups: Quick[][] = [
       targets: list.filter((era) => eras.has(era)).map((era): [string, string] => ['era', era]),
     }))
     .filter((chip) => chip.targets.length > 0),
-  quick.kinds.filter(({ kind }) => kinds.has(kind)).map(({ label, kind }) => ({ label, targets: [['kind', kind]] })),
-  colors.map((option) => ({ label: option.label, targets: [['color', option.value]], swatch: option.swatch })),
+  quick.kinds.filter(({ kind }) => kinds.has(kind)).map(({ label, kind }): Quick => ({ label, targets: [['kind', kind]] })),
+  colors.map((option): Quick => ({ label: option.label, targets: [['color', option.value]], swatch: option.swatch })),
 ].filter((group) => group.length > 0);
 ---
 
@@ -83,7 +85,7 @@ const groups: Quick[][] = [
       </label>
 
       <p class="filters-count" aria-hidden="true">
-        <b data-count-shown>{total}</b> <span data-count-label>{plural(total, forms)}</span>
+        <b data-count-shown>{total}</b> <span data-count-label>{plural(total, forms, lang)}</span>
       </p>
 
       <label class="filters-sort" data-c-sort>

@@ -7,20 +7,24 @@
  * filters and lockers.
  * The page body paints the red → claret background; this band is transparent.
  */
-import { plural } from './search';
+import { plural } from '../../i18n/plural';
 import type { CollectionStrings } from './strings';
 
 interface Props {
   strings: CollectionStrings['masthead'];
   forms: CollectionStrings['client']['forms'];
+  /** Page language (plural rules). */
+  lang: CollectionStrings['lang'];
   total: number;
   described: number;
 }
 
-const { strings, forms, total, described } = Astro.props;
+const { strings, forms, total, described, lang } = Astro.props;
 const drafts = total - described;
 /* Nothing is waiting for a description → no tally (the big count already says it all). */
 const tally = drafts > 0 && strings.tally.replace('{described}', String(described)).replace('{drafts}', String(drafts));
+/* Letter count drives the title's width cap, so any language's word fits the row. */
+const headingChars = [...strings.heading].length;
 const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6';
 ---
 
@@ -31,7 +35,7 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
   </p>
 
   <div class="masthead__row">
-    <h1 id="collection-title" class="masthead__title">
+    <h1 id="collection-title" class="masthead__title" style={`--chars: ${headingChars}`}>
       <!-- The ghost reserves the final (wide) width, so the stretch-in never shifts the row. -->
       <span class="masthead__ghost" aria-hidden="true">{strings.heading}</span>
       <span class="masthead__word">{strings.heading}</span>
@@ -39,7 +43,7 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
     <p class="masthead__count">
       <span class="masthead__num" data-count-shown>{total}</span>
       <span class="masthead__unit">
-        <span data-count-label>{plural(total, forms)}</span><br />{strings.countSuffix}
+        <span data-count-label>{plural(total, forms, lang)}</span><br />{strings.countSuffix}
       </span>
     </p>
   </div>
@@ -118,9 +122,9 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
     position: relative;
     margin: 0;
     font-family: var(--font-display);
-    /* „KOLEKCJA” at 112% stretch is ~6.4em wide: cap it to the row width (15cqi ≈ 96%)
-       so it never overflows. */
-    font-size: min(clamp(3.2rem, 1rem + 12vw, 11rem), 15cqi);
+    /* „KOLEKCJA” (8 letters) at 112% stretch is ~6.4em wide: 15cqi ≈ 96% of the row. Scale that
+       cap by the letter count (--chars, set from the heading) so any word fits: 120cqi / 8 = 15cqi. */
+    font-size: min(clamp(3.2rem, 1rem + 12vw, 11rem), calc(120cqi / var(--chars, 8)));
     font-weight: 900;
     font-stretch: 112%;
     line-height: 0.82;

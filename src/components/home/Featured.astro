@@ -2,16 +2,23 @@
 /**
  * „Wybrane eksponaty” – a few real shirts with the best stories, as big editorial spreads.
  * Mobile: stacked. Desktop: visual and text alternate left/right.
- * Pull-quotes must be verbatim fragments of `story.pl` (checked at build time).
+ * Pull-quotes must be verbatim fragments of the story in the page language (checked at build time).
  */
 import ShirtFace from '../shirt/ShirtFace.astro';
-import { lastName, shirtHref, shirtTransitionName, statusLabel, type ShirtEntry } from '../../lib/shirts';
+import {
+  competitionLabel,
+  lastName,
+  localized,
+  seasonLabel,
+  shirtHref,
+  shirtTransitionName,
+  statusLabel,
+  type Lang,
+  type ShirtEntry,
+} from '../../lib/shirts';
+import type { FeaturedPick } from '../../i18n/home';
 
-export interface FeaturedPick {
-  id: string;
-  /** Verbatim fragment of story.pl – falls back to the whole story if it no longer matches. */
-  quote: string;
-}
+export type { FeaturedPick };
 
 export interface FeaturedStrings {
   title: string;
@@ -27,20 +34,28 @@ interface Props {
   shirts: ShirtEntry[];
   picks: FeaturedPick[];
   strings: FeaturedStrings;
+  lang: Lang;
 }
 
-const { shirts, picks, strings } = Astro.props;
+const { shirts, picks, strings, lang } = Astro.props;
 
 const items = picks.flatMap((pick) => {
   const entry = shirts.find((shirt) => shirt.id === pick.id && !shirt.data.draft);
   if (!entry) return [];
-  const story = entry.data.story?.pl ?? '';
-  const quote = pick.quote && story.includes(pick.quote) ? pick.quote : story;
+  const story = localized(entry.data.story, lang) ?? '';
+  if (pick.quote && !story.includes(pick.quote)) {
+    throw new Error(
+      `Featured pick „${pick.id}” (${lang}): the quote is not a verbatim fragment of the story – „${pick.quote}”`,
+    );
+  }
+  const quote = pick.quote || story;
   return quote ? [{ entry, quote }] : [];
 });
 
 const meta = (entry: ShirtEntry): string =>
-  [entry.data.season, entry.data.competition, statusLabel[entry.data.status].pl].filter(Boolean).join(' · ');
+  [seasonLabel(entry.data.season, lang), competitionLabel(entry.data.competition, lang), statusLabel[entry.data.status][lang]]
+    .filter(Boolean)
+    .join(' · ');
 ---
 
 <section class="featured" aria-labelledby="featured-title">
@@ -58,7 +73,7 @@ const meta = (entry: ShirtEntry): string =>
         return (
           <li class="item" style={`--k:${i}`}>
             <article class="spread" aria-labelledby={titleId} data-reveal>
-              <a class="stage" href={shirtHref(entry.id)} tabindex="-1" aria-hidden="true" data-shirt-link data-astro-prefetch="hover">
+              <a class="stage" href={shirtHref(entry.id, lang)} tabindex="-1" aria-hidden="true" data-shirt-link data-astro-prefetch="hover">
                 {data.number !== undefined && <span class="bignum">{data.number}</span>}
                 <span class="sash" />
                 <span class="visual" data-vt={shirtTransitionName(entry.id)}>
@@ -87,7 +102,7 @@ const meta = (entry: ShirtEntry): string =>
                 <blockquote class="quote">
                   <p>{quote}</p>
                 </blockquote>
-                <a class="more" href={shirtHref(entry.id)} data-shirt-link data-astro-prefetch="hover">
+                <a class="more" href={shirtHref(entry.id, lang)} data-shirt-link data-astro-prefetch="hover">
                   {strings.more}
                   <span class="visually-hidden">: {data.player}</span>
                   <svg viewBox="0 0 24 12" aria-hidden="true" focusable="false">
@@ -304,6 +319,11 @@ const meta = (entry: ShirtEntry): string =>
 
       &::after {
         content: '”';
+      }
+
+      /* English typographic quotes. */
+      &:lang(en)::before {
+        content: '“';
       }
     }
   }

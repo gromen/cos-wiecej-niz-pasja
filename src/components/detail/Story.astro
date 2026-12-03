@@ -6,13 +6,17 @@
  * whatever the wrapping. Browsers without scroll-driven animations show static text.
  */
 import { socials } from '../../data/collection';
-import { t } from './copy';
+import type { Lang } from '../../i18n/lang';
+import { detail } from '../../i18n/detail';
 
 interface Props {
+  /** Story text, already in the page language. */
   story?: string;
+  lang: Lang;
 }
 
-const { story } = Astro.props;
+const { story, lang } = Astro.props;
+const t = detail[lang];
 const words = story?.split(/\s+/).filter(Boolean) ?? [];
 ---
 

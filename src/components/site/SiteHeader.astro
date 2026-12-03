@@ -9,9 +9,15 @@
  *  - ≥48rem: inline links. <48rem: „Menu” button → full-screen modal <dialog> (focus trap,
  *    Esc, inert page come free with showModal(); a popover would leave the page interactive).
  *  - Height/offset tokens (--hdr-*) live in tokens.css so pages and sticky UI can clear the bar.
+ *  - Language switch (LangSwitch.astro): „PL / EN” at the end of the strip ≥48rem, an „EN”/„PL”
+ *    chip left of „Menu” below that, „Polski · English” in the menu foot.
  */
 import { socials } from '../../data/collection';
 import { getShirts } from '../../lib/shirts';
+import type { Lang } from '../../i18n/lang';
+import { routes } from '../../i18n/routes';
+import { BRAND, BRAND_SHORT, site } from '../../i18n/site';
+import LangSwitch from './LangSwitch.astro';
 
 interface Props {
   /** 'red' on red pages, 'ink' on dark pages, 'paper' on white pages – tints the glass bar. */
@@ -23,13 +29,16 @@ interface Props {
    * (e.g. the home kick-off). Default false: an in-flow spacer reserves the bar's room.
    */
   overlay?: boolean;
+  /** Page language: labels and links (default Polish). */
+  lang: Lang;
 }
 
-const { tone = 'ink', current, overlay = false } = Astro.props;
+const { tone = 'ink', current, overlay = false, lang } = Astro.props;
+const t = site[lang].header;
 
 const pages = [
-  { key: 'start', href: '/', label: 'Start' },
-  { key: 'kolekcja', href: '/kolekcja/', label: 'Kolekcja' },
+  { key: 'start', href: routes.home(lang), label: t.pages.start },
+  { key: 'kolekcja', href: routes.collection(lang), label: t.pages.kolekcja },
 ] as const;
 
 /** Trailing slash is optional (trailingSlash: 'ignore'), so compare without it. */
@@ -45,12 +54,9 @@ const links = [
 ];
 
 const count = (await getShirts()).length;
-/** Polish plural: 1 koszulka, 2–4 koszulki (but not 12–14), otherwise koszulek. */
-const plural = new Intl.PluralRules('pl-PL').select(count);
-const shirtsWord = plural === 'one' ? 'koszulka' : plural === 'few' ? 'koszulki' : 'koszulek';
 
-const newTab = '(otwiera się w nowej karcie)';
-const sash = '★ Biała Gwiazda ★ mecz po meczu ★ koszulka po koszulce ';
+const newTab = site[lang].newTab;
+const sash = t.sash;
 const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13.9 1.5,9.1 9.4,8.9';
 ---
 
@@ -73,15 +79,15 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
 </script>
 
 <header class="site-header is-top" data-tone={tone} data-site-header>
-  <a class="brand" href="/">
+  <a class="brand" href={routes.home(lang)}>
     <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <polygon points={star}></polygon>
     </svg>
-    <span class="brand__full">Coś więcej niż pasja</span>
-    <span class="brand__short" aria-hidden="true">CWNP</span>
+    <span class="brand__full">{BRAND}</span>
+    <span class="brand__short" aria-hidden="true">{BRAND_SHORT}</span>
   </a>
 
-  <nav class="links" aria-label="Główna">
+  <nav class="links" aria-label={t.navLabel}>
     <ul>
       {
         pages.map((page) => (
@@ -110,6 +116,9 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
     </ul>
   </nav>
 
+  <LangSwitch lang={lang} variant="bar" />
+  <LangSwitch lang={lang} variant="chip" />
+
   <button
     class="menu-button"
     type="button"
@@ -117,12 +126,12 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
     aria-controls="site-menu"
     data-menu-open
   >
-    <span class="menu-button__label">Menu</span>
+    <span class="menu-button__label">{t.menu}</span>
     <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
   </button>
 </header>
 
-<dialog id="site-menu" class="site-menu" aria-label="Menu" data-site-menu>
+<dialog id="site-menu" class="site-menu" aria-label={t.menu} data-site-menu>
   <div class="menu__sweep" aria-hidden="true"></div>
   <svg class="menu__bigstar" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <polygon points={star}></polygon>
@@ -131,16 +140,16 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
   <div class="menu__bar">
     <span class="brand brand--menu" aria-hidden="true">
       <svg class="brand__star" viewBox="0 0 24 24" focusable="false"><polygon points={star}></polygon></svg>
-      <span class="brand__full">Coś więcej niż pasja</span>
-      <span class="brand__short">CWNP</span>
+      <span class="brand__full">{BRAND}</span>
+      <span class="brand__short">{BRAND_SHORT}</span>
     </span>
     <button class="menu-button menu-button--close" type="button" data-menu-close>
-      <span class="menu-button__label">Zamknij<span class="visually-hidden"> menu</span></span>
+      <span class="menu-button__label">{t.close}<span class="visually-hidden">{t.closeSuffix}</span></span>
       <span class="burger" aria-hidden="true"><span></span><span></span><span></span></span>
     </button>
   </div>
 
-  <nav class="menu__nav" aria-label="Menu główne">
+  <nav class="menu__nav" aria-label={t.menuNavLabel}>
     <ol class="menu__pages">
       {
         pages.map((page, i) => (
@@ -152,7 +161,7 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
             >
               <span class="menu__index" aria-hidden="true">
                 {String(i + 1).padStart(2, '0')}
-                {isPage(page.href) && <span class="menu__here"> · tu jesteś</span>}
+                {isPage(page.href) && <span class="menu__here">{t.here}</span>}
               </span>
               <span class="menu__label">{page.label}</span>
             </a>
@@ -175,9 +184,10 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
           ))
         }
       </ul>
+      <LangSwitch lang={lang} variant="menu" />
       <p class="menu__count">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points={star}></polygon></svg>
-        {count} {shirtsWord} w kolekcji
+        {t.collectionCount(count)}
       </p>
     </div>
   </nav>
@@ -331,8 +341,9 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
       display: none;
     }
 
-    /* Very narrow bars (< 240px, i.e. viewports under ~290px): star + „CWNP”; the full name stays for assistive tech. */
-    @container hdr (width < 15rem) {
+    /* Narrow bars (< 304px, i.e. viewports under ~350px – the language chip needs the room):
+       star + „CWNP”; the full name stays for assistive tech. */
+    @container hdr (width < 19rem) {
       .brand__full {
         position: absolute;
         inline-size: 1px;
@@ -531,8 +542,9 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
     }
   }
 
-  /* Only the bars on the tightest bars – the label is then announced via visually-hidden text. */
-  @container hdr (width < 21rem) {
+  /* Only the bars on the tighter bars (< 352px: full name + language chip + labelled button don't fit)
+     – the label is then announced via visually-hidden text. */
+  @container hdr (width < 22rem) {
     .menu-button {
       padding-inline: 0;
       justify-content: center;

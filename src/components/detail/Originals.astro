@@ -7,14 +7,16 @@
  * Renders nothing for shirts without `originals` (drafts).
  */
 import { Picture } from 'astro:assets';
-import type { ShirtData } from '../../lib/shirts';
-import { t } from './copy';
+import type { Lang, ShirtData } from '../../lib/shirts';
+import { detail } from '../../i18n/detail';
 
 interface Props {
   shirt: ShirtData;
+  lang: Lang;
 }
 
-const { shirt } = Astro.props;
+const { shirt, lang } = Astro.props;
+const t = detail[lang];
 const originals = shirt.originals ?? [];
 const total = originals.length;
 const fromIg = Boolean(shirt.instagram) || shirt.igPost !== undefined;

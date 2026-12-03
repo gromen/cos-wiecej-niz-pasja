@@ -12,7 +12,7 @@
  * than the text while scrolling (parallax – translate only, nothing stretches).
  */
 import Hanger, { type HangerStrings } from './szatnia/Hanger.astro';
-import type { ShirtEntry } from '../../lib/shirts';
+import type { Lang, ShirtEntry } from '../../lib/shirts';
 
 export interface SzatniaStrings extends HangerStrings {
   kicker: string;
@@ -25,9 +25,10 @@ export interface SzatniaStrings extends HangerStrings {
 interface Props {
   shirts: ShirtEntry[];
   strings: SzatniaStrings;
+  lang: Lang;
 }
 
-const { shirts, strings } = Astro.props;
+const { shirts, strings, lang } = Astro.props;
 
 /** A rail, not the whole collection: any longer and nobody reaches its end. */
 const LIMIT = 12;
@@ -72,7 +73,7 @@ const items = shirts
         <div class="strip" tabindex="0" role="region" aria-label={strings.stripLabel} data-rack>
           <ul class="rail" role="list">
             {items.map((entry, i) => (
-              <Hanger entry={entry} index={i} strings={strings} />
+              <Hanger entry={entry} index={i} strings={strings} lang={lang} />
             ))}
           </ul>
         </div>

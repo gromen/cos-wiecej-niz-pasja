@@ -1,5 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
+import localized404 from './integrations/localized-404.mjs';
 
 /**
  * Lightning CSS targets (major << 16 | minor << 8).
@@ -17,11 +18,14 @@ const cssTargets = {
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://coswiecejnizpasja.pl',
   i18n: {
     locales: ['pl', 'en'],
     defaultLocale: 'pl',
     routing: { prefixDefaultLocale: false },
   },
+  // Localized 404 pages must sit at <lang>/404.html for Workers Static Assets (see the integration).
+  integrations: [localized404({ locales: ['en'] })],
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   vite: {
     css: {

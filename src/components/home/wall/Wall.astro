@@ -6,9 +6,16 @@
 import { Picture } from 'astro:assets';
 import wallPhoto from '../../../assets/sciana-kolekcji.webp';
 import { wallRows } from '../../../data/collection';
-import { getShirts, shirtHref } from '../../../lib/shirts';
-import { copy } from './copy';
+import { getShirts, seasonLabel, shirtHref, type Lang } from '../../../lib/shirts';
+import { wall } from '../../../i18n/wall';
 import { buildHotspots, pct } from './geometry';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const copy = wall[lang];
 
 const hotspots = buildHotspots(await getShirts());
 const total = hotspots.length;
@@ -80,7 +87,7 @@ const sashRepeats = Array.from({ length: 4 }, (_, i) => i);
               return (
                 <a
                   class="spot"
-                  href={shirtHref(h.entry.id)}
+                  href={shirtHref(h.entry.id, lang)}
                   tabindex={i === 0 ? 0 : -1}
                   data-spot
                   data-row={h.row}
@@ -97,7 +104,7 @@ const sashRepeats = Array.from({ length: 4 }, (_, i) => i);
                     {draft ? (
                       <span class="tag-meta is-draft">{copy.tagDraft}</span>
                     ) : (
-                      season && <span class="tag-meta">{season}</span>
+                      season && <span class="tag-meta">{seasonLabel(season, lang)}</span>
                     )}
                   </span>
                 </a>
