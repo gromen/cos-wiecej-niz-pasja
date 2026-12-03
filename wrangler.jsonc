@@ -9,6 +9,8 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
+  // Production domain – Cloudflare creates the DNS record and certificate on deploy (zone must be active).
+  "routes": [{ "pattern": "coswiecejnizpasja.pl", "custom_domain": true }],
   "workers_dev": true,
   "preview_urls": true
 }
