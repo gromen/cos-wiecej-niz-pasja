@@ -1,0 +1,12 @@
+# Security headers for every response (Workers Static Assets reads this file from the build output).
+# CSP: the site is fully first-party. 'unsafe-inline' stays for scripts and styles because Astro
+# emits small inline scripts (pre-paint flags, view transitions) and inline style attributes;
+# data: covers the SVG/WOFF data URIs in the CSS.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
