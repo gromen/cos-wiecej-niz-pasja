@@ -18,6 +18,8 @@ export interface FooterStrings {
   facebook: string;
   newTab: string;
   copyright: string;
+  /** Credit label before the author link („Realizacja:”). */
+  credit: string;
 }
 
 export interface HeaderStrings {
@@ -102,6 +104,7 @@ const pl: SiteStrings = {
     facebook: 'Facebook',
     newTab: plNewTab,
     copyright: BRAND,
+    credit: 'Realizacja:',
   },
   switcher: {
     label: 'Zmień język',
@@ -136,6 +139,7 @@ const en: SiteStrings = {
     facebook: 'Facebook',
     newTab: enNewTab,
     copyright: BRAND,
+    credit: 'Site by',
   },
   switcher: {
     label: 'Change language',
