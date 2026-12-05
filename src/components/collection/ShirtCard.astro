@@ -469,10 +469,11 @@ const loading = eager || priority ? 'eager' : 'lazy';
     }
   }
 
-  /* Name plate under the door. */
+  /* Name plate under the door. Fills the rest of the locker (row `1fr`, needs the grid's default
+     align-items: stretch): badges sink to the bottom so a row lines them up. */
   .card__body {
-    display: grid;
-    align-content: start;
+    display: flex;
+    flex-direction: column;
     gap: 0.4rem;
     margin-block-start: 4cqi;
   }
@@ -514,7 +515,7 @@ const loading = eager || priority ? 'eager' : 'lazy';
     display: flex;
     flex-wrap: wrap;
     gap: 0.3rem;
-    margin: 0.1rem 0 0;
+    margin: auto 0 0;
     padding: 0;
     list-style: none;
   }
