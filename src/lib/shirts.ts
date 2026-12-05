@@ -20,7 +20,7 @@ export const shirtPalette: Record<ShirtData['color'], { body: string; trim: stri
 export const kindLabel: Record<ShirtData['kind'], Record<Lang, string>> = {
   home: { pl: 'domowa', en: 'home' },
   away: { pl: 'wyjazdowa', en: 'away' },
-  third: { pl: 'trzecia', en: 'third' },
+  third: { pl: 'trzeci komplet', en: 'third' },
   goalkeeper: { pl: 'bramkarska', en: 'goalkeeper' },
   special: { pl: 'okolicznościowa', en: 'special edition' },
   unknown: { pl: 'do ustalenia', en: 'TBC' },
