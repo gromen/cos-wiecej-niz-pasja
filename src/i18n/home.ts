@@ -104,7 +104,7 @@ const pl = ({ total, oldest, newest }: HomeContext) => ({
     stats: {
       count: 'koszulek w kolekcji',
       goalLabel: 'cel',
-      goal: 90,
+      goal: 120,
       goalPrefix: '',
       goalSuffix: '+',
       rangeLabel: 'zakres sezonów',
@@ -217,7 +217,7 @@ const en = (ctx: HomeContext): HomeStrings => {
       stats: {
         count: 'shirts in the collection',
         goalLabel: 'target',
-        goal: 90,
+        goal: 120,
         goalPrefix: '',
         goalSuffix: '+',
         rangeLabel: 'seasons covered',
