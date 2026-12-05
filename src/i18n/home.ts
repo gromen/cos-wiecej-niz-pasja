@@ -101,6 +101,12 @@ const pl = ({ total, oldest, newest }: HomeContext) => ({
       'Zbieram koszulki grane i przygotowane na mecze – od legend sprzed dekad po zawodników obecnej kadry. Każda ma swój numer, sezon i historię, którą staram się udokumentować. Część wciąż czeka na rozwikłanie – jeśli coś wiesz, napisz.',
       'Członek Socios Wisła – bo Wisła to coś więcej niż klub.',
     ],
+    wanted: {
+      lead: 'Kolekcja wciąż rośnie, a ja dalej szukam koszulek, których jeszcze w niej brakuje. Jeśli masz meczówkę Wisły, której tu nie ma – odezwij się na',
+      instagram: 'Instagramie',
+      or: 'albo napisz na',
+      newTab: site.pl.newTab,
+    },
     stats: {
       count: 'koszulek w kolekcji',
       goalLabel: 'cel',
@@ -214,6 +220,12 @@ const en = (ctx: HomeContext): HomeStrings => {
         'I collect match-worn and match-issued shirts – from legends of decades past to players in the current squad. Each one has its number, its season and a story I try to document. Some are still a mystery – if you know something, get in touch.',
         'Member of Socios Wisła – because Wisła is more than a club.',
       ],
+      wanted: {
+        lead: 'The collection keeps growing, and I’m still hunting for the shirts it’s missing. If you have a Wisła match shirt that isn’t here, get in touch on',
+        instagram: 'Instagram',
+        or: 'or email',
+        newTab: site.en.newTab,
+      },
       stats: {
         count: 'shirts in the collection',
         goalLabel: 'target',

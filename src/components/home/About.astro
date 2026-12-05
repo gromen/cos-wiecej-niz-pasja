@@ -3,10 +3,19 @@
  * „O kolekcjonerze”. Copy comes from the page strings object (marked PLACEHOLDER there).
  * The goal bar fills to count/goal as it scrolls in (static, already filled, without motion).
  */
+import { socials } from '../../data/collection';
+
 export interface AboutStrings {
   kicker: string;
   title: string;
   paragraphs: string[];
+  /** „Wanted” note: lead + Instagram link + e-mail link, rendered before the closing paragraph. */
+  wanted: {
+    lead: string;
+    instagram: string;
+    or: string;
+    newTab: string;
+  };
   stats: {
     count: string;
     goalLabel: string;
@@ -24,7 +33,10 @@ interface Props {
 }
 
 const { count, strings } = Astro.props;
-const { stats } = strings;
+const { stats, wanted } = strings;
+/** The last paragraph (Socios) closes the section, so the „wanted” note goes right before it. */
+const intro = strings.paragraphs.slice(0, -1);
+const closing = strings.paragraphs.at(-1);
 const ratio = Math.min(count / stats.goal, 1);
 ---
 
@@ -35,7 +47,15 @@ const ratio = Math.min(count / stats.goal, 1);
   </div>
 
   <div class="body">
-    {strings.paragraphs.map((text) => <p>{text}</p>)}
+    {intro.map((text) => <p>{text}</p>)}
+    <p>
+      {wanted.lead}{' '}
+      <a href={socials.instagram} target="_blank" rel="noopener">
+        {wanted.instagram}<span class="visually-hidden"> {wanted.newTab}</span>
+      </a>{' '}
+      {wanted.or} <a href={`mailto:${socials.email}`}>{socials.email}</a>.
+    </p>
+    {closing && <p>{closing}</p>}
   </div>
 
   <dl class="stats">
@@ -102,6 +122,23 @@ const ratio = Math.min(count / stats.goal, 1);
       font-size: var(--fs-md);
       color: var(--c-navy);
       text-wrap: pretty;
+    }
+
+    & a {
+      color: var(--c-red);
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      overflow-wrap: anywhere;
+
+      &:hover {
+        text-decoration-thickness: 2px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--c-red);
+        outline-offset: 2px;
+      }
     }
 
     & p:first-child {

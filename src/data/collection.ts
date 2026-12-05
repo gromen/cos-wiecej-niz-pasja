@@ -175,4 +175,6 @@ export const wall: WallShirt[][] = [
 export const socials = {
   instagram: 'https://www.instagram.com/cos_wiecej_niz_pasja/',
   facebook: 'https://www.facebook.com/profile.php?id=100076397941904',
+  /** Kamil's contact address for shirt offers (shown in „O kolekcjonerze”). */
+  email: 'kamo.2@wp.pl',
 };
