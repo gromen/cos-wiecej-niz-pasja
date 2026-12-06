@@ -7,13 +7,15 @@ import SiteHeader from '../components/site/SiteHeader.astro';
 import CollectionMasthead from '../components/collection/CollectionMasthead.astro';
 import CollectionFilters from '../components/collection/CollectionFilters.astro';
 import CollectionResults from '../components/collection/CollectionResults.astro';
-import CollectionFooter from '../components/collection/CollectionFooter.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import ShirtCard from '../components/collection/ShirtCard.astro';
 import ShirtSymbols from '../components/shirt/ShirtSymbols.astro';
 import { buildFacets } from '../components/collection/model';
 import { getShirts } from '../lib/shirts';
 import type { Lang } from '../i18n/lang';
 import { collection } from '../i18n/collection';
+import { site } from '../i18n/site';
+import { socials } from '../data/collection';
 
 interface Props {
   lang: Lang;
@@ -91,7 +93,7 @@ const signedCount = shirts.filter(({ data }) => data.signed).length;
     </div>
   </main>
 
-  <CollectionFooter strings={t.footer} />
+  <SiteFooter strings={site[lang].footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} tone="claret" />
 </BaseLayout>
 
 <script>

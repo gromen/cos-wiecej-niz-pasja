@@ -10,7 +10,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/site/SiteHeader.astro';
 import Grain from '../components/home/Grain.astro';
-import HomeFooter from '../components/home/HomeFooter.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import { BODY, CUFFS, HEM, NECK_BACK, SEAMS, VIEWBOX } from '../components/shirt/geometry';
 import { firstName, getShirts, lastName, seasonLabel, shirtHref, shirtPalette } from '../lib/shirts';
 import { socials } from '../data/collection';
@@ -185,7 +185,7 @@ const HOOK = 70;
     }
   </main>
 
-  <HomeFooter strings={t.footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
+  <SiteFooter strings={t.footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
 </BaseLayout>
 
 <style is:global>

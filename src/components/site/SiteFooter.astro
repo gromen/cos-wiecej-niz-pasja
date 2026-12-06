@@ -3,6 +3,11 @@ import type { FooterStrings } from '../../i18n/site';
 import type { Lang } from '../../i18n/lang';
 import { routes } from '../../i18n/routes';
 
+/**
+ * Site-wide footer (home, collection, 404). `tone="claret"` drops the navy band so the
+ * footer sits on the bottom of the collection's red room instead of breaking it.
+ */
+
 export type { FooterStrings };
 
 interface Props {
@@ -10,13 +15,14 @@ interface Props {
   instagram: string;
   facebook: string;
   lang: Lang;
+  tone?: 'ink' | 'claret';
 }
 
-const { strings, instagram, facebook, lang } = Astro.props;
+const { strings, instagram, facebook, lang, tone = 'ink' } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="foot">
+<footer class="foot" data-tone={tone}>
   <p class="brand" aria-hidden="true">
     <svg viewBox="0 0 24 24" focusable="false">
       <polygon points="12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6"></polygon>
@@ -60,6 +66,18 @@ const year = new Date().getFullYear();
     background: var(--c-ink);
     color: var(--c-mist);
     font-size: var(--fs-sm);
+
+    &[data-tone='claret'] {
+      padding-block-end: calc(2.5rem + env(safe-area-inset-bottom));
+      background: transparent;
+      color: rgb(250 250 250 / 0.9);
+      border-block-start: 1px solid rgb(250 250 250 / 0.16);
+
+      /* Club red on claret is under 3:1 – the in-text credit link keeps a white underline. */
+      & .copy a {
+        border-block-end-color: currentColor;
+      }
+    }
   }
 
   .brand {

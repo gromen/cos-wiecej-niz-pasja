@@ -15,7 +15,7 @@ import Featured from '../components/home/Featured.astro';
 import CollectionLink from '../components/home/CollectionLink.astro';
 import About from '../components/home/About.astro';
 import Follow, { type FollowLink } from '../components/home/Follow.astro';
-import HomeFooter from '../components/home/HomeFooter.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
 import Wall from '../components/home/wall/Wall.astro';
 import { getShirts } from '../lib/shirts';
 import { socials } from '../data/collection';
@@ -103,7 +103,7 @@ const followLinks: FollowLink[] = [
     <Follow links={followLinks} strings={t.follow} />
   </main>
 
-  <HomeFooter strings={t.footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
+  <SiteFooter strings={t.footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
 </BaseLayout>
 
 <style is:global>

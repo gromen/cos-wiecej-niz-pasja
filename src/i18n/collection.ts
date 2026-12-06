@@ -4,7 +4,6 @@
  */
 import type { CollectionStrings } from '../components/collection/strings';
 import type { Lang } from './lang';
-import { site } from './site';
 
 const pl: CollectionStrings = {
   lang: 'pl',
@@ -74,11 +73,6 @@ const pl: CollectionStrings = {
     emptyTitle: 'Pusto na trybunie',
     emptyText: 'Żadna koszulka nie pasuje do wybranych filtrów.',
     emptyReset: 'Wyczyść filtry',
-  },
-  footer: {
-    disclaimer: site.pl.disclaimer,
-    instagram: 'Instagram',
-    newTab: site.pl.newTab,
   },
   client: {
     lang: 'pl',
@@ -171,11 +165,6 @@ const en: CollectionStrings = {
     emptyTitle: 'Empty stands',
     emptyText: 'No shirt matches the filters you’ve chosen.',
     emptyReset: 'Clear filters',
-  },
-  footer: {
-    disclaimer: site.en.disclaimer,
-    instagram: 'Instagram',
-    newTab: site.en.newTab,
   },
   client: {
     lang: 'en',

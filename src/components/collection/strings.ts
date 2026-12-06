@@ -88,6 +88,5 @@ export interface CollectionStrings {
     emptyText: string;
     emptyReset: string;
   };
-  footer: { disclaimer: string; instagram: string; newTab: string };
   client: ClientStrings;
 }
