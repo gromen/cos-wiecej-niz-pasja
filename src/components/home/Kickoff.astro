@@ -18,9 +18,12 @@ const lines = words.map((word) => ({
   chars: [...word].map((char) => ({ char, i: index++ })),
 }));
 
-// Repeated enough times to fill the rotated sash even on very wide (4K) screens.
+// One run fills the rotated sash even on very wide (4K) screens; the ticker scrolls two
+// identical runs by exactly one run's width (-50%), so the loop has no visible seam.
 const sashPhrase = strings.sash;
-const sashRepeats = Array.from({ length: 8 }, (_, i) => i);
+const SASH_RUNS = 2;
+const PHRASES_PER_RUN = 12;
+const sashPhrases = Array.from({ length: SASH_RUNS * PHRASES_PER_RUN }, () => sashPhrase);
 ---
 
 <section class="kick" aria-labelledby="kick-title">
@@ -54,7 +57,9 @@ const sashRepeats = Array.from({ length: 8 }, (_, i) => i);
   </h1>
 
   <div class="sash" aria-hidden="true">
-    {sashRepeats.map(() => <span>{sashPhrase}</span>)}
+    <div class="sash__track">
+      {sashPhrases.map((phrase) => <span>{phrase}</span>)}
+    </div>
   </div>
 </section>
 
@@ -170,7 +175,17 @@ const sashRepeats = Array.from({ length: 8 }, (_, i) => i);
     background: var(--c-white);
     color: var(--c-red);
     transform: rotate(-7deg);
-    animation: sash-in 900ms var(--ease-out) 800ms both;
+    /* Unrolls in place like a scarf, then the lettering runs like a stadium LED board. */
+    --sash-delay: 800ms;
+    --sash-reveal: 1000ms;
+
+    animation: sash-in var(--sash-reveal) var(--ease-in-out) var(--sash-delay) backwards;
+
+    & .sash__track {
+      display: flex;
+      flex: none;
+      animation: sash-tick 80s linear calc(var(--sash-delay) + var(--sash-reveal)) infinite;
+    }
 
     & span {
       flex: none;
@@ -220,7 +235,16 @@ const sashRepeats = Array.from({ length: 8 }, (_, i) => i);
 
   @keyframes sash-in {
     from {
-      transform: translateX(-110%) rotate(-7deg);
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes sash-tick {
+    to {
+      transform: translateX(-50%);
     }
   }
 
@@ -239,6 +263,7 @@ const sashRepeats = Array.from({ length: 8 }, (_, i) => i);
 
     .glyph,
     .sash,
+    .sash .sash__track,
     .bigstar,
     .star {
       animation: none;
