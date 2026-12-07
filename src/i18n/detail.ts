@@ -79,8 +79,6 @@ const pl = {
   prev: 'Poprzednia',
   next: 'Następna',
   all: 'Cała kolekcja',
-
-  disclaimer: site.pl.disclaimer,
 };
 
 export type DetailStrings = typeof pl;
@@ -158,8 +156,6 @@ const en: DetailStrings = {
   prev: 'Previous',
   next: 'Next',
   all: 'The whole collection',
-
-  disclaimer: site.en.disclaimer,
 };
 
 export const detail: Record<Lang, DetailStrings> = { pl, en };

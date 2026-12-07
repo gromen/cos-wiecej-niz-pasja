@@ -10,6 +10,9 @@ import Placard from '../components/detail/Placard.astro';
 import Story from '../components/detail/Story.astro';
 import Originals from '../components/detail/Originals.astro';
 import Neighbours from '../components/detail/Neighbours.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { socials } from '../data/collection';
+import { site } from '../i18n/site';
 import { detail, hashName } from '../i18n/detail';
 import type { Lang } from '../i18n/lang';
 import {
@@ -86,9 +89,7 @@ const nextPath = next ? shirtHref(next.id, lang) : null;
     </div>
   </main>
 
-  <footer class="foot">
-    <p>{t.disclaimer}</p>
-  </footer>
+  <SiteFooter strings={site[lang].footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
 </BaseLayout>
 
 <script>
@@ -111,19 +112,6 @@ const nextPath = next ? shirtHref(next.id, lang) : null;
   .more {
     padding: clamp(2rem, 6vw, 4rem) var(--gutter) clamp(3rem, 8vw, 5rem);
     border-block-start: 1px solid var(--line);
-  }
-
-  .foot {
-    padding: 1.5rem var(--gutter) 2rem;
-    border-block-start: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    letter-spacing: 0.04em;
-    color: var(--fg-muted);
-
-    & p {
-      margin: 0;
-    }
   }
 
   @media (min-width: 60rem) {
