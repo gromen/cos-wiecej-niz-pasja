@@ -5,7 +5,7 @@
  */
 
 /** GTM container id („GTM-XXXXXXX”). Empty → no snippet, no banner, no „Cookie settings”. */
-export const GTM_ID = 'GTM-WGXSVS45';
+export const GTM_ID = 'GTM-P7QCVRNG';
 
 /** localStorage key of the stored choice: { v, analytics: 'granted' | 'denied', ts }. */
 export const CONSENT_KEY = 'cwnp-consent';
