@@ -5,6 +5,7 @@
  *   /                  ↔ /en/
  *   /kolekcja/         ↔ /en/collection/
  *   /kolekcja/<id>/    ↔ /en/collection/<id>/
+ *   /polityka-prywatnosci/ ↔ /en/privacy/
  *   /404               ↔ /en/404
  *
  * Pure module (no Astro imports) – usable from components and client scripts alike.
@@ -14,6 +15,7 @@ import { defaultLang, langs, type Lang } from './lang';
 /** Translated first path segment per section; anything not listed keeps its segment. */
 const sections = {
   collection: { pl: 'kolekcja', en: 'collection' },
+  privacy: { pl: 'polityka-prywatnosci', en: 'privacy' },
 } as const satisfies Record<string, Record<Lang, string>>;
 
 type Section = keyof typeof sections;
@@ -70,6 +72,7 @@ export const routes = {
   collectionSearch: (query: string, lang: Lang): string =>
     `${routes.collection(lang)}?q=${encodeURIComponent(query)}`,
   notFound: (lang: Lang): string => `${langPrefix(lang)}/404`,
+  privacy: (lang: Lang): string => `${langPrefix(lang)}/${sections.privacy[lang]}/`,
 } as const;
 
 /**

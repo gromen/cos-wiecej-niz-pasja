@@ -1,0 +1,222 @@
+---
+/**
+ * Cookie consent banner (RODO / EDPB): a non-modal region fixed to the bottom edge – no focus
+ * trap, no pre-ticked choices, no close button that would imply consent; „Akceptuję” and
+ * „Odrzucam” carry equal weight.
+ *
+ *  - Visibility is driven by `data-consent-ui` on <html>, set before first paint by the head
+ *    snippet (Analytics.astro): 'pending' (no valid choice stored) or 'open' (reopened via any
+ *    [data-consent-open] button, e.g. „Ustawienia cookies” in the footer).
+ *  - Never steals focus on load; reopening focuses the region, a choice returns focus to the
+ *    opener (or to <main> when the choice was made from inside the banner).
+ *  - Rendered in production builds with a GTM_ID, and in dev for styling: /?consent-preview.
+ */
+import { consent } from '../../i18n/consent';
+import type { Lang } from '../../i18n/lang';
+import { routes } from '../../i18n/routes';
+import { consentUiEnabled } from '../../lib/analytics';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = consent[lang];
+---
+
+{
+  consentUiEnabled && (
+    <div class="consent" role="region" aria-labelledby="consent-title" tabindex="-1" data-consent data-ga-area="consent">
+      <div class="body">
+        <p id="consent-title" class="title">
+          {t.title}
+        </p>
+        <p class="text">
+          {t.text} <a href={routes.privacy(lang)}>{t.privacy}</a>
+        </p>
+      </div>
+      <div class="actions">
+        <button type="button" class="choice" data-consent-choice="granted">
+          {t.accept}
+        </button>
+        <button type="button" class="choice" data-consent-choice="denied">
+          {t.reject}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  import type { ConsentValue } from '../../lib/analytics';
+
+  const banner = document.querySelector<HTMLElement>('[data-consent]');
+  const api = window.cwnpConsent;
+  const html = document.documentElement;
+  // Dev only: show the banner without the head snippet, to style it (choices just hide it).
+  const preview = import.meta.env.DEV && new URLSearchParams(location.search).has('consent-preview');
+
+  if (banner && (api || preview)) {
+    let opener: HTMLElement | null = null;
+
+    if (preview && !api) html.dataset.consentUi = 'pending';
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((button) => {
+      button.hidden = false;
+    });
+
+    document.addEventListener('cwnp:consent-open', () => banner.focus({ preventScroll: true }));
+
+    document.addEventListener('click', (event) => {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-consent-open]') : null;
+      if (!button) return;
+      opener = button;
+      if (api) api.open();
+      else {
+        html.dataset.consentUi = 'open';
+        banner.focus({ preventScroll: true });
+      }
+    });
+
+    banner.addEventListener('click', (event) => {
+      const button = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-consent-choice]') : null;
+      const choice = button?.dataset.consentChoice as ConsentValue | undefined;
+      if (!choice) return;
+      const hadFocus = banner.contains(document.activeElement);
+      if (api) api.set(choice);
+      else delete html.dataset.consentUi;
+      if (!hadFocus) return;
+      // The banner is gone – don't strand focus on <body>.
+      const target = opener?.isConnected && !opener.hidden ? opener : document.getElementById('main');
+      if (target && target === document.getElementById('main') && !target.hasAttribute('tabindex')) {
+        target.setAttribute('tabindex', '-1');
+      }
+      target?.focus({ preventScroll: target !== opener });
+      opener = null;
+    });
+  }
+</script>
+
+<style>
+  .consent {
+    position: fixed;
+    inset-inline: 0;
+    inset-block-end: 0;
+    /* Above the site header (60), page grain (50) and the collection's bottom bar (30);
+       below the skip links (100). */
+    z-index: 70;
+    display: none;
+    gap: 1rem;
+    max-block-size: 70svh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.25rem var(--gutter) max(1.25rem, env(safe-area-inset-bottom, 0px));
+    background: var(--c-ink);
+    color: var(--c-white);
+    border-block-start: 3px solid var(--c-red);
+    box-shadow: 0 -1rem 2rem -1rem rgb(0 0 0 / 0.6);
+    view-transition-name: consent-banner;
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  /* Keyboard focus scrolled into view must not end up under the banner (WCAG 2.4.11). */
+  :global(html[data-consent-ui]) {
+    scroll-padding-block-end: 12rem;
+  }
+
+  :global(html[data-consent-ui]) .consent {
+    display: grid;
+  }
+
+  /* Reopened from „Ustawienia cookies”: slide in (on load it just appears – no motion on
+     every page of a visit). */
+  :global(html[data-consent-ui='open']) .consent {
+    animation: consent-in var(--dur) var(--ease-out);
+  }
+
+  .title {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--c-white);
+  }
+
+  .text {
+    margin: 0;
+    max-inline-size: 72ch;
+    font-size: var(--fs-sm);
+    color: var(--c-mist);
+
+    & a {
+      color: var(--c-white);
+      text-decoration-color: var(--c-red);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  /* Both choices identical in size, colour and weight. */
+  .choice {
+    min-block-size: 3rem;
+    padding: 0.7em 1.25em;
+    border: 2px solid var(--c-white);
+    border-radius: 0;
+    background: transparent;
+    color: var(--c-white);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--c-white);
+      color: var(--c-ink);
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .consent {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .actions {
+      grid-template-columns: repeat(2, minmax(9rem, 1fr));
+    }
+  }
+
+  @keyframes consent-in {
+    from {
+      translate: 0 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(html[data-consent-ui='open']) .consent {
+      animation: none;
+    }
+  }
+</style>

@@ -14,7 +14,7 @@ interface Props {
 const { strings } = Astro.props;
 ---
 
-<section class="results" id="kolekcja-lista" aria-labelledby="results-title" data-results>
+<section class="results" id="kolekcja-lista" aria-labelledby="results-title" data-results data-ga-area="collection_results">
   <!-- tabindex=-1: focus target after „Wyczyść filtry” in the empty state. -->
   <h2 id="results-title" class="visually-hidden" tabindex="-1">{strings.heading}</h2>
 

@@ -1,0 +1,289 @@
+---
+/**
+ * GA4 via Google Tag Manager, consent first (Consent Mode v2, basic mode).
+ *
+ *  - Rendered only in production builds with a GTM_ID; at runtime only on the production hosts,
+ *    so previews and localhost never send a hit.
+ *  - Consent defaults to denied. GTM (gtm.js) is loaded only once the visitor has accepted –
+ *    from a stored choice (≤ 12 months, current version) or from the banner.
+ *  - Sets `data-consent-ui` on <html> before first paint when no valid choice is stored, so the
+ *    banner (ConsentBanner.astro) shows without a flash.
+ *  - Exposes window.cwnpConsent { get, set, open } and window.cwnpTrack(event, params), plus one
+ *    delegated click listener for outbound / contact / language / shirt clicks.
+ *  - ?debug_analytics=1 flags the session for GA4 DebugView (dataLayer `debug_mode`), =0 clears it.
+ * Every navigation is a full page load (cross-document view transitions), so GTM's own
+ * page_view on load is all the page tracking needed.
+ */
+import {
+  ANALYTICS_HOSTS,
+  CONSENT_KEY,
+  CONSENT_MAX_AGE_MS,
+  CONSENT_VERSION,
+  COOKIE_DOMAIN,
+  GTM_ID,
+  analyticsEnabled,
+} from '../../lib/analytics';
+import { shirtPathPattern } from '../../i18n/routes';
+
+const config = {
+  gtmId: GTM_ID,
+  hosts: ANALYTICS_HOSTS,
+  key: CONSENT_KEY,
+  version: CONSENT_VERSION,
+  maxAge: CONSENT_MAX_AGE_MS,
+  cookieDomain: COOKIE_DOMAIN,
+  shirtPattern: shirtPathPattern,
+};
+---
+
+{
+  analyticsEnabled && (
+    <script is:inline define:vars={{ config }}>
+      (() => {
+        // Production hosts only (localhost, *.local, *.localhost, previews… all fail this).
+        if (!config.hosts.includes(location.hostname)) return;
+
+        const w = window;
+        const html = document.documentElement;
+        const dataLayer = (w.dataLayer = w.dataLayer || []);
+        function gtag() {
+          // GTM expects the Arguments object, not an array.
+          dataLayer.push(arguments);
+        }
+        w.gtag = gtag;
+
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          personalization_storage: 'denied',
+          functionality_storage: 'granted',
+          security_storage: 'granted',
+          wait_for_update: 500,
+        });
+        gtag('set', 'ads_data_redaction', true);
+
+        /* ——— Stored choice ——— */
+
+        const read = () => {
+          try {
+            const stored = JSON.parse(localStorage.getItem(config.key) || 'null');
+            const age = stored ? Date.now() - Number(stored.ts) : NaN;
+            if (
+              stored &&
+              stored.v === config.version &&
+              (stored.analytics === 'granted' || stored.analytics === 'denied') &&
+              age >= 0 &&
+              age < config.maxAge
+            ) {
+              return stored.analytics;
+            }
+          } catch {
+            // Storage blocked or corrupt – treat as no choice.
+          }
+          return null;
+        };
+
+        const store = (value) => {
+          try {
+            localStorage.setItem(config.key, JSON.stringify({ v: config.version, analytics: value, ts: Date.now() }));
+          } catch {
+            // Storage blocked – the choice holds for this page only.
+          }
+        };
+
+        /* ——— Debug flag for GA4 DebugView ——— */
+
+        const DEBUG_KEY = 'cwnp-debug-analytics';
+        let debug = false;
+        try {
+          const flag = new URLSearchParams(location.search).get('debug_analytics');
+          if (flag === '1') sessionStorage.setItem(DEBUG_KEY, '1');
+          else if (flag === '0') sessionStorage.removeItem(DEBUG_KEY);
+          debug = sessionStorage.getItem(DEBUG_KEY) === '1';
+        } catch {
+          // No sessionStorage – no debug mode.
+        }
+
+        /* ——— GTM ——— */
+
+        let loaded = false;
+        const loadGtm = () => {
+          if (loaded) return;
+          loaded = true;
+          if (debug) dataLayer.push({ debug_mode: true });
+          dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+          const script = document.createElement('script');
+          script.async = true;
+          script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(config.gtmId)}`;
+          document.head.append(script);
+        };
+
+        /** Drop first-party GA cookies (_ga, _ga_<ID>, _gid, _gat…) on this host and the site domain. */
+        const clearCookies = () => {
+          document.cookie.split(';').forEach((part) => {
+            const name = part.split('=')[0].trim();
+            if (!/^(_ga|_ga_.+|_gid|_gat.*|_gcl_.+)$/.test(name)) return;
+            ['', `; domain=${location.hostname}`, `; domain=${config.cookieDomain}`].forEach((domain) => {
+              document.cookie = `${name}=; Max-Age=0; path=/${domain}`;
+            });
+          });
+        };
+
+        let consent = read();
+
+        const apply = () => {
+          if (consent === null) html.dataset.consentUi = 'pending';
+          else if (html.dataset.consentUi === 'pending') delete html.dataset.consentUi;
+          if (consent === 'granted') {
+            gtag('consent', 'update', { analytics_storage: 'granted' });
+            loadGtm();
+          }
+        };
+        apply();
+
+        // The stored choice can change behind this page's back: another tab, a page restored from
+        // the back/forward cache, or expiry. Tags already running without consent → start clean.
+        const resync = () => {
+          const stored = read();
+          if (stored === consent) return;
+          if (stored !== 'granted' && loaded) {
+            gtag('consent', 'update', { analytics_storage: 'denied' });
+            clearCookies();
+            location.reload();
+            return;
+          }
+          consent = stored;
+          apply();
+        };
+        addEventListener('pageshow', (event) => {
+          if (event.persisted) resync();
+        });
+        addEventListener('storage', (event) => {
+          if (event.key === config.key || event.key === null) resync();
+        });
+
+        w.cwnpConsent = {
+          get: () => consent,
+          set: (value) => {
+            if (value !== 'granted' && value !== 'denied') return;
+            consent = value;
+            store(value);
+            delete html.dataset.consentUi;
+            document.dispatchEvent(new CustomEvent('cwnp:consent', { detail: value }));
+            if (value === 'granted') {
+              gtag('consent', 'update', { analytics_storage: 'granted' });
+              loadGtm();
+              return;
+            }
+            gtag('consent', 'update', { analytics_storage: 'denied' });
+            clearCookies();
+            // Tags already running on this page would keep going – start clean.
+            if (loaded) location.reload();
+          },
+          open: () => {
+            html.dataset.consentUi = 'open';
+            document.dispatchEvent(new CustomEvent('cwnp:consent-open'));
+          },
+        };
+
+        /* ——— Events ——— */
+
+        // Every parameter any event uses: reset on each push, so a value never leaks from one
+        // event into the next through GTM's merged dataLayer model.
+        const PARAMS = [
+          'platform',
+          'link_location',
+          'link_url',
+          'method',
+          'language_from',
+          'language_to',
+          'content_type',
+          'content_id',
+          'filter_query',
+          'results_count',
+          'search_term',
+        ];
+
+        const track = (w.cwnpTrack = (event, params) => {
+          if (consent !== 'granted') return;
+          const reset = Object.fromEntries(PARAMS.map((key) => [key, undefined]));
+          dataLayer.push({ ...reset, ...params, event });
+        });
+
+        /** Where on the page a link sits: nearest [data-ga-area], else header / footer / section id / main. */
+        const area = (el) => {
+          const tagged = el.closest('[data-ga-area]');
+          if (tagged) return tagged.getAttribute('data-ga-area');
+          if (el.closest('[data-site-header]')) return 'header';
+          if (el.closest('footer')) return 'footer';
+          return el.closest('section[id]')?.id || 'main';
+        };
+
+        const shirtPath = new RegExp(config.shirtPattern);
+        const safeDecode = (value) => {
+          try {
+            return decodeURIComponent(value);
+          } catch {
+            return value;
+          }
+        };
+        const isHost = (host, domain) => host === domain || host.endsWith(`.${domain}`);
+
+        document.addEventListener(
+          'click',
+          (event) => {
+            if (consent !== 'granted' || !(event.target instanceof Element)) return;
+
+            const switcher = event.target.closest('[data-lang-switch]');
+            if (switcher) {
+              track('language_switch', {
+                language_from: html.lang,
+                language_to: switcher.getAttribute('data-lang-switch'),
+                link_location: area(switcher),
+              });
+              return;
+            }
+
+            const link = event.target.closest('a[href]');
+            if (!link) return;
+            let url;
+            try {
+              url = new URL(link.href, location.href);
+            } catch {
+              return;
+            }
+            const link_location = area(link);
+
+            if (url.protocol === 'mailto:') {
+              track('contact_click', { method: 'email', link_location });
+              return;
+            }
+
+            const platform = isHost(url.hostname, 'instagram.com')
+              ? 'instagram'
+              : isHost(url.hostname, 'facebook.com') || url.hostname === 'fb.me'
+                ? 'facebook'
+                : null;
+            if (platform) {
+              track('social_click', { platform, link_location, link_url: url.origin + url.pathname });
+              return;
+            }
+
+            if (url.origin !== location.origin) return;
+            const shirt = shirtPath.exec(url.pathname.replace(/\/?$/, '/'));
+            if (shirt) {
+              track('select_content', {
+                content_type: 'shirt',
+                content_id: safeDecode(shirt[1]),
+                link_location,
+              });
+            }
+          },
+          { capture: true },
+        );
+      })();
+    </script>
+  )
+}

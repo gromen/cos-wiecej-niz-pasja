@@ -20,6 +20,10 @@ export interface FooterStrings {
   copyright: string;
   /** Credit label before the author link („Realizacja:”). */
   credit: string;
+  /** Link to the privacy policy page. */
+  privacy: string;
+  /** Button that reopens the consent banner (only shown when analytics is enabled). */
+  cookieSettings: string;
 }
 
 export interface HeaderStrings {
@@ -105,6 +109,8 @@ const pl: SiteStrings = {
     newTab: plNewTab,
     copyright: BRAND,
     credit: 'Realizacja:',
+    privacy: 'Polityka prywatności',
+    cookieSettings: 'Ustawienia cookies',
   },
   switcher: {
     label: 'Zmień język',
@@ -140,6 +146,8 @@ const en: SiteStrings = {
     newTab: enNewTab,
     copyright: BRAND,
     credit: 'Site by',
+    privacy: 'Privacy policy',
+    cookieSettings: 'Cookie settings',
   },
   switcher: {
     label: 'Change language',

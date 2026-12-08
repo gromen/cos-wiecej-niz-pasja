@@ -26,7 +26,7 @@ const { links, strings } = Astro.props;
 const repeats = Array.from({ length: 6 }, (_, i) => i);
 ---
 
-<section class="follow" aria-labelledby="follow-title">
+<section class="follow" aria-labelledby="follow-title" data-ga-area="home_follow">
   <div class="head">
     <p class="kicker">{strings.kicker}</p>
     <h2 id="follow-title" class="visually-hidden">{strings.title}</h2>

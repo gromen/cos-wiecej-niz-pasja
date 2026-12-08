@@ -1,0 +1,222 @@
+---
+/**
+ * Privacy policy – /polityka-prywatnosci/ and /en/privacy/. A plain reading page on ink:
+ * mono kicker, display title, numbered sections. The „Ustawienia cookies” button (like the
+ * footer's) reopens the consent banner; it stays hidden unless analytics is live.
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import { socials } from '../data/collection';
+import type { Lang } from '../i18n/lang';
+import { privacy } from '../i18n/privacy';
+import { site } from '../i18n/site';
+import { consentUiEnabled } from '../lib/analytics';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = privacy[lang];
+const pad = (n: number): string => String(n).padStart(2, '0');
+---
+
+<BaseLayout title={t.meta.title} description={t.meta.description} lang={lang}>
+  <SiteHeader tone="ink" lang={lang} />
+
+  <main id="main" class="privacy" data-ga-area="privacy">
+    <header class="head">
+      <p class="kicker">{t.kicker}</p>
+      <h1>{t.title}</h1>
+      <p class="updated">{t.updated}</p>
+      <p class="lead">{t.lead}</p>
+    </header>
+
+    <section class="part" aria-labelledby="privacy-01">
+      <h2 id="privacy-01"><span class="num" aria-hidden="true">01</span>{t.controller.title}</h2>
+      <p>{t.controller.text}</p>
+      <p>
+        {t.controller.contact} <a href={`mailto:${socials.email}`}>{socials.email}</a>
+      </p>
+    </section>
+
+    {
+      t.sections.map((section, index) => (
+        <section class="part" aria-labelledby={`privacy-${pad(index + 2)}`}>
+          <h2 id={`privacy-${pad(index + 2)}`}>
+            <span class="num" aria-hidden="true">
+              {pad(index + 2)}
+            </span>
+            {section.title}
+          </h2>
+          {section.paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+          {section.items && (
+            <ul>
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ))
+    }
+
+    {
+      consentUiEnabled && (
+        <div class="settings">
+          <p>{t.settingsText}</p>
+          <button type="button" class="settings-btn" data-consent-open hidden>
+            {t.settings}
+          </button>
+        </div>
+      )
+    }
+  </main>
+
+  <SiteFooter strings={site[lang].footer} instagram={socials.instagram} facebook={socials.facebook} lang={lang} />
+</BaseLayout>
+
+<style>
+  .privacy {
+    display: grid;
+    gap: clamp(2rem, 5vw, 3rem);
+    max-inline-size: 48rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 8vw, 5rem) var(--gutter) clamp(4rem, 10vw, 7rem);
+    box-sizing: content-box;
+
+    & p,
+    & ul {
+      margin: 0;
+    }
+
+    & a {
+      color: var(--c-white);
+      text-decoration-color: var(--c-red);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.2em;
+      overflow-wrap: anywhere;
+
+      &:hover,
+      &:focus-visible {
+        text-decoration-color: currentColor;
+      }
+    }
+  }
+
+  .head {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .kicker,
+  .updated {
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .kicker {
+    color: var(--c-red-bright);
+    font-weight: 700;
+  }
+
+  .updated {
+    color: var(--c-mist);
+  }
+
+  h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: 900;
+    font-stretch: 75%;
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .lead {
+    font-size: var(--fs-md);
+    color: var(--c-white);
+  }
+
+  .part {
+    display: grid;
+    gap: 0.75rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--line);
+    color: var(--c-mist);
+
+    & ul {
+      display: grid;
+      gap: 0.4rem;
+      padding-inline-start: 1.25rem;
+
+      & li::marker {
+        color: var(--c-red);
+      }
+    }
+  }
+
+  h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    font-weight: 800;
+    font-stretch: 85%;
+    line-height: 1.1;
+    color: var(--c-white);
+  }
+
+  .num {
+    flex: none;
+    font-family: var(--font-mono);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--c-red-bright);
+  }
+
+  .settings {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+    padding: 1.5rem;
+    border: 1px solid var(--line-control);
+
+    &:has(> button[hidden]) {
+      display: none;
+    }
+  }
+
+  .settings-btn {
+    min-block-size: 3rem;
+    padding: 0.7em 1.25em;
+    border: 2px solid var(--c-white);
+    border-radius: 0;
+    background: transparent;
+    color: var(--c-white);
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color var(--dur-fast) var(--ease-out),
+      color var(--dur-fast) var(--ease-out);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--c-white);
+      color: var(--c-ink);
+    }
+  }
+</style>

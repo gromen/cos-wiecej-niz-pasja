@@ -1,6 +1,9 @@
 # Security headers for every response (Workers Static Assets reads this file from the build output).
-# CSP: the site is fully first-party. 'unsafe-inline' stays for scripts and styles because Astro
-# emits small inline scripts (pre-paint flags, view transitions) and inline style attributes;
+# CSP: first-party except Google Tag Manager + GA4 (loaded only after cookie consent; see
+# src/components/site/Analytics.astro). The Google hosts follow Google's CSP guide for GTM, GA4
+# and GTM preview mode (tagmanager.google.com, gstatic, Google Fonts are preview-only).
+# 'unsafe-inline' stays for scripts and styles because Astro emits small inline scripts
+# (pre-paint flags, view transitions, the consent snippet) and inline style attributes;
 # data: covers the SVG/WOFF data URIs in the CSS.
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -9,4 +12,4 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   X-Frame-Options: DENY
   Cross-Origin-Opener-Policy: same-origin
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' https://*.googletagmanager.com https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://tagmanager.google.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests

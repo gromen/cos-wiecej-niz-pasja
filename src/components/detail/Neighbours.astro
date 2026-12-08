@@ -31,7 +31,7 @@ const cards = [
 
 {
   cards.length > 0 && (
-    <nav class="neighbours" aria-label={t.navLabel}>
+    <nav class="neighbours" aria-label={t.navLabel} data-ga-area="shirt_neighbours">
       <ul>
         {cards.map(({ dir, entry, label, key }) => (
           <li class:list={['slot', `slot--${dir}`]}>

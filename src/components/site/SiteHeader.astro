@@ -78,7 +78,7 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
   );
 </script>
 
-<header class="site-header is-top" data-tone={tone} data-site-header>
+<header class="site-header is-top" data-tone={tone} data-site-header data-ga-area="header">
   <a class="brand" href={routes.home(lang)}>
     <svg class="brand__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
       <polygon points={star}></polygon>
@@ -131,7 +131,7 @@ const star = '12,1.5 14.6,8.9 22.5,9.1 16.2,13.9 18.5,21.5 12,17 5.5,21.5 7.8,13
   </button>
 </header>
 
-<dialog id="site-menu" class="site-menu" aria-label={t.menu} data-site-menu>
+<dialog id="site-menu" class="site-menu" aria-label={t.menu} data-site-menu data-ga-area="menu">
   <div class="menu__sweep" aria-hidden="true"></div>
   <svg class="menu__bigstar" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <polygon points={star}></polygon>

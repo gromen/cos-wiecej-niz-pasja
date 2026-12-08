@@ -2,6 +2,7 @@
 import type { FooterStrings } from '../../i18n/site';
 import type { Lang } from '../../i18n/lang';
 import { routes } from '../../i18n/routes';
+import { consentUiEnabled } from '../../lib/analytics';
 
 /**
  * Site-wide footer (home, collection, 404). `tone="claret"` drops the navy band so the
@@ -22,7 +23,7 @@ const { strings, instagram, facebook, lang, tone = 'ink' } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="foot" data-tone={tone}>
+<footer class="foot" data-tone={tone} data-ga-area="footer">
   <p class="brand" aria-hidden="true">
     <svg viewBox="0 0 24 24" focusable="false">
       <polygon points="12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6"></polygon>
@@ -43,6 +44,17 @@ const year = new Date().getFullYear();
           {strings.facebook}<span class="visually-hidden"> {strings.newTab}</span>
         </a>
       </li>
+      <li><a href={routes.privacy(lang)}>{strings.privacy}</a></li>
+      {
+        consentUiEnabled && (
+          <li>
+            {/* Unhidden by ConsentBanner's script once the consent API is live. */}
+            <button type="button" data-consent-open hidden>
+              {strings.cookieSettings}
+            </button>
+          </li>
+        )
+      }
     </ul>
   </nav>
 
@@ -107,7 +119,7 @@ const year = new Date().getFullYear();
     list-style: none;
   }
 
-  a {
+  :is(a, button) {
     display: inline-block;
     padding-block: 0.4rem;
     font-family: var(--font-mono);
@@ -123,6 +135,24 @@ const year = new Date().getFullYear();
     &:focus-visible {
       border-color: currentColor;
     }
+  }
+
+  /* „Ustawienia cookies” – a button dressed as the footer links. */
+  button {
+    padding-inline: 0;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    background: none;
+    line-height: inherit;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  li:has(> button[hidden]) {
+    display: none;
   }
 
   .disclaimer,

@@ -4,6 +4,8 @@ import archivoWdth from '@fontsource-variable/archivo/files/archivo-latin-wdth-n
 import { defaultLang, languages, langs, type Lang } from '../i18n/lang';
 import { alternatePath } from '../i18n/routes';
 import { site } from '../i18n/site';
+import Analytics from '../components/site/Analytics.astro';
+import ConsentBanner from '../components/site/ConsentBanner.astro';
 
 interface Props {
   title: string;
@@ -68,6 +70,7 @@ const otherLocales = langs.filter((code) => code !== lang).map((code) => languag
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <Analytics />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex,follow" />}
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
@@ -89,6 +92,7 @@ const otherLocales = langs.filter((code) => code !== lang).map((code) => languag
   </head>
   <body>
     <a class="skip-link" href="#main">{site[lang].skipToContent}</a>
+    <ConsentBanner lang={lang} />
     <slot />
   </body>
 </html>

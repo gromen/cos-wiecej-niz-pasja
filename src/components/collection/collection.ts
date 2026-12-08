@@ -336,11 +336,72 @@ if (root && form && grid) {
     }
   };
 
+  /* ——— Analytics (window.cwnpTrack is a no-op without consent) ——— */
+
+  const FILTER_DEBOUNCE = 1000; // ms – one event per settled filter change, not per chip tap
+  const SEARCH_DEBOUNCE = 1500; // ms – wait for the visitor to stop typing
+  let lastFilter = '';
+  let lastSearch = '';
+  let filterTimer = 0;
+  let trackSearchTimer = 0;
+
+  /** Facets, toggles and sort only – the search text is reported separately. */
+  const filterQuery = (state: State): string => toQuery({ ...state, q: '' });
+
+  /** Baseline: the state restored from the URL on load is not an interaction. */
+  const rememberTracked = (state: State): void => {
+    lastFilter = filterQuery(state);
+    lastSearch = state.q;
+  };
+
+  const sendFilter = (state: State, shown: number): void => {
+    const query = filterQuery(state);
+    if (query === lastFilter) return;
+    lastFilter = query;
+    window.cwnpTrack?.('collection_filter', { filter_query: query || '(none)', results_count: shown });
+  };
+
+  const sendSearch = (state: State): void => {
+    const term = state.q.trim().slice(0, 100);
+    if (term.length < 2 || term === lastSearch) return;
+    lastSearch = term;
+    // Never send something that looks like an e-mail address to GA4 (no PII).
+    if (/\S+@\S+/.test(term)) return;
+    window.cwnpTrack?.('search', { search_term: term });
+  };
+
+  /** Pending reports, flushed early when the visitor leaves (e.g. clicks a shirt mid-debounce). */
+  let pendingTracking: (() => void)[] = [];
+  const flushTracking = (): void => {
+    window.clearTimeout(filterTimer);
+    window.clearTimeout(trackSearchTimer);
+    const jobs = pendingTracking;
+    pendingTracking = [];
+    jobs.forEach((job) => job());
+  };
+  window.addEventListener('pagehide', flushTracking);
+
+  const scheduleTracking = (state: State, shown: number): void => {
+    const filterJob = (): void => sendFilter(state, shown);
+    const searchJob = (): void => sendSearch(state);
+    pendingTracking = [filterJob, searchJob];
+    window.clearTimeout(filterTimer);
+    filterTimer = window.setTimeout(() => {
+      pendingTracking = pendingTracking.filter((job) => job !== filterJob);
+      filterJob();
+    }, FILTER_DEBOUNCE);
+    window.clearTimeout(trackSearchTimer);
+    trackSearchTimer = window.setTimeout(() => {
+      pendingTracking = pendingTracking.filter((job) => job !== searchJob);
+      searchJob();
+    }, SEARCH_DEBOUNCE);
+  };
+
   let generation = 0;
   let current: TransitionLike | null = null;
   let pending = false;
 
-  const apply = (options: { animate: boolean; announce?: boolean; scroll?: boolean }): void => {
+  const apply = (options: { animate: boolean; announce?: boolean; scroll?: boolean; track?: boolean }): void => {
     const state = readState();
     const visible = new Set(cards.filter((card) => matches(card, state)));
     syncUi(state, visible.size, { announce: options.announce ?? true });
@@ -351,6 +412,8 @@ if (root && form && grid) {
       return;
     }
     pending = false;
+    if (options.track === false) rememberTracked(state);
+    else scheduleTracking(state, visible.size);
 
     const update = (): void => {
       render(state, visible);
@@ -570,7 +633,7 @@ if (root && form && grid) {
 
   try {
     writeControls(new URLSearchParams(location.search));
-    apply({ animate: false, announce: false, scroll: false });
+    apply({ animate: false, announce: false, scroll: false, track: false });
   } finally {
     delete html.dataset.restore;
   }
