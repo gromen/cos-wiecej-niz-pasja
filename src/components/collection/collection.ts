@@ -354,36 +354,38 @@ if (root && form && grid) {
     lastSearch = state.q;
   };
 
-  const sendFilter = (state: State, shown: number): void => {
+  const sendFilter = (state: State, shown: number, later = false): void => {
     const query = filterQuery(state);
     if (query === lastFilter) return;
     lastFilter = query;
-    window.cwnpTrack?.('collection_filter', { filter_query: query || '(none)', results_count: shown });
+    const send = later ? window.cwnpTrack?.next : window.cwnpTrack;
+    send?.('collection_filter', { filter_query: query || '(none)', results_count: shown });
   };
 
-  const sendSearch = (state: State): void => {
+  const sendSearch = (state: State, later = false): void => {
     const term = state.q.trim().slice(0, 100);
     if (term.length < 2 || term === lastSearch) return;
     lastSearch = term;
     // Never send something that looks like an e-mail address to GA4 (no PII).
     if (/\S+@\S+/.test(term)) return;
-    window.cwnpTrack?.('search', { search_term: term });
+    const send = later ? window.cwnpTrack?.next : window.cwnpTrack;
+    send?.('search', { search_term: term });
   };
 
   /** Pending reports, flushed early when the visitor leaves (e.g. clicks a shirt mid-debounce). */
-  let pendingTracking: (() => void)[] = [];
+  let pendingTracking: ((later?: boolean) => void)[] = [];
   const flushTracking = (): void => {
     window.clearTimeout(filterTimer);
     window.clearTimeout(trackSearchTimer);
     const jobs = pendingTracking;
     pendingTracking = [];
-    jobs.forEach((job) => job());
+    jobs.forEach((job) => job(true));
   };
   window.addEventListener('pagehide', flushTracking);
 
   const scheduleTracking = (state: State, shown: number): void => {
-    const filterJob = (): void => sendFilter(state, shown);
-    const searchJob = (): void => sendSearch(state);
+    const filterJob = (later?: boolean): void => sendFilter(state, shown, later);
+    const searchJob = (later?: boolean): void => sendSearch(state, later);
     pendingTracking = [filterJob, searchJob];
     window.clearTimeout(filterTimer);
     filterTimer = window.setTimeout(() => {

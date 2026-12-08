@@ -212,6 +212,33 @@ const config = {
           dataLayer.push({ ...reset, ...params, event });
         });
 
+        // Events fired right before an internal navigation (shirt link, language switch, filters
+        // flushed on pagehide) would die with the page before GTM sends them: park them in
+        // sessionStorage and send them from the next page instead.
+        const QUEUE_KEY = 'cwnp-next-events';
+        const trackNext = (track.next = (event, params) => {
+          if (consent !== 'granted') return;
+          try {
+            const queue = JSON.parse(sessionStorage.getItem(QUEUE_KEY) || '[]').slice(-9);
+            queue.push({ event, params });
+            sessionStorage.setItem(QUEUE_KEY, JSON.stringify(queue));
+          } catch {
+            track(event, params);
+          }
+        });
+        const flushQueue = () => {
+          if (consent !== 'granted') return;
+          try {
+            const queue = JSON.parse(sessionStorage.getItem(QUEUE_KEY) || '[]');
+            sessionStorage.removeItem(QUEUE_KEY);
+            if (Array.isArray(queue)) queue.forEach(({ event, params }) => track(event, params));
+          } catch {
+            // Nothing parked (or storage blocked).
+          }
+        };
+        flushQueue();
+        document.addEventListener('cwnp:consent', flushQueue);
+
         /** Where on the page a link sits: nearest [data-ga-area], else header / footer / section id / main. */
         const area = (el) => {
           const tagged = el.closest('[data-ga-area]');
@@ -238,7 +265,7 @@ const config = {
 
             const switcher = event.target.closest('[data-lang-switch]');
             if (switcher) {
-              track('language_switch', {
+              trackNext('language_switch', {
                 language_from: html.lang,
                 language_to: switcher.getAttribute('data-lang-switch'),
                 link_location: area(switcher),
@@ -274,7 +301,7 @@ const config = {
             if (url.origin !== location.origin) return;
             const shirt = shirtPath.exec(url.pathname.replace(/\/?$/, '/'));
             if (shirt) {
-              track('select_content', {
+              trackNext('select_content', {
                 content_type: 'shirt',
                 content_id: safeDecode(shirt[1]),
                 link_location,

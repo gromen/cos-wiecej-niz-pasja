@@ -27,6 +27,14 @@ export const consentUiEnabled: boolean = analyticsEnabled || import.meta.env.DEV
 
 export type ConsentValue = 'granted' | 'denied';
 
+type TrackParams = Record<string, string | number | boolean>;
+
+/** Push an event now; `.next` parks it until the next page (for clicks that navigate away). */
+interface CwnpTrack {
+  (event: string, params?: TrackParams): void;
+  next: (event: string, params?: TrackParams) => void;
+}
+
 declare global {
   interface Window {
     dataLayer?: unknown[];
@@ -39,6 +47,6 @@ declare global {
       open(): void;
     };
     /** Pushes `{ event, ...params }` to the dataLayer – a no-op without consent. */
-    cwnpTrack?: (event: string, params?: Record<string, string | number | boolean>) => void;
+    cwnpTrack?: CwnpTrack;
   }
 }
