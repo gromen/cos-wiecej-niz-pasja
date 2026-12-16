@@ -955,6 +955,8 @@ const groups: Quick[][] = [
         overlay var(--dur) allow-discrete;
     }
 
+    /* A dialog of its own width: the page's centring gutter (--page-max) must not reach it. */
+    --gutter: var(--gutter-safe);
     /* Same retuned tokens as the page (the dialog renders in the top layer). */
     --fg-muted: rgb(250 250 250 / 0.9);
     --line: rgb(250 250 250 / 0.16);

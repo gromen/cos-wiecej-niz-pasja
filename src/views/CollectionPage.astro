@@ -106,6 +106,9 @@ const signedCount = shirts.filter(({ data }) => data.signed).length;
   /* Page-only: the whole document is one red room – club red deepening into claret
      (overscroll included), with no hard break into the site's navy. */
   :global(html:has([data-collection])) {
+    /* 5 lockers of ~350px; beyond that the shirts stop growing (see --page-max in tokens.css). */
+    --page-max: 110rem;
+
     background: #4a0410;
   }
 

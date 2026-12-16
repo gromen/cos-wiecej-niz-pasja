@@ -49,7 +49,11 @@
      every --gutter use, incl. negative bleeds, stays balanced and full-bleed backgrounds still
      reach the edges). Outside a notch both insets are 0 and this is just the clamp. */
   --gutter-base: clamp(1rem, 0.6rem + 2vw, 2.5rem);
-  --gutter: max(var(--gutter-base), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --gutter-safe: max(var(--gutter-base), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  /* Widest the content may get. A page that caps it (on <html>) gets a wider gutter on huge
+     screens: content centred, backgrounds still full-bleed, no wrappers. Off by default. */
+  --page-max: 100vw;
+  --gutter: max(var(--gutter-safe), (100vw - var(--page-max)) / 2);
   --radius: 4px;
 
   /* Motion */

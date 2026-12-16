@@ -76,8 +76,8 @@ const srLabel = [
 ]
   .filter(Boolean)
   .join(', ');
-// The shirt is ~76% of the card; grid: 2 → 3 → 4 → 5 columns.
-const sizes = '(min-width: 96rem) 15vw, (min-width: 64rem) 19vw, (min-width: 40rem) 26vw, 38vw';
+// The shirt is ~76% of the card; grid: 2 → 3 → 4 → 5 columns, capped at --page-max (110rem).
+const sizes = '(min-width: 115rem) 17rem, (min-width: 96rem) 15vw, (min-width: 64rem) 19vw, (min-width: 40rem) 26vw, 38vw';
 const widths = [200, 320, 480, 640];
 const loading = eager || priority ? 'eager' : 'lazy';
 ---
