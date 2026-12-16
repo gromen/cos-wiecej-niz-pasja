@@ -15,6 +15,8 @@ const plNumberPart = (number?: number): string => (number === undefined ? '' : `
 const pl = {
   metaTitle: (player: string, number?: number): string =>
     `${hashName(player, number)} – koszulka meczowa Wisły Kraków | Coś więcej niż pasja`,
+  /** Alt text of the shirt's social preview image. */
+  ogAlt: (player: string, number?: number): string => `Koszulka Wisły Kraków: ${hashName(player, number)}, przód i tył`,
   metaDraft: (player: string, number?: number): string =>
     `${player}${plNumberPart(number)} – koszulka Wisły Kraków z kolekcji „Coś więcej niż pasja”. Opis eksponatu w przygotowaniu.`,
 
@@ -94,6 +96,7 @@ const enView = (index: number, capital: boolean): string => {
 
 const en: DetailStrings = {
   metaTitle: (player, number) => `${hashName(player, number)} – Wisła Kraków match shirt | Coś więcej niż pasja`,
+  ogAlt: (player, number) => `Wisła Kraków shirt: ${hashName(player, number)}, front and back`,
   metaDraft: (player, number) =>
     `${player}${enNumberPart(number)} – a Wisła Kraków shirt from the “Coś więcej niż pasja” collection. Story to come.`,
 

@@ -22,6 +22,7 @@ import {
   shirtHref,
   statusLabel,
 } from '../lib/shirts';
+import { hasOgImage, ogImagePath } from '../lib/og';
 import type { ShirtPageProps } from './shirt-paths';
 
 type Props = ShirtPageProps & { lang: Lang };
@@ -51,6 +52,7 @@ const nextPath = next ? shirtHref(next.id, lang) : null;
   lang={lang}
   canonical={shirtHref(entry.id, lang)}
   ogType="article"
+  ogImage={hasOgImage(entry) ? { src: ogImagePath(entry.id), alt: t.ogAlt(data.player, data.number) } : undefined}
   noindex={data.draft}
 >
   <Fragment slot="head">

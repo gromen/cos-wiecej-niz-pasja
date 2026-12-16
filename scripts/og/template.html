@@ -1,0 +1,141 @@
+<!doctype html>
+<!--
+  Artwork for the social previews (1200×630), drawn with the site's own fonts.
+  Open this file in a browser at a 1200×630 viewport (pixel ratio 1) and screenshot it:
+    ?card=pl / ?card=en  → src/assets/og/default-pl.jpg / default-en.jpg (home, collection, privacy;
+                           JPEG, under 300 KB – WhatsApp skips heavier previews)
+    ?card=shirt          → src/assets/og/shirt-base.png (background of every shirt's preview;
+                           src/pages/og/[id].jpg.ts puts the shirt photos on it at build time)
+  No shirt count here on purpose – it would go stale. Keep bookmaker sponsors off the default card.
+-->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <title>Social preview artwork</title>
+    <style>
+      @font-face {
+        font-family: Archivo;
+        src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        unicode-range: U+0000-00FF, U+2013, U+2014;
+      }
+      @font-face {
+        font-family: Archivo;
+        src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-stretch: 62% 125%;
+        unicode-range: U+0100-02BA;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      body {
+        inline-size: 1200px;
+        block-size: 630px;
+        overflow: hidden;
+        color: #fafafa;
+        font-family: Archivo;
+      }
+      .card {
+        display: none;
+        position: relative;
+        block-size: 630px;
+      }
+      [data-card='pl'] .default,
+      [data-card='en'] .default,
+      [data-card='shirt'] .shirt {
+        display: block;
+      }
+      .star {
+        fill: #fafafa;
+      }
+
+      .default {
+        background: radial-gradient(60% 90% at 78% 45%, #d5183a, #c6102e 45%, #8e0a20);
+
+        h1 {
+          position: absolute;
+          inset: 92px auto auto 56px;
+          font-size: 116px;
+          font-weight: 900;
+          font-stretch: 88%;
+          line-height: 1.04;
+          letter-spacing: -0.02em;
+          text-transform: uppercase;
+        }
+        p {
+          position: absolute;
+          inset: auto auto 84px 60px;
+          display: flex;
+          align-items: center;
+          gap: 14px;
+          font-size: 31px;
+          font-weight: 700;
+        }
+        .star {
+          inline-size: 34px;
+        }
+        img {
+          position: absolute;
+          block-size: 470px;
+          filter: drop-shadow(0 22px 22px rgb(0 0 0 / 0.45));
+        }
+        .a {
+          inset: 30px auto auto 625px;
+          rotate: -5deg;
+        }
+        .b {
+          inset: 115px auto auto 805px;
+          rotate: 5deg;
+        }
+      }
+
+      .shirt {
+        background: radial-gradient(55% 75% at 50% 42%, #24557f, #0d314f 50%, #050f1a);
+
+        footer {
+          position: absolute;
+          inset: auto 0 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+          block-size: 74px;
+          background: #c6102e;
+          font-size: 34px;
+          font-weight: 900;
+          letter-spacing: 0.01em;
+          text-transform: uppercase;
+        }
+        .star {
+          inline-size: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card default">
+      <h1>Coś<br />więcej<br />niż pasja</h1>
+      <img class="a" src="../../src/assets/shirts/29/back.webp" alt="" />
+      <img class="b" src="../../src/assets/shirts/60/back.webp" alt="" />
+      <p>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6" /></svg>
+        <span id="tagline"></span>
+      </p>
+    </div>
+    <div class="card shirt">
+      <footer>
+        <svg class="star" viewBox="0 0 24 24"><polygon points="12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,14.2 1.5,9.2 9.1,8.6" /></svg>
+        Coś więcej niż pasja
+      </footer>
+    </div>
+    <script>
+      const card = new URLSearchParams(location.search).get('card') ?? 'pl';
+      document.body.dataset.card = card;
+      document.querySelector('#tagline').textContent =
+        card === 'en' ? 'Wisła Kraków match shirts' : 'Meczowe koszulki Wisły Kraków';
+    </script>
+  </body>
+</html>

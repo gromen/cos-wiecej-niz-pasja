@@ -64,6 +64,8 @@ export interface SwitcherStrings {
 export interface SiteStrings {
   /** Default meta description (BaseLayout). */
   description: string;
+  /** Alt text of the default social preview image (src/assets/og/). */
+  ogAlt: string;
   /** BaseLayout skip link. */
   skipToContent: string;
   /** Visually hidden note after links opening a new tab. */
@@ -84,6 +86,7 @@ const enDisclaimer = 'Unofficial collector’s site – not affiliated with TS W
 
 const pl: SiteStrings = {
   description: 'Kolekcja meczowych koszulek Wisły Kraków – Coś więcej niż pasja.',
+  ogAlt: 'Coś więcej niż pasja – kolekcja meczowych koszulek Wisły Kraków',
   skipToContent: 'Przejdź do treści',
   newTab: plNewTab,
   disclaimer: plDisclaimer,
@@ -121,6 +124,7 @@ const pl: SiteStrings = {
 
 const en: SiteStrings = {
   description: 'A collection of Wisła Kraków match shirts – Coś więcej niż pasja (“More than a passion”).',
+  ogAlt: 'Coś więcej niż pasja – a collection of Wisła Kraków match shirts',
   skipToContent: 'Skip to content',
   newTab: enNewTab,
   disclaimer: enDisclaimer,

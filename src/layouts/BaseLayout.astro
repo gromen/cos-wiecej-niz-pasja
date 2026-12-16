@@ -4,6 +4,8 @@ import archivoWdth from '@fontsource-variable/archivo/files/archivo-latin-wdth-n
 import { defaultLang, languages, langs, type Lang } from '../i18n/lang';
 import { alternatePath } from '../i18n/routes';
 import { site } from '../i18n/site';
+import ogDefaultPl from '../assets/og/default-pl.jpg';
+import ogDefaultEn from '../assets/og/default-en.jpg';
 import Analytics from '../components/site/Analytics.astro';
 import ConsentBanner from '../components/site/ConsentBanner.astro';
 
@@ -19,8 +21,11 @@ interface Props {
    * Pass `false` to omit the canonical link.
    */
   canonical?: string | false;
-  /** Social preview image – path (resolved against `site`) or absolute URL. */
-  ogImage?: string;
+  /**
+   * Social preview image, 1200×630 – path (resolved against `site`) or absolute URL, with its
+   * alt text. Default: the site-wide card in this page's language.
+   */
+  ogImage?: { src: string; alt: string };
   /** og:type (default „website”). */
   ogType?: string;
   /** Keep the page out of search results (links are still followed). */
@@ -32,13 +37,15 @@ interface Props {
   alternates?: boolean;
 }
 
+const ogDefault = { pl: ogDefaultPl, en: ogDefaultEn } satisfies Record<Lang, ImageMetadata>;
+
 const {
   title,
   lang,
   description = site[lang].description,
   themeColor = '#050f1a',
   canonical,
-  ogImage,
+  ogImage = { src: ogDefault[lang].src, alt: site[lang].ogAlt },
   ogType = 'website',
   noindex = false,
   alternates = true,
@@ -51,7 +58,7 @@ const absolute = (value: string): string | undefined => {
 };
 
 const canonicalUrl = canonical === false ? undefined : absolute(canonical ?? Astro.url.pathname);
-const ogImageUrl = ogImage ? absolute(ogImage) : undefined;
+const ogImageUrl = absolute(ogImage.src);
 
 /** Path of this page (canonical if given) → its counterpart in every language. */
 const basePath = typeof canonical === 'string' ? new URL(canonical, 'http://x').pathname : Astro.url.pathname;
@@ -79,7 +86,18 @@ const otherLocales = langs.filter((code) => code !== lang).map((code) => languag
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
-    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+    <meta property="og:site_name" content="Coś więcej niż pasja" />
+    {
+      ogImageUrl && (
+        <>
+          <meta property="og:image" content={ogImageUrl} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta property="og:image:alt" content={ogImage.alt} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
+    }
     <meta property="og:locale" content={languages[lang].ogLocale} />
     {otherLocales.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
     <meta name="theme-color" content={themeColor} />
