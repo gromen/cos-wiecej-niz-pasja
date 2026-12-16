@@ -1,8 +1,7 @@
 ---
 /**
  * „Czerwona szatnia” hero: short – the big „KOLEKCJA”, the live count as an outline numeral
- * (updated by the client runtime through [data-count-*]) and the lead. Below it the sash hangs
- * as the locker-room rail: a slow, pausable marquee (no reveal wipe). Then the visible
+ * (updated by the client runtime through [data-count-*]) and the lead. Then the visible
  * „Szatnia” heading (plus the described / waiting tally while there are drafts), introducing the
  * filters and lockers.
  * The page body paints the red → claret background; this band is transparent.
@@ -51,39 +50,10 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
   <p class="masthead__lead">{strings.lead}</p>
 </section>
 
-<!-- The sash as the locker-room rail: steady marquee, paused on hover, pausable (WCAG 2.2.2). -->
-<div class="rail" data-rail>
-  <div class="rail__band" aria-hidden="true">
-    <div class="rail__track">
-      <span>{strings.sash.repeat(3)}</span>
-      <span>{strings.sash.repeat(3)}</span>
-    </div>
-  </div>
-  <button
-    type="button"
-    class="rail__toggle"
-    aria-pressed="false"
-    data-rail-toggle
-  >
-    <span class="rail__icon" aria-hidden="true"></span>
-    <span class="rail__label">{strings.sashPause}</span>
-  </button>
-</div>
-
 <div class="room">
   <h2 class="room__title">{strings.room}</h2>
   {tally && <p class="room__tally">{tally}</p>}
 </div>
-
-<script>
-  const rail = document.querySelector<HTMLElement>('[data-rail]');
-  const toggle = rail?.querySelector<HTMLButtonElement>('[data-rail-toggle]');
-  toggle?.addEventListener('click', () => {
-    const paused = toggle.getAttribute('aria-pressed') !== 'true';
-    toggle.setAttribute('aria-pressed', String(paused));
-    rail?.toggleAttribute('data-paused', paused);
-  });
-</script>
 
 <style>
   /* ——— Hero ——— */
@@ -181,125 +151,6 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
     line-height: 1.55;
   }
 
-  /* ——— Rail: the white sash as a steady marquee ——— */
-  .rail {
-    position: relative;
-    display: flex;
-    align-items: stretch;
-    border-block: 3px solid var(--c-white);
-    background: var(--c-white);
-    box-shadow:
-      0 0.35rem 0 rgb(0 0 0 / 0.14),
-      0 1.2rem 2rem -0.8rem rgb(0 0 0 / 0.35);
-  }
-
-  .rail__band {
-    /* The band stretches to the toggle's 2.75rem tap height; centre the text in it. */
-    display: flex;
-    align-items: center;
-    flex: 1;
-    min-inline-size: 0;
-    overflow: hidden;
-    /* Thin red pinstripes – the white sash with its red edges. */
-    background: linear-gradient(var(--c-red) 0 2px, transparent 2px calc(100% - 2px), var(--c-red) calc(100% - 2px));
-    mask: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
-  }
-
-  .rail__track {
-    display: flex;
-    inline-size: max-content;
-    padding-block: 0.55rem 0.5rem;
-    font-family: var(--font-display);
-    font-size: clamp(0.95rem, 0.8rem + 0.8vw, 1.5rem);
-    font-weight: 800;
-    font-stretch: 85%;
-    letter-spacing: 0.04em;
-    line-height: 1;
-    text-transform: uppercase;
-    white-space: nowrap;
-    color: var(--c-red);
-
-    span {
-      padding-inline-end: 0.3em;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      animation: kolekcja-rail 90s linear infinite;
-    }
-  }
-
-  .rail[data-paused] .rail__track {
-    animation-play-state: paused;
-  }
-
-  /* Hover pause for real pointers only – a sticky :hover after a tap must not freeze it. */
-  @media (hover: hover) and (pointer: fine) {
-    .rail:hover .rail__track {
-      animation-play-state: paused;
-    }
-  }
-
-  .rail__toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    flex: none;
-    min-block-size: 2.75rem;
-    min-inline-size: 2.75rem;
-    justify-content: center;
-    padding: 0 0.85rem;
-    border: 0;
-    border-inline-start: 2px solid var(--c-red);
-    background: var(--c-white);
-    color: var(--c-red-deep);
-    font-family: var(--font-mono);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    cursor: pointer;
-
-    &:focus-visible {
-      outline: 2px solid var(--c-ink);
-      outline-offset: -4px;
-    }
-
-    /* Nothing moves with reduced motion – no control needed. */
-    @media (prefers-reduced-motion: reduce) {
-      display: none;
-    }
-  }
-
-  /* Pause = two bars, play = triangle. */
-  .rail__icon {
-    inline-size: 0.7rem;
-    block-size: 0.75rem;
-    background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
-  }
-
-  .rail__toggle[aria-pressed='true'] .rail__icon {
-    background: currentColor;
-    clip-path: polygon(0 0, 100% 50%, 0 100%);
-  }
-
-  /* Icon-only on phones (still named), labelled from 40rem. */
-  .rail__label {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-
-    @media (min-width: 40rem) {
-      position: static;
-      inline-size: auto;
-      block-size: auto;
-      overflow: visible;
-      clip-path: none;
-    }
-  }
-
   /* ——— „Szatnia” head ——— */
   .room {
     display: flex;
@@ -307,7 +158,7 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
     align-items: baseline;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    padding: clamp(2rem, 5vw, 3.5rem) var(--gutter) 0.6rem;
+    padding: clamp(0.75rem, 2vw, 1.5rem) var(--gutter) 0.6rem;
   }
 
   .room__title {
@@ -333,12 +184,6 @@ const STAR = '12,1.5 14.9,8.6 22.5,9.2 16.7,14.2 18.5,21.6 12,17.6 5.5,21.6 7.3,
     from {
       font-stretch: 62%;
       opacity: 0;
-    }
-  }
-
-  @keyframes kolekcja-rail {
-    to {
-      translate: -50% 0;
     }
   }
 </style>

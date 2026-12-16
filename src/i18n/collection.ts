@@ -20,8 +20,6 @@ const pl: CollectionStrings = {
     tally: 'Opisane: {described} · czeka na opis: {drafts}',
     countSuffix: 'w szatni',
     room: 'Szatnia',
-    sash: '★ mecz po meczu ★ koszulka po koszulce ★ Biała Gwiazda ★ szatnia przy Reymonta ',
-    sashPause: 'Pauza paska',
   },
   filters: {
     region: 'Filtrowanie kolekcji',
@@ -102,8 +100,6 @@ const en: CollectionStrings = {
     tally: 'With a story: {described} · story to come: {drafts}',
     countSuffix: 'in the Kit Room',
     room: 'Kit Room',
-    sash: '★ match by match ★ shirt by shirt ★ the White Star ★ the dressing room at Reymonta ',
-    sashPause: 'Pause banner',
   },
   filters: {
     region: 'Filter the collection',
